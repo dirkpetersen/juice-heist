@@ -126,14 +126,14 @@
     Map and prices rebuild every hour from 04:00 to 22:00 Pacific, every day. Station list updates daily.<br>
     Data (JSON, chargers keyed by <code>id</code>):
     <a href="data/pricing-tesla.json">Tesla pricing</a> &middot;
-    <a href="data/extra_stations.json">stations you named</a> &middot;
-    <a href="data/corridor_chargers.json">other stations</a> &middot;
-    <a href="data/prices_now.json">prices now</a> &middot;
+    <a href="data/extra-stations.json">stations you named</a> &middot;
+    <a href="data/corridor-chargers.json">other stations</a> &middot;
+    <a href="data/prices-now.json">prices now</a> &middot;
     <a href="data/vehicles.json">vehicles</a> &middot;
-    <a href="data/commute_comparison.json">commute comparison</a> &middot;
-    <a href="data/commute_plans.json">commute plans</a> &middot;
+    <a href="data/commute-comparison.json">commute comparison</a> &middot;
+    <a href="data/commute-plans.json">commute plans</a> &middot;
     <a href="data/facts.json">facts</a> &middot;
-    <a href="data/i5_route.json">route</a>
+    <a href="data/i5-route.json">route</a>
   </footer>
 </main>
 
@@ -143,7 +143,7 @@
   const cents = p => p == null ? 'n/a' : Math.round(p * 100) + '¢';
   const hh = h => String(h).padStart(2, '0') + ':00';
 
-  fetch('data/prices_now.json', { cache: 'no-store' })
+  fetch('data/prices-now.json', { cache: 'no-store' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(d => {
       document.getElementById('subtitle').textContent =

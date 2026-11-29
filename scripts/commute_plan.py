@@ -24,7 +24,7 @@ from analyse_tesla import price_at  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-OUT = DATA / "commute_plans.json"
+OUT = DATA / "commute-plans.json"
 VEHICLES = json.loads((DATA / "vehicles.json").read_text())["vehicles"]
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
@@ -67,7 +67,7 @@ def haversine_mi(a, b):
 
 
 def load_route():
-    pts = json.loads((DATA / "i5_route.json").read_text())["points_lat_lon"]
+    pts = json.loads((DATA / "i5-route.json").read_text())["points_lat_lon"]
     cum = [0.0]
     for p, q in zip(pts, pts[1:]):
         cum.append(cum[-1] + haversine_mi(p, q))
@@ -157,7 +157,7 @@ def chargers(car, evcs, member, pts, cum):
         m, off = locate(pts, cum, s["lat"], s["lon"])
         out.append({"id": s["id"], "name": f"{s['name']} ({tag})", "mile": m, "off": off, "kw": s.get("max_kw") or 150,
                     "kind": "tesla", "site": s, "mult": mult})
-    for s in json.loads((DATA / "extra_stations.json").read_text())["stations"]:
+    for s in json.loads((DATA / "extra-stations.json").read_text())["stations"]:
         m, off = locate(pts, cum, s["lat"], s["lon"])
         kw = s.get("max_kw_shared") if A["assume_shared_stalls"] and s.get("max_kw_shared") else s.get("max_kw")
         node = {"id": s["id"], "name": s["name"], "mile": m, "off": off, "kw": kw or A["evcs_assumed_max_kw"],
@@ -208,7 +208,7 @@ def search(car, depart_t, evcs, member, stay, pts, cum, C, cap=None, vot=None):
         d_alb = C - locate(pts, cum, alb["lat"], alb["lon"])[0]
         kwh = (A["stay_local_miles_day"] + 2 * d_alb) * effs["in"]
         if A["stay_charger"] == "corvallis_chargepoint":  # First Alt ChargePoint, 62 kW, during the work day
-            fa = next(s for s in json.loads((DATA / "extra_stations.json").read_text())["stations"]
+            fa = next(s for s in json.loads((DATA / "extra-stations.json").read_text())["stations"]
                       if s["id"] == "first_alternative_corvallis_chargepoint")
             cid, where, hour, p, fee = fa["id"], f"{fa['name']}, daytime", 12.0, fa["usd_per_kwh"], fa.get("session_fee_usd", 0.0)
         else:
@@ -475,7 +475,7 @@ def _scenario(spec):
 
 
 def compare_all():
-    """Every scenario and subscription option, with full trip detail -> data/commute_comparison.json."""
+    """Every scenario and subscription option, with full trip detail -> data/commute-comparison.json."""
     import datetime
     from concurrent.futures import ProcessPoolExecutor
     specs = [(r, t, w, v) for r in ROADS for t in (1, 2) for w in WEEKDAY for v in (A["value_of_time_usd_h"], 0.0)]
@@ -496,7 +496,7 @@ def compare_all():
                           "weekday_charging": WEEKDAY, "planner": ["time_valued", "money_only"],
                           "subscriptions": list(SUBS.values())},
            "assumptions": A, "vehicles": VEHICLES, "summary": summary, "scenarios": scenarios}
-    path = DATA / "commute_comparison.json"
+    path = DATA / "commute-comparison.json"
     path.write_text(json.dumps(out, indent=2) + "\n")
     return path
 
@@ -504,8 +504,8 @@ def compare_all():
 def charger_ids():
     """All station ids across the station files. They share one id space, so other files can link to them."""
     ids = [s["id"] for s in json.loads((DATA / "pricing-tesla.json").read_text())["sites"]]
-    ids += [s["id"] for s in json.loads((DATA / "extra_stations.json").read_text())["stations"]]
-    ids += [s["id"] for s in json.loads((DATA / "corridor_chargers.json").read_text())["stations"]]
+    ids += [s["id"] for s in json.loads((DATA / "extra-stations.json").read_text())["stations"]]
+    ids += [s["id"] for s in json.loads((DATA / "corridor-chargers.json").read_text())["stations"]]
     assert len(ids) == len(set(ids)), "duplicate charger id"
     return set(ids)
 

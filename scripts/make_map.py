@@ -2,11 +2,11 @@
 
 Writes:
   data/corridor_map.svg   the map shown on the Pages landing page
-  data/prices_now.json    the price list shown under the map
+  data/prices-now.json    the price list shown under the map
 
 Tesla prices come from data/pricing-tesla.json for the given hour.
-EVCS, EV Connect, IONNA and Walmart stations come from data/corridor_chargers.json.
-Stations the owner named, with their prices, come from data/extra_stations.json.
+EVCS, EV Connect, IONNA and Walmart stations come from data/corridor-chargers.json.
+Stations the owner named, with their prices, come from data/extra-stations.json.
 
 Run: python3 scripts/make_map.py            (uses the current Pacific hour)
      python3 scripts/make_map.py --hour 9
@@ -101,7 +101,7 @@ def tesla_rows(hour):
 
 
 def other_rows():
-    stations = json.loads((DATA / "corridor_chargers.json").read_text())
+    stations = json.loads((DATA / "corridor-chargers.json").read_text())
     groups = {}
     for st in stations["stations"]:
         key = (st["city"], st["network"], round(st["lat"], 3), round(st["lon"], 3))
@@ -113,8 +113,8 @@ def other_rows():
 
 
 def build_svg(hour):
-    route = json.loads((DATA / "i5_route.json").read_text())["points_lat_lon"]
-    extra = json.loads((DATA / "extra_stations.json").read_text())["stations"]
+    route = json.loads((DATA / "i5-route.json").read_text())["points_lat_lon"]
+    extra = json.loads((DATA / "extra-stations.json").read_text())["stations"]
     tesla = tesla_rows(hour)
     scanned, others = other_rows()
 
@@ -203,7 +203,7 @@ def build_prices(hour):
         "stations_total": TOTAL_STATIONS,
         "other": [{"id": o["id"], "station_ids": o["station_ids"], "city": o["city"], "network": o["network"], "dc_ports": o["dc_ports"]} for o in others],
         "owner_named": [{"id": e["id"], "name": e["name"], "usd_per_kwh": e["usd_per_kwh"]}
-                        for e in json.loads((DATA / "extra_stations.json").read_text())["stations"]],
+                        for e in json.loads((DATA / "extra-stations.json").read_text())["stations"]],
     }
 
 
@@ -227,5 +227,5 @@ if __name__ == "__main__":
     else:
         hour = datetime.datetime.now(ZoneInfo("America/Los_Angeles")).hour
     (DATA / "corridor_map.svg").write_text(build_svg(hour))
-    (DATA / "prices_now.json").write_text(json.dumps(build_prices(hour), indent=2) + "\n")
+    (DATA / "prices-now.json").write_text(json.dumps(build_prices(hour), indent=2) + "\n")
     print(f"wrote map and prices for {hour:02d}:00 Pacific")

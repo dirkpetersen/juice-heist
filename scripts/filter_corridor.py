@@ -1,7 +1,7 @@
 """Filter downloaded AFDC pages to EVCS, EV Connect, IONNA and Walmart stations near the I-5 corridor.
 
 Input: temp/afdc/*.json (from scripts/fetch_afdc.py)
-Output: data/corridor_chargers.json
+Output: data/corridor-chargers.json
 Run: python3 scripts/filter_corridor.py
 Self-check: python3 scripts/filter_corridor.py --test
 """
@@ -11,10 +11,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "temp" / "afdc"
-OUT = ROOT / "data" / "corridor_chargers.json"
+OUT = ROOT / "data" / "corridor-chargers.json"
 
-# Route line from data/i5_route.json (OSRM driving route, Seattle to Corvallis)
-ROUTE = json.loads((ROOT / "data" / "i5_route.json").read_text())["points_lat_lon"]
+# Route line from data/i5-route.json (OSRM driving route, Seattle to Corvallis)
+ROUTE = json.loads((ROOT / "data" / "i5-route.json").read_text())["points_lat_lon"]
 I5 = [tuple(p) for p in ROUTE]
 MAX_MILES = 1.0
 MI_PER_DEG_LAT = 69.0
