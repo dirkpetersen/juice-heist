@@ -104,6 +104,12 @@
     <ul class="list" id="owner"></ul>
   </section>
 
+  <section class="card" aria-label="Facts">
+    <h2>Facts and checks</h2>
+    <ul class="list" id="facts"></ul>
+    <p class="muted">Checked 2026-11-29 against published sources. Full list and links: <a href="data/facts.json">facts.json</a>.</p>
+  </section>
+
   <section class="card" aria-label="Other networks">
     <h2>Other DC fast chargers</h2>
     <ul class="list" id="other"></ul>
@@ -152,6 +158,17 @@
           <span class="price" style="background:${colour(o.usd_per_kwh)}">${cents(o.usd_per_kwh)}</span>
           <span class="meta"><b>${esc(o.name)}</b><small>your price</small></span>
         </li>`).join('') : '<li><span class="meta muted">None yet</span></li>';
+
+      fetch('data/facts.json', { cache: 'no-store' }).then(r => r.json()).then(f => {
+        const tag = { confirmed: ['#1a9641', 'confirmed'], conflict: ['#d7191c', 'conflict'],
+                      owner: ['#6e6e73', 'your claim'], not_found: ['#fdae61', 'not found'] };
+        document.getElementById('facts').innerHTML = f.facts.map(x => {
+          const [col, label] = tag[x.status] || ['#6e6e73', x.status];
+          const detail = x.published ? ` Published: ${x.published}` : '';
+          return `<li><span class="price" style="background:${col};color:#fff;min-width:96px;font-size:.78rem">${label}</span>
+            <span class="meta"><b>${esc(x.topic)}</b><small>${esc(x.claim)}${esc(detail)}</small></span></li>`;
+        }).join('');
+      });
 
       const other = [...d.other].sort((a, b) => (a.city || '').localeCompare(b.city || ''));
       document.getElementById('other').innerHTML = other.map(o => `

@@ -23,6 +23,21 @@
       "max_kw": 62,
       "usd_per_kwh": 0.26,
       "session_fee_usd": 0.99
+    },
+    {
+      "id": "cowlitz_crossing_evcs",
+      "name": "EVCS, Cowlitz Crossing Convenience, Ridgefield",
+      "network": "EVCS",
+      "lat": 45.85074,
+      "lon": -122.70424,
+      "location_source": "Cowlitz Crossing Convenience, 31801 NW 31st Ave, Ridgefield (OpenStreetMap address match; owner-supplied)",
+      "dc_fast": true,
+      "dc_ports": 8,
+      "max_kw": null,
+      "usd_per_kwh": 0.59,
+      "price_note": "Standard $0.59/kWh. $0.30/kWh with a $200 purchase (owner-supplied).",
+      "usd_per_kwh_with_200_purchase": 0.3,
+      "status": "owner-supplied, new station"
     }
   ]
 }

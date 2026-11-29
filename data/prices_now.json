@@ -1,6 +1,6 @@
 {
   "hour": 9,
-  "built": "2026-11-29T09:19-08:00",
+  "built": "2026-11-29T09:39-08:00",
   "tesla": [
     {
       "name": "Tumwater, WA - Kingswood Drive SW",
@@ -170,6 +170,10 @@
     {
       "name": "ChargePoint, First Alt Co-op Corvallis (1007 SE 3rd St)",
       "usd_per_kwh": 0.26
+    },
+    {
+      "name": "EVCS, Cowlitz Crossing Convenience, Ridgefield",
+      "usd_per_kwh": 0.59
     }
   ]
 }

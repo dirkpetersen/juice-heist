@@ -1,0 +1,65 @@
+{
+  "checked": "2026-11-29",
+  "note": "status: confirmed = found in a published source; owner = your own claim, not checked; conflict = published data differs from your claim; not_found = no source found.",
+  "facts": [
+    {
+      "id": "tesla_non_tesla_pass",
+      "topic": "Tesla Supercharger membership for non-Tesla cars",
+      "claim": "About $12.99 per month in the US. Members pay the Tesla per-kWh rate.",
+      "status": "confirmed",
+      "source": "https://electrek.co/2026/04/24/tesla-model-3-free-supercharging-non-tesla-pricing-premium/",
+      "source_2": "https://www.tesla.com/support/non-tesla-supercharging",
+      "owner_figure": "$13 per month, needed on the Lightning for the cheapest Supercharger pricing",
+      "note": "Matches your $13 figure. The membership is a Tesla product, not a Ford one."
+    },
+    {
+      "id": "tesla_member_rate",
+      "topic": "Tesla member rate per kWh",
+      "claim": "About $0.396 per kWh for members in Q3 (Paren report via NotATeslaApp). Non-members pay roughly 40 % more.",
+      "status": "confirmed",
+      "source": "https://notateslaapp.com/news/4885/tesla-supercharger-prices-are-up-15-in-the-last-year",
+      "source_2": "https://thenewswheel.com/subscription-lets-non-evs-tesla-charging-premium/",
+      "note": "Secondary reporting. Rates vary by site and time of day. The Tesla app on the map shows the live band rates."
+    },
+    {
+      "id": "tesla_membership_break_even",
+      "topic": "Membership break-even",
+      "claim": "Membership pays for itself at roughly 80 to 100 kWh per month.",
+      "status": "confirmed",
+      "source": "https://electrek.co/2026/04/24/tesla-model-3-free-supercharging-non-tesla-pricing-premium/",
+      "note": "Electrek estimate, depends on location."
+    },
+    {
+      "id": "evcs_60_plan",
+      "topic": "EVCS $60 per month plan with 200 kW at $0.30 per kWh",
+      "claim": "Owner says: $60 per month, 200 kW flat rate of $0.30 per kWh until the allowance is used.",
+      "status": "conflict",
+      "source": "https://evcs.com/plans/standard",
+      "source_2": "https://www.evcs.com/plans-old",
+      "published": "Standard plan: $49.99 per month, 200 kWh per month, effective $0.25 per kWh, $0.39 per kWh after the allowance.",
+      "note": "No published plan matches $60 with 200 kW. The published figure is 200 kWh (energy), not 200 kW (power). Check your contract or the EVCS app before you plan around $60."
+    },
+    {
+      "id": "evcs_plan_range",
+      "topic": "EVCS plan range",
+      "claim": "Plans run from $9.99 per month (Essential, 30 kWh) to $199.99 per month (Premium, 650 kWh).",
+      "status": "confirmed",
+      "source": "https://evcs.com/plans",
+      "note": "Published plan list at the time of the search."
+    },
+    {
+      "id": "evcs_reliability",
+      "topic": "EVCS reliability",
+      "claim": "Owner reports EVCS chargers are often unreliable.",
+      "status": "owner",
+      "note": "Not checked against outage or uptime data. The station status fields in the AFDC data do not show uptime."
+    },
+    {
+      "id": "cowlitz_crossing_charger",
+      "topic": "New EVCS at Cowlitz Crossing Convenience, Ridgefield",
+      "claim": "Owner says: 8 EVCS chargers at 31801 NW 31st Ave, Ridgefield. Standard $0.59/kWh; $0.30/kWh with a $200 purchase.",
+      "status": "owner",
+      "note": "Address matches OpenStreetMap. Not confirmed on the EVCS site. Price not checked."
+    }
+  ]
+}

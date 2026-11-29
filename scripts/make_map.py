@@ -81,11 +81,12 @@ def ring_colour(network):
     return DEFAULT_RING
 
 
-def badge(x, y, price, ring):
-    """Round price badge, cents inside."""
+def badge(x, y, price, ring, dashed=False):
+    """Round price badge, cents inside. Dashed ring marks an unconfirmed station."""
     fill = price_colour(price)
     cents = "n/a" if price is None else str(round(price * 100))
-    return (f'<circle cx="{x}" cy="{y}" r="11.5" fill="{fill}" stroke="{ring}" stroke-width="2.5"/>'
+    dash = ' stroke-dasharray="3 2"' if dashed else ""
+    return (f'<circle cx="{x}" cy="{y}" r="11.5" fill="{fill}" stroke="{ring}" stroke-width="2.5"{dash}/>'
             f'<text x="{x}" y="{y + 3.5}" text-anchor="middle" font-size="9.5" font-weight="700" '
             f'fill="{text_on(fill)}">{cents}</text>')
 
@@ -142,15 +143,30 @@ def build_svg(hour):
         o.append(f'<circle cx="{x}" cy="{y}" r="5.5" fill="#ffffff" stroke="{ring_colour(st["network"])}" '
                  f'stroke-width="2.5"/>')
 
+    labelled = set()
     for s in tesla:
         if s["lat"] is None:
             continue
         x, y = xy(s["lat"], s["lon"])
         o.append(badge(x, y, s["usd_per_kwh"], "#ffffff"))
+        city = s["name"].split(",")[0].strip()
+        if city in labelled:
+            continue  # one name per city, so clusters stay readable
+        labelled.add(city)
+        if x > 270:
+            tx, anchor = x - 15, "end"
+        else:
+            tx, anchor = x + 15, "start"
+        o.append(f'<text x="{tx}" y="{y + 3.5}" font-size="10.5" font-weight="600" fill="#222" '
+                 f'text-anchor="{anchor}" stroke="#f3f6f9" stroke-width="3" paint-order="stroke">{escape(city)}</text>')
 
     for st in extra:
         x, y = xy(st["lat"], st["lon"])
-        o.append(badge(x, y, st["usd_per_kwh"], ring_colour(st["network"])))
+        o.append(badge(x, y, st["usd_per_kwh"], ring_colour(st["network"]), st.get("unconfirmed", False)))
+        short = st["name"].split(",")[1].split("(")[0].strip() if "," in st["name"] else st["name"]
+        tx, anchor = (x - 15, "end") if x > 270 else (x + 15, "start")
+        o.append(f'<text x="{tx}" y="{y + 3.5}" font-size="10.5" font-weight="600" fill="#1f3b57" '
+                 f'text-anchor="{anchor}" stroke="#f3f6f9" stroke-width="3" paint-order="stroke">{escape(short)}</text>')
 
     fy = HEAD + MAP_H + 18
     price_items = [("#1a9641", "under 25"), ("#a6d96a", "25 to 39"), ("#fdae61", "40 to 49"),
