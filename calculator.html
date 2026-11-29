@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV charging cost calculator</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 0; padding: 16px; background: #f5f5f7; color: #1d1d1f; }
+  h1 { font-size: 1.4rem; margin: 0 0 12px; }
+  h2 { font-size: 1.1rem; margin: 20px 0 8px; }
+  .card { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+  label { display: block; font-size: 0.9rem; margin-top: 8px; }
+  input { width: 100%; box-sizing: border-box; font-size: 1rem; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  td, th { text-align: left; padding: 6px 4px; border-bottom: 1px solid #eee; }
+  .muted { color: #6e6e73; font-size: 0.85rem; }
+  .best { font-weight: 600; color: #0a7d32; }
+  a { color: #2f5d8a; }
+</style>
+</head>
+<body>
+<p><a href="index.html">&larr; Map</a></p>
+<h1>Monthly charging cost</h1>
+<p class="muted">Prices from <code>data/pricing.json</code>. Last updated: <span id="updated"></span>.</p>
+
+<div class="card">
+  <label>Charging needed per month (kWh)
+    <input id="kwh" type="number" min="0" value="400">
+  </label>
+  <div id="best" class="best" style="margin-top:10px"></div>
+</div>
+
+<div class="card">
+  <h2>Monthly cost by option</h2>
+  <table>
+    <thead><tr><th>Option</th><th>Fee</th><th>$/kWh</th><th>Monthly total</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="muted" id="pending"></p>
+</div>
+
+<div class="card">
+  <h2>Break-even</h2>
+  <p class="muted" id="breakeven"></p>
+</div>
+
+<script src="js/calc.js"></script>
+<script>
+  const fmt = n => n == null ? '–' : '$' + n.toFixed(2);
+  let data;
+
+  function render() {
+    const kwh = Number(document.getElementById('kwh').value) || 0;
+    const priced = data.options.filter(o => o.price_per_kwh != null);
+    const pending = data.options.filter(o => o.price_per_kwh == null);
+
+    document.getElementById('rows').innerHTML = data.options.map(o => {
+      const total = o.price_per_kwh == null ? null : monthlyCost(kwh, o.monthly_fee, o.price_per_kwh);
+      return `<tr><td>${o.name}</td><td>${fmt(o.monthly_fee)}</td><td>${fmt(o.price_per_kwh)}</td><td>${fmt(total)}</td></tr>`;
+    }).join('');
+
+    document.getElementById('pending').textContent =
+      pending.length ? 'Pending prices: ' + pending.map(o => o.name).join(', ') : '';
+
+    if (priced.length) {
+      const b = cheapest(priced, kwh);
+      const name = data.options.find(o => o.id === b.id).name;
+      document.getElementById('best').textContent = `Cheapest of priced options: ${name} (${fmt(b.cost)}/month)`;
+    }
+
+    const ev = data.options.find(o => o.id === 'evcs_subscription');
+    const ford = data.options.find(o => o.id === 'ford_fast_charge_subscribed');
+    if (ev && ford && ford.price_per_kwh != null) {
+      const be = breakEvenKwh(ev.monthly_fee, ford.price_per_kwh, ev.price_per_kwh);
+      document.getElementById('breakeven').textContent = be == null
+        ? 'The EVCS plan never pays off against the Ford rate.'
+        : `EVCS plan pays off above ${be.toFixed(0)} kWh per month (compared with the Ford rate).`;
+    } else {
+      document.getElementById('breakeven').textContent = 'Break-even needs the Ford per-kWh rate.';
+    }
+  }
+
+  fetch('data/pricing.json').then(r => r.json()).then(d => {
+    data = d;
+    document.getElementById('updated').textContent = d.updated;
+    document.getElementById('kwh').addEventListener('input', render);
+    render();
+  });
+</script>
+</body>
+</html>

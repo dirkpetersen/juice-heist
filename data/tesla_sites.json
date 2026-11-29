@@ -1,0 +1,596 @@
+{
+  "source": "Tesla app screenshots in temp/Tesla (IMG_5420 to IMG_5443), taken 2026-11-29 between 07:47 and 07:59 Pacific. Prices are the per-kWh rates shown in the app. Hours are local time, 24h clock. A band runs from 'from' up to 'to' (exclusive); if 'to' is smaller than 'from' the band wraps past midnight.",
+  "currency": "USD",
+  "congestion_fee_max_usd_per_min": 0.5,
+  "sites": [
+    {
+      "id": "tumwater_kingswood",
+      "name": "Tumwater, WA - Kingswood Drive SW",
+      "host": "Kingswood Commercial",
+      "max_kw": 325,
+      "screenshots": [
+        "IMG_5420"
+      ],
+      "bands": [
+        {
+          "from": 4,
+          "to": 9,
+          "usd_per_kwh": 0.21
+        },
+        {
+          "from": 9,
+          "to": 22,
+          "usd_per_kwh": 0.39
+        },
+        {
+          "from": 22,
+          "to": 4,
+          "usd_per_kwh": 0.21
+        }
+      ],
+      "lat": 47.00807,
+      "lon": -122.91037,
+      "coord_source": "approx: town centre, street not geocoded"
+    },
+    {
+      "id": "lacey_target",
+      "name": "Lacey, WA",
+      "host": "Target",
+      "max_kw": 250,
+      "screenshots": [
+        "IMG_5421"
+      ],
+      "bands": [
+        {
+          "from": 4,
+          "to": 8,
+          "usd_per_kwh": 0.2
+        },
+        {
+          "from": 8,
+          "to": 18,
+          "usd_per_kwh": 0.49
+        },
+        {
+          "from": 18,
+          "to": 22,
+          "usd_per_kwh": 0.45
+        },
+        {
+          "from": 22,
+          "to": 4,
+          "usd_per_kwh": 0.2
+        }
+      ],
+      "lat": 47.02639,
+      "lon": -122.80723,
+      "coord_source": "approx: street geocode \"Lacey, WA\""
+    },
+    {
+      "id": "tacoma_elmers_s_hosmer",
+      "name": "Tacoma, WA - South Hosmer Street",
+      "host": "Elmer's",
+      "max_kw": 325,
+      "screenshots": [
+        "IMG_5422",
+        "IMG_5438"
+      ],
+      "bands": [
+        {
+          "from": 4,
+          "to": 8,
+          "usd_per_kwh": 0.2
+        },
+        {
+          "from": 8,
+          "to": 20,
+          "usd_per_kwh": 0.47
+        },
+        {
+          "from": 20,
+          "to": 0,
+          "usd_per_kwh": 0.35
+        },
+        {
+          "from": 0,
+          "to": 4,
+          "usd_per_kwh": 0.2
+        }
+      ],
+      "lat": 47.21829,
+      "lon": -122.46193,
+      "coord_source": "approx: street geocode \"South Hosmer Street, Tacoma, WA\""
+    },
+    {
+      "id": "ridgefield_junction",
+      "name": "Ridgefield, WA - Junction Park & Ride",
+      "host": "Junction Park & Ride",
+      "max_kw": 250,
+      "screenshots": [
+        "IMG_5423"
+      ],
+      "bands": [
+        {
+          "from": 4,
+          "to": 11,
+          "usd_per_kwh": 0.29
+        },
+        {
+          "from": 11,
+          "to": 18,
+          "usd_per_kwh": 0.52
+        },
+        {
+          "from": 18,
+          "to": 23,
+          "usd_per_kwh": 0.28
+        },
+        {
+          "from": 23,
+          "to": 4,
+          "usd_per_kwh": 0.21
+        }
+      ],
+      "lat": 45.81707,
+      "lon": -122.68301,
+      "coord_source": "approx: street geocode \"Junction Park & Ride, Ridgefield, WA\""
+    },
+    {
+      "id": "vancouver_fred_meyer",
+      "name": "Vancouver, WA",
+      "host": "Fred Meyer",
+      "max_kw": 150,
+      "screenshots": [
+        "IMG_5424"
+      ],
+      "bands": [
+        {
+          "from": 4,
+          "to": 9,
+          "usd_per_kwh": 0.23
+        },
+        {
+          "from": 9,
+          "to": 21,
+          "usd_per_kwh": 0.47
+        },
+        {
+          "from": 21,
+          "to": 4,
+          "usd_per_kwh": 0.23
+        }
+      ],
+      "lat": 45.6307,
+      "lon": -122.67446,
+      "coord_source": "approx: street geocode \"Vancouver, WA\""
+    },
+    {
+      "id": "vancouver_winco_hwy99",
+      "name": "Vancouver, WA - Northeast Highway 99",
+      "host": "WinCo Foods",
+      "max_kw": 500,
+      "screenshots": [
+        "IMG_5425"
+      ],
+      "bands": [
+        {
+          "from": 4,
+          "to": 9,
+          "usd_per_kwh": 0.23
+        },
+        {
+          "from": 9,
+          "to": 21,
+          "usd_per_kwh": 0.47
+        },
+        {
+          "from": 21,
+          "to": 4,
+          "usd_per_kwh": 0.23
+        }
+      ],
+      "lat": 45.65886,
+      "lon": -122.66469,
+      "coord_source": "approx: street geocode \"Northeast Highway 99, Vancouver, WA\""
+    },
+    {
+      "id": "tigard_fred_meyer",
+      "name": "Tigard, OR - Southwest Pacific Highway",
+      "host": "Fred Meyer",
+      "max_kw": 500,
+      "screenshots": [
+        "IMG_5426"
+      ],
+      "bands": [
+        {
+          "from": 4,
+          "to": 9,
+          "usd_per_kwh": 0.21
+        },
+        {
+          "from": 9,
+          "to": 13,
+          "usd_per_kwh": 0.54
+        },
+        {
+          "from": 13,
+          "to": 20,
+          "usd_per_kwh": 0.58
+        },
+        {
+          "from": 20,
+          "to": 0,
+          "usd_per_kwh": 0.35
+        },
+        {
+          "from": 0,
+          "to": 4,
+          "usd_per_kwh": 0.21
+        }
+      ],
+      "lat": 45.43952,
+      "lon": -122.75219,
+      "coord_source": "approx: street geocode \"Southwest Pacific Highway, Tigard, OR\""
+    },
+    {
+      "id": "wilsonville_argyle",
+      "name": "Wilsonville, OR - Argyle Square",
+      "host": "Argyle Square",
+      "max_kw": 325,
+      "screenshots": [
+        "IMG_5427"
+      ],
+      "bands": [
+        {
+          "from": 4,
+          "to": 9,
+          "usd_per_kwh": 0.25
+        },
+        {
+          "from": 9,
+          "to": 19,
+          "usd_per_kwh": 0.52
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "usd_per_kwh": 0.38
+        },
+        {
+          "from": 23,
+          "to": 4,
+          "usd_per_kwh": 0.25
+        }
+      ],
+      "lat": 45.33382,
+      "lon": -122.76253
+    },
+    {
+      "id": "woodburn_elmers",
+      "name": "Woodburn, OR",
+      "host": "Elmer's",
+      "max_kw": 250,
+      "screenshots": [
+        "IMG_5428"
+      ],
+      "bands": [
+        {
+          "from": 4,
+          "to": 9,
+          "usd_per_kwh": 0.38
+        },
+        {
+          "from": 9,
+          "to": 14,
+          "usd_per_kwh": 0.49
+        },
+        {
+          "from": 14,
+          "to": 18,
+          "usd_per_kwh": 0.56
+        },
+        {
+          "from": 18,
+          "to": 23,
+          "usd_per_kwh": 0.46
+        },
+        {
+          "from": 23,
+          "to": 4,
+          "usd_per_kwh": 0.38
+        }
+      ],
+      "lat": 45.14373,
+      "lon": -122.85537,
+      "coord_source": "approx: street geocode \"Woodburn, OR\""
+    },
+    {
+      "id": "keizer_target",
+      "name": "Keizer, OR",
+      "host": "Target",
+      "max_kw": 325,
+      "screenshots": [
+        "IMG_5429"
+      ],
+      "bands": [
+        {
+          "from": 4,
+          "to": 8,
+          "usd_per_kwh": 0.22
+        },
+        {
+          "from": 8,
+          "to": 12,
+          "usd_per_kwh": 0.41
+        },
+        {
+          "from": 12,
+          "to": 19,
+          "usd_per_kwh": 0.46
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "usd_per_kwh": 0.41
+        },
+        {
+          "from": 23,
+          "to": 4,
+          "usd_per_kwh": 0.22
+        }
+      ],
+      "lat": 44.9969,
+      "lon": -123.02663,
+      "coord_source": "approx: street geocode \"Keizer, OR\""
+    },
+    {
+      "id": "salem_target",
+      "name": "Salem, OR",
+      "host": "Target",
+      "max_kw": 250,
+      "screenshots": [
+        "IMG_5430"
+      ],
+      "bands": [
+        {
+          "from": 4,
+          "to": 8,
+          "usd_per_kwh": 0.21
+        },
+        {
+          "from": 8,
+          "to": 12,
+          "usd_per_kwh": 0.41
+        },
+        {
+          "from": 12,
+          "to": 19,
+          "usd_per_kwh": 0.5
+        },
+        {
+          "from": 19,
+          "to": 0,
+          "usd_per_kwh": 0.41
+        },
+        {
+          "from": 0,
+          "to": 4,
+          "usd_per_kwh": 0.21
+        }
+      ],
+      "lat": 44.93916,
+      "lon": -123.03312,
+      "coord_source": "approx: street geocode \"Salem, OR\""
+    },
+    {
+      "id": "albany_winco",
+      "name": "Albany, OR",
+      "host": "WinCo Foods",
+      "max_kw": 500,
+      "screenshots": [
+        "IMG_5431",
+        "IMG_5432"
+      ],
+      "flat_usd_per_kwh": 0.44,
+      "note": "App showed one flat rate, no time-of-day bands",
+      "lat": 44.63651,
+      "lon": -123.10593,
+      "coord_source": "approx: street geocode \"Albany, OR\""
+    },
+    {
+      "id": "kelso_panera",
+      "name": "Kelso, WA",
+      "host": "Panera Bread",
+      "max_kw": 250,
+      "screenshots": [
+        "IMG_5433"
+      ],
+      "flat_usd_per_kwh": 0.42,
+      "note": "App showed one flat rate, no time-of-day bands",
+      "lat": 46.14212,
+      "lon": -122.9053,
+      "coord_source": "approx: street geocode \"Kelso, WA\""
+    },
+    {
+      "id": "chehalis_home_depot",
+      "name": "Chehalis, WA",
+      "host": "Home Depot",
+      "max_kw": 250,
+      "screenshots": [
+        "IMG_5434"
+      ],
+      "flat_usd_per_kwh": 0.42,
+      "note": "App showed one flat rate, no time-of-day bands",
+      "lat": 46.65997,
+      "lon": -122.96343,
+      "coord_source": "approx: street geocode \"Chehalis, WA\""
+    },
+    {
+      "id": "centralia_outlets",
+      "name": "Centralia, WA",
+      "host": "Centralia Outlets",
+      "max_kw": 150,
+      "screenshots": [
+        "IMG_5435"
+      ],
+      "flat_usd_per_kwh": 0.42,
+      "note": "App showed one flat rate, no time-of-day bands",
+      "lat": 46.72973,
+      "lon": -122.97745
+    },
+    {
+      "id": "rochester_station88",
+      "name": "Rochester, WA",
+      "host": "Station 88",
+      "max_kw": 250,
+      "screenshots": [
+        "IMG_5436"
+      ],
+      "flat_usd_per_kwh": 0.42,
+      "note": "App showed one flat rate, no time-of-day bands",
+      "lat": 46.82874,
+      "lon": -123.07263,
+      "coord_source": "approx: street geocode \"Rochester, WA\""
+    },
+    {
+      "id": "tumwater_pilot",
+      "name": "Tumwater, WA",
+      "host": "Pilot",
+      "max_kw": 250,
+      "screenshots": [
+        "IMG_5437"
+      ],
+      "flat_usd_per_kwh": 0.42,
+      "note": "App showed one flat rate, no time-of-day bands",
+      "lat": 47.00807,
+      "lon": -122.91037,
+      "coord_source": "approx: street geocode \"Tumwater, WA\""
+    },
+    {
+      "id": "tacoma_mall_s_steele",
+      "name": "Tacoma, WA - South Steele Street",
+      "host": "Tacoma Mall",
+      "max_kw": 250,
+      "screenshots": [
+        "IMG_5439"
+      ],
+      "bands": [
+        {
+          "from": 4,
+          "to": 10,
+          "usd_per_kwh": 0.24
+        },
+        {
+          "from": 10,
+          "to": 20,
+          "usd_per_kwh": 0.42
+        },
+        {
+          "from": 20,
+          "to": 0,
+          "usd_per_kwh": 0.38
+        },
+        {
+          "from": 0,
+          "to": 4,
+          "usd_per_kwh": 0.24
+        }
+      ],
+      "lat": 47.25276,
+      "lon": -122.46828,
+      "coord_source": "approx: street geocode \"South Steele Street, Tacoma, WA\""
+    },
+    {
+      "id": "tacoma_rainer_place",
+      "name": "Tacoma, WA - South 40th Street",
+      "host": "Rainer Place",
+      "max_kw": 325,
+      "screenshots": [
+        "IMG_5440"
+      ],
+      "bands": [
+        {
+          "from": 4,
+          "to": 9,
+          "usd_per_kwh": 0.22
+        },
+        {
+          "from": 9,
+          "to": 23,
+          "usd_per_kwh": 0.44
+        },
+        {
+          "from": 23,
+          "to": 4,
+          "usd_per_kwh": 0.22
+        }
+      ],
+      "lat": 47.22087,
+      "lon": -122.436,
+      "coord_source": "approx: street geocode \"South 40th Street, Tacoma, WA\""
+    },
+    {
+      "id": "federal_way_center_plaza",
+      "name": "Federal Way, WA - South 320th Street",
+      "host": "Center Plaza",
+      "max_kw": 325,
+      "screenshots": [
+        "IMG_5441"
+      ],
+      "bands": [
+        {
+          "from": 4,
+          "to": 8,
+          "usd_per_kwh": 0.2
+        },
+        {
+          "from": 8,
+          "to": 20,
+          "usd_per_kwh": 0.46
+        },
+        {
+          "from": 20,
+          "to": 0,
+          "usd_per_kwh": 0.39
+        },
+        {
+          "from": 0,
+          "to": 4,
+          "usd_per_kwh": 0.2
+        }
+      ],
+      "lat": 47.31508,
+      "lon": -122.28395,
+      "coord_source": "approx: street geocode \"South 320th Street, Federal Way, WA\""
+    },
+    {
+      "id": "tukwila_park_place",
+      "name": "Tukwila, WA - Southcenter Parkway",
+      "host": "Park Place",
+      "max_kw": 250,
+      "screenshots": [
+        "IMG_5442",
+        "IMG_5443"
+      ],
+      "bands": [
+        {
+          "from": 4,
+          "to": 8,
+          "usd_per_kwh": 0.29
+        },
+        {
+          "from": 8,
+          "to": 23,
+          "usd_per_kwh": 0.45
+        },
+        {
+          "from": 23,
+          "to": 4,
+          "usd_per_kwh": 0.2
+        }
+      ],
+      "lat": 47.44738,
+      "lon": -122.26365
+    }
+  ]
+}

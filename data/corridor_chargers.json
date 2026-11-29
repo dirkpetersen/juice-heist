@@ -1,0 +1,296 @@
+{
+  "stations_scanned": 1600,
+  "count": 15,
+  "stations": [
+    {
+      "id": 65864,
+      "name": "Cascade Select Market - Castle Rock",
+      "network": "EVCS",
+      "address": "204 Cowlitz Street West",
+      "city": "Castle Rock",
+      "state": "WA",
+      "zip": "98511",
+      "lat": 46.2757149,
+      "lon": -122.910486,
+      "dc_fast_ports": 2,
+      "level2_ports": 1,
+      "connectors": [
+        "CHADEMO",
+        "J1772",
+        "J1772COMBO"
+      ],
+      "access": "public",
+      "status": "E"
+    },
+    {
+      "id": 191438,
+      "name": "LC TRANSIT MELLEN ST. 1",
+      "network": "ChargePoint Network",
+      "address": "12 Airport Rd",
+      "city": "Centralia",
+      "state": "WA",
+      "zip": "98531",
+      "lat": 46.711331,
+      "lon": -122.976491,
+      "dc_fast_ports": 1,
+      "level2_ports": null,
+      "connectors": [
+        "CHADEMO",
+        "J1772COMBO"
+      ],
+      "access": "public",
+      "status": "E"
+    },
+    {
+      "id": 65861,
+      "name": "Wendys - Centralia",
+      "network": "EVCS",
+      "address": "817 Harrison Avenue",
+      "city": "Centralia",
+      "state": "WA",
+      "zip": "98531",
+      "lat": 46.7252937,
+      "lon": -122.9742834,
+      "dc_fast_ports": 2,
+      "level2_ports": 1,
+      "connectors": [
+        "CHADEMO",
+        "J1772",
+        "J1772COMBO"
+      ],
+      "access": "public",
+      "status": "E"
+    },
+    {
+      "id": 166926,
+      "name": "The Hub at Lacey Office Space: 676 Woodland Square Loop SE, Lacey",
+      "network": "EV Connect",
+      "address": "676 Woodland Square Loop SE",
+      "city": "Lacey",
+      "state": "WA",
+      "zip": "98503",
+      "lat": 47.041828,
+      "lon": -122.825276,
+      "dc_fast_ports": 2,
+      "level2_ports": 8,
+      "connectors": [
+        "CHADEMO",
+        "J1772",
+        "J1772COMBO"
+      ],
+      "access": "public",
+      "status": "E"
+    },
+    {
+      "id": 204497,
+      "name": "OLYMPIA LILLY R PETROCARD 1",
+      "network": "ChargePoint Network",
+      "address": "501 Lilly Rd SE",
+      "city": "Olympia",
+      "state": "WA",
+      "zip": "98501",
+      "lat": 47.0447,
+      "lon": -122.845,
+      "dc_fast_ports": 1,
+      "level2_ports": null,
+      "connectors": [
+        "CHADEMO",
+        "J1772COMBO"
+      ],
+      "access": "public",
+      "status": "E"
+    },
+    {
+      "id": 204664,
+      "name": "OLYMPIA LILLY R PETROCARD 2",
+      "network": "ChargePoint Network",
+      "address": "501 Lilly Rd SE",
+      "city": "Olympia",
+      "state": "WA",
+      "zip": "98501",
+      "lat": 47.044508,
+      "lon": -122.845096,
+      "dc_fast_ports": 1,
+      "level2_ports": null,
+      "connectors": [
+        "CHADEMO",
+        "J1772COMBO"
+      ],
+      "access": "public",
+      "status": "E"
+    },
+    {
+      "id": 65866,
+      "name": "Country Cafe - Ridgefield",
+      "network": "EVCS",
+      "address": "6370 N 1st Circle,",
+      "city": "Ridgefield",
+      "state": "WA",
+      "zip": "98642",
+      "lat": 45.8176127,
+      "lon": -122.683566,
+      "dc_fast_ports": 2,
+      "level2_ports": 1,
+      "connectors": [
+        "CHADEMO",
+        "J1772",
+        "J1772COMBO"
+      ],
+      "access": "public",
+      "status": "E"
+    },
+    {
+      "id": 236752,
+      "name": "VOLVO CAR USA SEATTLE DC1",
+      "network": "ChargePoint Network",
+      "address": "1st Ave S & S Stacy St",
+      "city": "Seattle",
+      "state": "WA",
+      "zip": "98134",
+      "lat": 47.5816,
+      "lon": -122.334883,
+      "dc_fast_ports": 1,
+      "level2_ports": null,
+      "connectors": [
+        "CHADEMO",
+        "J1772COMBO"
+      ],
+      "access": "public",
+      "status": "E"
+    },
+    {
+      "id": 236753,
+      "name": "VOLVO CAR USA SEATTLE DC2",
+      "network": "ChargePoint Network",
+      "address": "1st Ave S & S Stacy St",
+      "city": "Seattle",
+      "state": "WA",
+      "zip": "98134",
+      "lat": 47.581601,
+      "lon": -122.334848,
+      "dc_fast_ports": 1,
+      "level2_ports": null,
+      "connectors": [
+        "CHADEMO",
+        "J1772COMBO"
+      ],
+      "access": "public",
+      "status": "E"
+    },
+    {
+      "id": 236754,
+      "name": "VOLVO CAR USA SEATTLE DC3",
+      "network": "ChargePoint Network",
+      "address": "1st Ave S & S Stacy St",
+      "city": "Seattle",
+      "state": "WA",
+      "zip": "98134",
+      "lat": 47.5816,
+      "lon": -122.33481,
+      "dc_fast_ports": 1,
+      "level2_ports": null,
+      "connectors": [
+        "CHADEMO",
+        "J1772COMBO"
+      ],
+      "access": "public",
+      "status": "E"
+    },
+    {
+      "id": 236755,
+      "name": "VOLVO CAR USA SEATTLE DC4",
+      "network": "ChargePoint Network",
+      "address": "1st Ave S & S Stacy St",
+      "city": "Seattle",
+      "state": "WA",
+      "zip": "98134",
+      "lat": 47.581595,
+      "lon": -122.334777,
+      "dc_fast_ports": 1,
+      "level2_ports": null,
+      "connectors": [
+        "J1772COMBO",
+        "TESLA"
+      ],
+      "access": "public",
+      "status": "E"
+    },
+    {
+      "id": 171349,
+      "name": "CITY LIGHT TUKWILA 1",
+      "network": "ChargePoint Network",
+      "address": "13050 Interurban Ave S",
+      "city": "Tukwila",
+      "state": "WA",
+      "zip": "98168",
+      "lat": 47.485044,
+      "lon": -122.272604,
+      "dc_fast_ports": 1,
+      "level2_ports": null,
+      "connectors": [
+        "CHADEMO",
+        "J1772COMBO"
+      ],
+      "access": "public",
+      "status": "E"
+    },
+    {
+      "id": 73412,
+      "name": "Shell Gas Station - Tumwater",
+      "network": "EVCS",
+      "address": "6131 Capital Blvd",
+      "city": "Tumwater",
+      "state": "WA",
+      "zip": "98501",
+      "lat": 46.993561,
+      "lon": -122.907761,
+      "dc_fast_ports": 2,
+      "level2_ports": 1,
+      "connectors": [
+        "CHADEMO",
+        "J1772",
+        "J1772COMBO"
+      ],
+      "access": "public",
+      "status": "E"
+    },
+    {
+      "id": 204258,
+      "name": "CPU DC STATION 1",
+      "network": "ChargePoint Network",
+      "address": "850 Officers Row",
+      "city": "Vancouver",
+      "state": "WA",
+      "zip": "98661",
+      "lat": 45.629395,
+      "lon": -122.663203,
+      "dc_fast_ports": 1,
+      "level2_ports": null,
+      "connectors": [
+        "CHADEMO",
+        "J1772COMBO"
+      ],
+      "access": "public",
+      "status": "T"
+    },
+    {
+      "id": 204259,
+      "name": "CPU DC STATION 2",
+      "network": "ChargePoint Network",
+      "address": "850 Officers Row",
+      "city": "Vancouver",
+      "state": "WA",
+      "zip": "98661",
+      "lat": 45.629428,
+      "lon": -122.663273,
+      "dc_fast_ports": 1,
+      "level2_ports": null,
+      "connectors": [
+        "CHADEMO",
+        "J1772COMBO"
+      ],
+      "access": "public",
+      "status": "E"
+    }
+  ]
+}

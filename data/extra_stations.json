@@ -1,0 +1,28 @@
+{
+  "note": "Stations the owner named. Prices are the owner's figures, not checked against the network app.",
+  "stations": [
+    {
+      "id": "lake_oswego_chargepoint",
+      "name": "ChargePoint, Lake Oswego (AAA, 6 Centerpointe Dr)",
+      "network": "ChargePoint Network",
+      "lat": 45.42149,
+      "lon": -122.73999,
+      "location_source": "geocoded from street address (OpenStreetMap building)",
+      "dc_fast": true,
+      "max_kw": 62,
+      "usd_per_kwh": 0.25
+    },
+    {
+      "id": "first_alternative_corvallis_chargepoint",
+      "name": "ChargePoint, First Alt Co-op Corvallis (1007 SE 3rd St)",
+      "network": "ChargePoint Network",
+      "lat": 44.553799,
+      "lon": -123.264575,
+      "location_source": "coordinates from Open Charge Map POI 371964",
+      "dc_fast": true,
+      "max_kw": 62,
+      "usd_per_kwh": 0.26,
+      "session_fee_usd": 0.99
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+name: update dashboard
+
+on:
+  schedule:
+    - cron: "0 9 * * *"     # daily 09:00 UTC: refresh the station list
+    - cron: "5 * * * 1-6"   # hourly on UTC Mon to Sat; the window check below picks the Pacific weekdays
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-dashboard
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check Pacific weekday window (hourly runs only)
+        id: window
+        run: |
+          dow=$(TZ=America/Los_Angeles date +%u)   # 1 = Monday ... 7 = Sunday
+          hour=$(TZ=America/Los_Angeles date +%H | sed 's/^0//')
+          hour=${hour:-0}
+          if [ "$dow" -le 5 ] && [ "$hour" -ge 4 ] && [ "$hour" -lt 22 ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "Pacific day $dow, hour $hour: run=$(grep run= "$GITHUB_OUTPUT" | tail -1 | cut -d= -f2)"
+
+      - name: Download EV stations (daily and manual runs)
+        if: github.event.schedule == '0 9 * * *' || github.event_name == 'workflow_dispatch'
+        env:
+          NREL_API_KEY: ${{ secrets.NREL_API_KEY }}
+        run: |
+          python3 scripts/fetch_afdc.py
+          python3 scripts/filter_corridor.py
+
+      - name: Rebuild price map for the current hour
+        if: steps.window.outputs.run == 'true' || github.event.schedule == '0 9 * * *' || github.event_name == 'workflow_dispatch'
+        run: |
+          python3 scripts/make_map.py
+
+      - name: Commit changes
+        if: steps.window.outputs.run == 'true' || github.event.schedule == '0 9 * * *' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "Update dashboard data"
+            git push
+          fi

@@ -1,0 +1,43 @@
+{
+  "updated": "2026-11-29",
+  "route": {
+    "from": "Seattle, WA",
+    "to": "Corvallis, OR",
+    "distance_miles": null,
+    "note": "Distance not yet verified. Fill in before using route cost estimates."
+  },
+  "vehicles": {
+    "tesla_model_s_lr_plus": { "name": "2021 Tesla Model S Long Range Plus", "max_kw": 250 },
+    "ford_f150_lightning_flash": { "name": "2025 Ford F-150 Lightning Flash", "max_kw": 190 }
+  },
+  "options": [
+    {
+      "id": "ford_fast_charge_subscribed",
+      "vehicle": "ford_f150_lightning_flash",
+      "name": "Ford fast charging with $13/month subscription",
+      "monthly_fee": 13,
+      "price_per_kwh": null,
+      "status": "per-kWh rate pending",
+      "source": "owner"
+    },
+    {
+      "id": "evcs_subscription",
+      "vehicle": "ford_f150_lightning_flash",
+      "name": "EVCS plan, $60/month",
+      "monthly_fee": 60,
+      "price_per_kwh": 0.30,
+      "max_kw": 200,
+      "status": "confirmed by owner",
+      "source": "owner",
+      "note": "Owner wrote '200KW flat for $0.30 kWh until used up'. Read as: $0.30/kWh at up to 200 kW."
+    },
+    {
+      "id": "tesla_supercharger",
+      "vehicle": "tesla_model_s_lr_plus",
+      "name": "Tesla Supercharger",
+      "monthly_fee": 0,
+      "status": "pending: price photos not yet copied from Google Drive tmp/tesla",
+      "bands": []
+    }
+  ]
+}

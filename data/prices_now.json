@@ -1,0 +1,175 @@
+{
+  "hour": 9,
+  "built": "2026-11-29T09:19-08:00",
+  "tesla": [
+    {
+      "name": "Tumwater, WA - Kingswood Drive SW",
+      "host": "Kingswood Commercial",
+      "usd_per_kwh": 0.39
+    },
+    {
+      "name": "Lacey, WA",
+      "host": "Target",
+      "usd_per_kwh": 0.49
+    },
+    {
+      "name": "Tacoma, WA - South Hosmer Street",
+      "host": "Elmer's",
+      "usd_per_kwh": 0.47
+    },
+    {
+      "name": "Ridgefield, WA - Junction Park & Ride",
+      "host": "Junction Park & Ride",
+      "usd_per_kwh": 0.29
+    },
+    {
+      "name": "Vancouver, WA",
+      "host": "Fred Meyer",
+      "usd_per_kwh": 0.47
+    },
+    {
+      "name": "Vancouver, WA - Northeast Highway 99",
+      "host": "WinCo Foods",
+      "usd_per_kwh": 0.47
+    },
+    {
+      "name": "Tigard, OR - Southwest Pacific Highway",
+      "host": "Fred Meyer",
+      "usd_per_kwh": 0.54
+    },
+    {
+      "name": "Wilsonville, OR - Argyle Square",
+      "host": "Argyle Square",
+      "usd_per_kwh": 0.52
+    },
+    {
+      "name": "Woodburn, OR",
+      "host": "Elmer's",
+      "usd_per_kwh": 0.49
+    },
+    {
+      "name": "Keizer, OR",
+      "host": "Target",
+      "usd_per_kwh": 0.41
+    },
+    {
+      "name": "Salem, OR",
+      "host": "Target",
+      "usd_per_kwh": 0.41
+    },
+    {
+      "name": "Albany, OR",
+      "host": "WinCo Foods",
+      "usd_per_kwh": 0.44
+    },
+    {
+      "name": "Kelso, WA",
+      "host": "Panera Bread",
+      "usd_per_kwh": 0.42
+    },
+    {
+      "name": "Chehalis, WA",
+      "host": "Home Depot",
+      "usd_per_kwh": 0.42
+    },
+    {
+      "name": "Centralia, WA",
+      "host": "Centralia Outlets",
+      "usd_per_kwh": 0.42
+    },
+    {
+      "name": "Rochester, WA",
+      "host": "Station 88",
+      "usd_per_kwh": 0.42
+    },
+    {
+      "name": "Tumwater, WA",
+      "host": "Pilot",
+      "usd_per_kwh": 0.42
+    },
+    {
+      "name": "Tacoma, WA - South Steele Street",
+      "host": "Tacoma Mall",
+      "usd_per_kwh": 0.24
+    },
+    {
+      "name": "Tacoma, WA - South 40th Street",
+      "host": "Rainer Place",
+      "usd_per_kwh": 0.44
+    },
+    {
+      "name": "Federal Way, WA - South 320th Street",
+      "host": "Center Plaza",
+      "usd_per_kwh": 0.46
+    },
+    {
+      "name": "Tukwila, WA - Southcenter Parkway",
+      "host": "Park Place",
+      "usd_per_kwh": 0.45
+    }
+  ],
+  "stations_scanned": 1600,
+  "stations_total": 5375,
+  "other": [
+    {
+      "city": "Castle Rock",
+      "network": "EVCS",
+      "dc_ports": 2
+    },
+    {
+      "city": "Centralia",
+      "network": "ChargePoint Network",
+      "dc_ports": 1
+    },
+    {
+      "city": "Centralia",
+      "network": "EVCS",
+      "dc_ports": 2
+    },
+    {
+      "city": "Lacey",
+      "network": "EV Connect",
+      "dc_ports": 2
+    },
+    {
+      "city": "Olympia",
+      "network": "ChargePoint Network",
+      "dc_ports": 2
+    },
+    {
+      "city": "Ridgefield",
+      "network": "EVCS",
+      "dc_ports": 2
+    },
+    {
+      "city": "Seattle",
+      "network": "ChargePoint Network",
+      "dc_ports": 4
+    },
+    {
+      "city": "Tukwila",
+      "network": "ChargePoint Network",
+      "dc_ports": 1
+    },
+    {
+      "city": "Tumwater",
+      "network": "EVCS",
+      "dc_ports": 2
+    },
+    {
+      "city": "Vancouver",
+      "network": "ChargePoint Network",
+      "dc_ports": 2
+    }
+  ],
+  "owner_named": [
+    {
+      "name": "ChargePoint, Lake Oswego (AAA, 6 Centerpointe Dr)",
+      "usd_per_kwh": 0.25
+    },
+    {
+      "name": "ChargePoint, First Alt Co-op Corvallis (1007 SE 3rd St)",
+      "usd_per_kwh": 0.26
+    }
+  ]
+}
