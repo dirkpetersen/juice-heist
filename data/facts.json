@@ -31,13 +31,11 @@
     },
     {
       "id": "evcs_60_plan",
-      "topic": "EVCS $60 per month plan with 200 kW at $0.30 per kWh",
-      "claim": "Owner says: $60 per month, 200 kW flat rate of $0.30 per kWh until the allowance is used.",
-      "status": "conflict",
-      "source": "https://evcs.com/plans/standard",
-      "source_2": "https://www.evcs.com/plans-old",
-      "published": "Standard plan: $49.99 per month, 200 kWh per month, effective $0.25 per kWh, $0.39 per kWh after the allowance.",
-      "note": "No published plan matches $60 with 200 kW. The published figure is 200 kWh (energy), not 200 kW (power). Check your contract or the EVCS app before you plan around $60."
+      "topic": "EVCS Standard plan: $60 per month for 200 kWh",
+      "claim": "$60 per month buys 200 kWh, which is $0.30 per kWh, until the allowance is used. After that, the standard rate of $0.59 per kWh applies.",
+      "status": "confirmed",
+      "source": "owner, 2026-11-29 (current plan terms)",
+      "note": "The owner confirmed the current terms. Older published pages showed $49.99 for 200 kWh; those are out of date."
     },
     {
       "id": "evcs_plan_range",

@@ -151,16 +151,16 @@ def chargers(car, evcs, member, pts, cum):
     out = []
     tag, mult = ("Tesla", 1.0) if car == "T" else (("Tesla membership", 1.0) if member
                                                    else ("Tesla, non-member", A["tesla_nonmember_factor"]))
-    for s in json.loads((DATA / "tesla_sites.json").read_text())["sites"]:
+    for s in json.loads((DATA / "pricing-tesla.json").read_text())["sites"]:
         if "lat" not in s:
             continue
         m, off = locate(pts, cum, s["lat"], s["lon"])
-        out.append({"name": f"{s['name']} ({tag})", "mile": m, "off": off, "kw": s.get("max_kw") or 150,
+        out.append({"id": s["id"], "name": f"{s['name']} ({tag})", "mile": m, "off": off, "kw": s.get("max_kw") or 150,
                     "kind": "tesla", "site": s, "mult": mult})
     for s in json.loads((DATA / "extra_stations.json").read_text())["stations"]:
         m, off = locate(pts, cum, s["lat"], s["lon"])
         kw = s.get("max_kw_shared") if A["assume_shared_stalls"] and s.get("max_kw_shared") else s.get("max_kw")
-        node = {"name": s["name"], "mile": m, "off": off, "kw": kw or A["evcs_assumed_max_kw"],
+        node = {"id": s["id"], "name": s["name"], "mile": m, "off": off, "kw": kw or A["evcs_assumed_max_kw"],
                 "kind": "flat", "usd": s["usd_per_kwh"], "fee": s.get("session_fee_usd", 0.0)}
         if s["network"] != "EVCS" and not A["allow_chargepoint"]:
             continue
@@ -204,17 +204,17 @@ def search(car, depart_t, evcs, member, stay, pts, cum, C, cap=None, vot=None):
 
     stay_entries = []
     if stay:
-        alb = next(s for s in json.loads((DATA / "tesla_sites.json").read_text())["sites"] if s["id"] == A["albany_stop"])
+        alb = next(s for s in json.loads((DATA / "pricing-tesla.json").read_text())["sites"] if s["id"] == A["albany_stop"])
         d_alb = C - locate(pts, cum, alb["lat"], alb["lon"])[0]
         kwh = (A["stay_local_miles_day"] + 2 * d_alb) * effs["in"]
         if A["stay_charger"] == "corvallis_chargepoint":  # First Alt ChargePoint, 62 kW, during the work day
             fa = next(s for s in json.loads((DATA / "extra_stations.json").read_text())["stations"]
                       if s["id"] == "first_alternative_corvallis_chargepoint")
-            where, hour, p, fee = f"{fa['name']}, daytime", 12.0, fa["usd_per_kwh"], fa.get("session_fee_usd", 0.0)
+            cid, where, hour, p, fee = fa["id"], f"{fa['name']}, daytime", 12.0, fa["usd_per_kwh"], fa.get("session_fee_usd", 0.0)
         else:
-            where, hour, p, fee = f"{alb['name']} (Tesla), evening", 18.5, price_at(alb, 18), 0.0
+            cid, where, hour, p, fee = alb["id"], f"{alb['name']} (Tesla), evening", 18.5, price_at(alb, 18), 0.0
         for day in (1, 2):  # Tue, Wed
-            stay_entries.append({"type": "stay", "leg": "in", "where": where, "t": day * 24 + hour, "kwh": kwh,
+            stay_entries.append({"type": "stay", "leg": "in", "charger_id": cid, "where": where, "t": day * 24 + hour, "kwh": kwh,
                                  "shown": p, "cost": kwh * p + fee, "real": kwh * p + fee, "tesla": False})
 
     heap = [(0.0, 0, 0, B, 0.0, depart_t, ())]
@@ -236,7 +236,8 @@ def search(car, depart_t, evcs, member, stay, pts, cum, C, cap=None, vot=None):
             ent = [{"type": "arrive", "leg": "out", "t": t}]
             s2 = soc
             if car == "L":
-                ent.append({"type": "charge", "leg": "out", "where": "Corvallis campground (free top-up to 100 %)",
+                ent.append({"type": "charge", "leg": "out", "charger_id": None,  # campground outlet, not a listed charger
+                            "where": "Corvallis campground (free top-up to 100 %)",
                             "t": t, "kwh": B - soc, "shown": 0.0, "cost": 0.0, "real": 0.0, "tesla": False})
                 s2 = B
             ent += stay_entries
@@ -273,7 +274,7 @@ def search(car, depart_t, evcs, member, stay, pts, cum, C, cap=None, vot=None):
                     real = over * A["evcs_standard_usd_kwh"] / amt
                     cost = within * A["evcs_prepaid_usd_kwh"] + over * A["evcs_standard_usd_kwh"]
                     shown = cost / amt
-                ent = {"type": "charge", "leg": node["leg"], "where": node["name"], "t": t1, "kwh": amt,
+                ent = {"type": "charge", "leg": node["leg"], "charger_id": node["id"], "where": node["name"], "t": t1, "kwh": amt,
                        "shown": shown, "cost": cost, "real": amt * real + fee, "mile": node["mile"],
                        "evcs": node["kind"] == "evcs", "evcs_kwh": within,
                        "detour_kwh": 2 * node["off"] * eff, "leave": t3, "charge_min": ch_h * 60,
@@ -358,6 +359,7 @@ def plan(code, label, car, depart_t, pts, cum, C, evcs=False, member=True, stay=
         "inbound_hours": round(r["t_end"] - A["return_depart_h"], 2),
         "charge_minutes": round(sum(x.get("charge_min", 0.0) for x in stops)),
         "stops": [{"leg": "southbound" if x["leg"] == "out" else "northbound", "type": x["type"],
+                   "charger_id": x["charger_id"],
                    "where": x["where"], "arrive": when(x["t"]), "kwh": round(x["kwh"], 1),
                    "usd_per_kwh": round(x["shown"], 3), "cost_usd": round(x["cost"], 2),
                    "evcs_plan_kwh": round(x.get("evcs_kwh", 0.0), 1),
@@ -499,7 +501,17 @@ def compare_all():
     return path
 
 
+def charger_ids():
+    """All station ids across the station files. They share one id space, so other files can link to them."""
+    ids = [s["id"] for s in json.loads((DATA / "pricing-tesla.json").read_text())["sites"]]
+    ids += [s["id"] for s in json.loads((DATA / "extra_stations.json").read_text())["stations"]]
+    ids += [s["id"] for s in json.loads((DATA / "corridor_chargers.json").read_text())["stations"]]
+    assert len(ids) == len(set(ids)), "duplicate charger id"
+    return set(ids)
+
+
 def self_test():
+    ids = charger_ids()
     pts, cum = load_route()
     C = cum[-1]
     assert 240 < C < 275
@@ -521,6 +533,7 @@ def self_test():
         assert p["monthly_total_usd"] >= 0 and p["inbound_hours"] > C / A["speed_mph"]
         cheap = plan("TEST", "test", car, dep, pts, cum, C, evcs=True, member=False, vot=0.0)
         assert cheap["trip_charging_usd"] <= p["trip_charging_usd"] + 0.01, "money_only must not cost more"
+        assert all(s["charger_id"] in ids for s in p["stops"] if s["charger_id"] is not None)
     print("self-test passed")
 
 

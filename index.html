@@ -56,6 +56,7 @@
   .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
   .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
 
+  li.linked { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 10px; }
   .actions { display: grid; gap: 10px; margin-top: 14px; }
   .btn {
     display: flex; align-items: center; justify-content: center; min-height: 48px;
@@ -80,6 +81,10 @@
     <div class="stat"><b id="s-cheapest">–</b><span>cheapest Tesla now</span></div>
     <div class="stat"><b id="s-tesla">–</b><span>Tesla sites</span></div>
     <div class="stat"><b id="s-other">–</b><span>other stations</span></div>
+  </div>
+
+  <div class="actions">
+    <a class="btn" href="compare.html">Compare commute plans</a>
   </div>
 
   <section class="card map" aria-label="Map">
@@ -113,18 +118,22 @@
   <section class="card" aria-label="Other networks">
     <h2>Other DC fast chargers</h2>
     <ul class="list" id="other"></ul>
-    <p class="muted">No price data for these networks yet.</p>
+    <p class="muted">EVCS, EV Connect, IONNA and Walmart stations within reach of I-5. No price data for these networks yet.</p>
   </section>
-
-  <div class="actions">
-    <a class="btn" href="compare.html">Compare commute plans</a>
-    <a class="btn" href="calculator.html">Monthly cost calculator</a>
-  </div>
 
   <footer>
     <div id="built"></div>
-    Map and prices rebuild hourly on weekdays (Pacific). Station list updates daily.<br>
-    <a href="data/prices_now.json">raw prices (JSON)</a> &middot; <a href="data/corridor_chargers.json">stations (JSON)</a>
+    Map and prices rebuild every hour from 04:00 to 22:00 Pacific, every day. Station list updates daily.<br>
+    Data (JSON, chargers keyed by <code>id</code>):
+    <a href="data/pricing-tesla.json">Tesla pricing</a> &middot;
+    <a href="data/extra_stations.json">stations you named</a> &middot;
+    <a href="data/corridor_chargers.json">other stations</a> &middot;
+    <a href="data/prices_now.json">prices now</a> &middot;
+    <a href="data/vehicles.json">vehicles</a> &middot;
+    <a href="data/commute_comparison.json">commute comparison</a> &middot;
+    <a href="data/commute_plans.json">commute plans</a> &middot;
+    <a href="data/facts.json">facts</a> &middot;
+    <a href="data/i5_route.json">route</a>
   </footer>
 </main>
 
@@ -148,14 +157,14 @@
       document.getElementById('s-other').textContent = d.other.length;
 
       document.getElementById('tesla').innerHTML = tesla.map(t => `
-        <li>
+        <li id="${esc(t.id)}">
           <span class="price" style="background:${colour(t.usd_per_kwh)}">${cents(t.usd_per_kwh)}</span>
           <span class="meta"><b>${esc(t.name)}</b><small>${esc(t.host)}</small></span>
         </li>`).join('');
 
       const owner = d.owner_named || [];
       document.getElementById('owner').innerHTML = owner.length ? owner.map(o => `
-        <li>
+        <li id="${esc(o.id)}">
           <span class="price" style="background:${colour(o.usd_per_kwh)}">${cents(o.usd_per_kwh)}</span>
           <span class="meta"><b>${esc(o.name)}</b><small>your price</small></span>
         </li>`).join('') : '<li><span class="meta muted">None yet</span></li>';
@@ -173,10 +182,14 @@
 
       const other = [...d.other].sort((a, b) => (a.city || '').localeCompare(b.city || ''));
       document.getElementById('other').innerHTML = other.map(o => `
-        <li>
+        <li id="${esc(o.id)}">
           <span class="price" style="background:#e8eef4;color:#1f3b57">${o.dc_ports} DC</span>
           <span class="meta"><b>${esc(o.city)}</b><small>${esc(o.network)}</small></span>
         </li>`).join('');
+
+      // lists are built after load, so jump to a linked charger (index.html#<charger id>) by hand
+      const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) { target.classList.add('linked'); target.scrollIntoView({ block: 'center' }); }
     })
     .catch(() => {
       document.getElementById('subtitle').textContent = 'Prices could not be loaded. Try again later.';

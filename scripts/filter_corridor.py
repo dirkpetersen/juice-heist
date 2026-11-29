@@ -1,4 +1,4 @@
-"""Filter downloaded AFDC pages to ChargePoint and EVCS stations near the I-5 corridor.
+"""Filter downloaded AFDC pages to EVCS, EV Connect, IONNA and Walmart stations near the I-5 corridor.
 
 Input: temp/afdc/*.json (from scripts/fetch_afdc.py)
 Output: data/corridor_chargers.json
@@ -19,7 +19,7 @@ I5 = [tuple(p) for p in ROUTE]
 MAX_MILES = 1.0
 MI_PER_DEG_LAT = 69.0
 MI_PER_DEG_LON = 69.0 * 0.6947  # cos(46 deg), the middle of the route
-NETWORKS = ("chargepoint", "evcs", "walmart", "ev connect", "evconnect", "ionna")
+NETWORKS = ("evcs", "walmart", "ev connect", "evconnect", "ionna")  # Tesla comes from data/pricing-tesla.json
 
 
 def _to_miles(lat, lon):
@@ -59,7 +59,8 @@ def keep(s):
 
 def summarise(s):
     return {
-        "id": s.get("id"),
+        "id": f"afdc_{s['id']}",  # one id space with pricing-tesla and extra_stations, so files can link
+        "afdc_id": s.get("id"),
         "name": s.get("station_name"),
         "network": s.get("ev_network"),
         "address": s.get("street_address"),
@@ -79,13 +80,15 @@ def summarise(s):
 def self_test():
     # test points use route vertices so they sit on the line
     on = I5[len(I5) // 2]
-    a = {"ev_network": "ChargePoint Network", "latitude": on[0], "longitude": on[1], "ev_dc_fast_num": 2}
+    a = {"ev_network": "EVCS", "latitude": on[0], "longitude": on[1], "ev_dc_fast_num": 2}
     b = {"ev_network": "Tesla", "latitude": on[0], "longitude": on[1], "ev_dc_fast_num": 2}
     c = {"ev_network": "EVCS", "latitude": 40.0, "longitude": -122.7, "ev_dc_fast_num": 2}
-    d = {"ev_network": "ChargePoint Network", "latitude": on[0], "longitude": on[1], "ev_dc_fast_num": 0}
-    e = {"ev_network": "ChargePoint Network", "latitude": 47.6, "longitude": -122.1, "ev_dc_fast_num": 2}  # Bellevue, far from I-5
+    d = {"ev_network": "EVCS", "latitude": on[0], "longitude": on[1], "ev_dc_fast_num": 0}
+    e = {"ev_network": "EVCS", "latitude": 47.6, "longitude": -122.1, "ev_dc_fast_num": 2}  # Bellevue, far from I-5
     near = {"ev_network": "EVCS", "latitude": on[0], "longitude": on[1] + 0.01, "ev_dc_fast_num": 2}  # about 0.5 mi east
     far = {"ev_network": "EVCS", "latitude": on[0], "longitude": on[1] + 0.05, "ev_dc_fast_num": 2}  # about 2.4 mi east
+    cp = {"ev_network": "ChargePoint Network", "latitude": on[0], "longitude": on[1], "ev_dc_fast_num": 2}
+    assert not keep(cp)  # network not wanted
     assert keep(a) and not keep(b) and not keep(c) and not keep(d) and not keep(e)
     assert keep(near) and not keep(far)
     wm = {"ev_network": "Walmart", "latitude": on[0], "longitude": on[1], "ev_dc_fast_num": 2}

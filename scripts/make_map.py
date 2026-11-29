@@ -4,8 +4,8 @@ Writes:
   data/corridor_map.svg   the map shown on the Pages landing page
   data/prices_now.json    the price list shown under the map
 
-Tesla prices come from data/tesla_sites.json for the given hour.
-ChargePoint, EVCS and other network stations come from data/corridor_chargers.json.
+Tesla prices come from data/pricing-tesla.json for the given hour.
+EVCS, EV Connect, IONNA and Walmart stations come from data/corridor_chargers.json.
 Stations the owner named, with their prices, come from data/extra_stations.json.
 
 Run: python3 scripts/make_map.py            (uses the current Pacific hour)
@@ -92,10 +92,10 @@ def badge(x, y, price, ring, dashed=False):
 
 
 def tesla_rows(hour):
-    sites = json.loads((DATA / "tesla_sites.json").read_text())["sites"]
+    sites = json.loads((DATA / "pricing-tesla.json").read_text())["sites"]
     rows = []
     for s in sites:
-        rows.append({"name": s["name"], "host": s["host"], "usd_per_kwh": price_at(s, hour),
+        rows.append({"id": s["id"], "name": s["name"], "host": s["host"], "usd_per_kwh": price_at(s, hour),
                      "lat": s.get("lat"), "lon": s.get("lon")})
     return rows
 
@@ -105,8 +105,9 @@ def other_rows():
     groups = {}
     for st in stations["stations"]:
         key = (st["city"], st["network"], round(st["lat"], 3), round(st["lon"], 3))
-        g = groups.setdefault(key, {"city": st["city"], "network": st["network"], "dc_ports": 0,
-                                    "lat": st["lat"], "lon": st["lon"], "usd_per_kwh": None})
+        g = groups.setdefault(key, {"id": st["id"], "station_ids": [], "city": st["city"], "network": st["network"],
+                                    "dc_ports": 0, "lat": st["lat"], "lon": st["lon"], "usd_per_kwh": None})
+        g["station_ids"].append(st["id"])
         g["dc_ports"] += st.get("dc_fast_ports") or 0
     return stations["stations_scanned"], list(groups.values())
 
@@ -197,11 +198,11 @@ def build_prices(hour):
     return {
         "hour": hour,
         "built": now,
-        "tesla": [{"name": t["name"], "host": t["host"], "usd_per_kwh": t["usd_per_kwh"]} for t in tesla_rows(hour)],
+        "tesla": [{"id": t["id"], "name": t["name"], "host": t["host"], "usd_per_kwh": t["usd_per_kwh"]} for t in tesla_rows(hour)],
         "stations_scanned": scanned,
         "stations_total": TOTAL_STATIONS,
-        "other": [{"city": o["city"], "network": o["network"], "dc_ports": o["dc_ports"]} for o in others],
-        "owner_named": [{"name": e["name"], "usd_per_kwh": e["usd_per_kwh"]}
+        "other": [{"id": o["id"], "station_ids": o["station_ids"], "city": o["city"], "network": o["network"], "dc_ports": o["dc_ports"]} for o in others],
+        "owner_named": [{"id": e["id"], "name": e["name"], "usd_per_kwh": e["usd_per_kwh"]}
                         for e in json.loads((DATA / "extra_stations.json").read_text())["stations"]],
     }
 

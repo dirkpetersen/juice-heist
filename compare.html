@@ -130,6 +130,7 @@
   .stop-top { display: flex; justify-content: space-between; gap: 8px; }
   .stop-top .t { color: var(--muted); font-variant-numeric: tabular-nums; flex: 0 0 auto; }
   .stop-where { font-weight: 600; }
+  .stop-where a { color: inherit; text-decoration-color: var(--axis); text-underline-offset: 2px; }
   .stop-detail { color: var(--muted); font-size: .82rem; }
   .net { display: inline-block; font-size: .7rem; font-weight: 700; padding: 1px 6px; border-radius: 6px;
          border: 1px solid currentColor; margin-left: 4px; vertical-align: 1px; color: var(--muted); }
@@ -151,7 +152,7 @@
   <header>
     <h1>Commute plans: which subscriptions pay off</h1>
     <p>Seattle to Corvallis and back, one month of trips. Charging cost only; home charging is free (solar).</p>
-    <nav><a href="index.html">Map and prices</a><a href="calculator.html">Calculator</a></nav>
+    <nav><a href="index.html">Map and prices</a></nav>
   </header>
 
   <section class="card" aria-label="Scenario">
@@ -329,7 +330,9 @@ function stopHtml(st) {
   if (st.wait_minutes) bits.push(`then wait ${st.wait_minutes} min for the rush to end`);
   if (st.evcs_plan_kwh) bits.push(`${st.evcs_plan_kwh.toFixed(1)} kWh from the plan`);
   const label = st.type === "stay" ? "Corvallis week" : "";
-  return `<li class="${cls}"><div class="stop-top"><span class="stop-where">${esc(shortWhere(st.where))}${label ? `<span class="net">${label}</span>` : ""}</span>
+  const name = esc(shortWhere(st.where));
+  const where = st.charger_id ? `<a href="index.html#${encodeURIComponent(st.charger_id)}">${name}</a>` : name;
+  return `<li class="${cls}"><div class="stop-top"><span class="stop-where">${where}${label ? `<span class="net">${label}</span>` : ""}</span>
     <span class="t">${esc(t)}</span></div><div class="stop-detail">${esc(bits.join(" · "))}</div></li>`;
 }
 
@@ -401,7 +404,8 @@ fetch("data/commute_comparison.json", { cache: "no-store" }).then(r => r.json())
     <tr><th>Portland</th><td>Rush ${a.rush_windows_h.map(w => w.join("–")).join(" and ")} h on weekdays at ${a.rush_mph} mph (assumed)</td></tr>
     <tr><th>Trips</th><td>${a.trips_per_month} round trips a month; return leaves Corvallis Thursday 14:00, home by 22:00</td></tr>
     <tr><th>Tesla non-member</th><td>member rate × ${a.tesla_nonmember_factor}</td></tr>
-    <tr><th>Built</th><td>${esc(d.generated)}</td></tr></tbody></table>`;
+    <tr><th>Built</th><td>${esc(d.generated)}</td></tr>
+    <tr><th>Data</th><td><a href="data/commute_comparison.json">commute_comparison.json</a> · <a href="data/vehicles.json">vehicles.json</a> · <a href="data/pricing-tesla.json">pricing-tesla.json</a> · <a href="data/extra_stations.json">extra_stations.json</a>. Each stop has a <code>charger_id</code>; tap a stop name to open that charger.</td></tr></tbody></table>`;
   render();
 }).catch(err => {
   document.getElementById("hero").innerHTML = `<p class="err">Could not load the comparison data: ${esc(err.message)}</p>`;

@@ -1,4 +1,5 @@
-"""Build data/tesla_analysis.json from data/tesla_sites.json.
+"""Add the price analysis to data/pricing-tesla.json, the one Tesla pricing file (primary key: id).
+Per site: min, max and banded or flat. Top level: min, median and max across sites for each hour.
 
 Run: python3 scripts/analyse_tesla.py
 Self-check: python3 scripts/analyse_tesla.py --test
@@ -9,8 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITES = ROOT / "data" / "tesla_sites.json"
-OUT = ROOT / "data" / "tesla_analysis.json"
+PRICING = ROOT / "data" / "pricing-tesla.json"
 
 
 def price_at(site, hour):
@@ -36,21 +36,13 @@ def analyse(data):
             "median": round(statistics.median(prices), 3),
             "max": max(prices),
         })
-    per_site = []
     for s in sites:
         prices = [price_at(s, h) for h in range(24)]
-        per_site.append({
-            "id": s["id"],
-            "name": s["name"],
-            "max_kw": s["max_kw"],
-            "min_usd_per_kwh": min(prices),
-            "max_usd_per_kwh": max(prices),
-            "time_of_day_pricing": "flat" if "flat_usd_per_kwh" in s else "banded",
-        })
+        s.update(min_usd_per_kwh=min(prices), max_usd_per_kwh=max(prices),
+                 time_of_day_pricing="flat" if "flat_usd_per_kwh" in s else "banded")
     lowest = min(r["median"] for r in per_hour)
     highest = max(r["median"] for r in per_hour)
-    return {
-        "source": "data/tesla_sites.json",
+    data["analysis"] = {
         "method": "For each clock hour, the price of every site was read, then min, median and max were taken across the sites.",
         "site_count": len(sites),
         "banded_site_count": sum(1 for s in sites if "bands" in s),
@@ -59,8 +51,8 @@ def analyse(data):
         "most_expensive_hours_by_median": [r["hour"] for r in per_hour if r["median"] == highest],
         "median_range_usd_per_kwh": [lowest, highest],
         "per_hour": per_hour,
-        "per_site": per_site,
     }
+    return data
 
 
 def self_test():
@@ -81,7 +73,8 @@ if __name__ == "__main__":
     if "--test" in sys.argv:
         self_test()
         sys.exit(0)
-    data = json.loads(SITES.read_text())
-    result = analyse(data)
-    OUT.write_text(json.dumps(result, indent=2) + "\n")
-    print(f"wrote {OUT}")
+    data = analyse(json.loads(PRICING.read_text()))
+    ids = [s["id"] for s in data["sites"]]
+    assert len(ids) == len(set(ids)), "duplicate site id"
+    PRICING.write_text(json.dumps(data, indent=2) + "\n")
+    print(f"wrote {PRICING}")

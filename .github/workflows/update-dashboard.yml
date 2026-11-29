@@ -2,8 +2,8 @@ name: update dashboard
 
 on:
   schedule:
-    - cron: "0 9 * * *"     # daily 09:00 UTC: refresh the station list
-    - cron: "5 * * * 1-6"   # hourly on UTC Mon to Sat; the window check below picks the Pacific weekdays
+    - cron: "0 13 * * *"    # daily 13:00 UTC (05:00 or 06:00 Pacific): refresh the station list
+    - cron: "5 * * * *"     # hourly, every day; the window check below skips 23:00 to 04:00 Pacific
   workflow_dispatch:
 
 permissions:
@@ -23,21 +23,20 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Check Pacific weekday window (hourly runs only)
+      - name: Check Pacific hour window (hourly runs only)
         id: window
         run: |
-          dow=$(TZ=America/Los_Angeles date +%u)   # 1 = Monday ... 7 = Sunday
           hour=$(TZ=America/Los_Angeles date +%H | sed 's/^0//')
           hour=${hour:-0}
-          if [ "$dow" -le 5 ] && [ "$hour" -ge 4 ] && [ "$hour" -lt 22 ]; then
+          if [ "$hour" -ge 4 ] && [ "$hour" -lt 23 ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
           fi
-          echo "Pacific day $dow, hour $hour: run=$(grep run= "$GITHUB_OUTPUT" | tail -1 | cut -d= -f2)"
+          echo "Pacific hour $hour: run=$(grep run= "$GITHUB_OUTPUT" | tail -1 | cut -d= -f2)"
 
       - name: Download EV stations (daily and manual runs)
-        if: github.event.schedule == '0 9 * * *' || github.event_name == 'workflow_dispatch'
+        if: github.event.schedule == '0 13 * * *' || github.event_name == 'workflow_dispatch'
         env:
           NREL_API_KEY: ${{ secrets.NREL_API_KEY }}
         run: |
@@ -45,12 +44,12 @@ jobs:
           python3 scripts/filter_corridor.py
 
       - name: Rebuild price map for the current hour
-        if: steps.window.outputs.run == 'true' || github.event.schedule == '0 9 * * *' || github.event_name == 'workflow_dispatch'
+        if: steps.window.outputs.run == 'true' || github.event.schedule == '0 13 * * *' || github.event_name == 'workflow_dispatch'
         run: |
           python3 scripts/make_map.py
 
       - name: Commit changes
-        if: steps.window.outputs.run == 'true' || github.event.schedule == '0 9 * * *' || github.event_name == 'workflow_dispatch'
+        if: steps.window.outputs.run == 'true' || github.event.schedule == '0 13 * * *' || github.event_name == 'workflow_dispatch'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

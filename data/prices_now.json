@@ -1,108 +1,129 @@
 {
-  "hour": 9,
-  "built": "2026-11-29T09:49-08:00",
+  "hour": 15,
+  "built": "2026-11-29T15:28-08:00",
   "tesla": [
     {
+      "id": "tumwater_kingswood",
       "name": "Tumwater, WA - Kingswood Drive SW",
       "host": "Kingswood Commercial",
       "usd_per_kwh": 0.39
     },
     {
+      "id": "lacey_target",
       "name": "Lacey, WA",
       "host": "Target",
       "usd_per_kwh": 0.49
     },
     {
+      "id": "tacoma_elmers_s_hosmer",
       "name": "Tacoma, WA - South Hosmer Street",
       "host": "Elmer's",
       "usd_per_kwh": 0.47
     },
     {
+      "id": "ridgefield_junction",
       "name": "Ridgefield, WA - Junction Park & Ride",
       "host": "Junction Park & Ride",
-      "usd_per_kwh": 0.29
+      "usd_per_kwh": 0.52
     },
     {
+      "id": "vancouver_fred_meyer",
       "name": "Vancouver, WA",
       "host": "Fred Meyer",
       "usd_per_kwh": 0.47
     },
     {
+      "id": "vancouver_winco_hwy99",
       "name": "Vancouver, WA - Northeast Highway 99",
       "host": "WinCo Foods",
       "usd_per_kwh": 0.47
     },
     {
+      "id": "tigard_fred_meyer",
       "name": "Tigard, OR - Southwest Pacific Highway",
       "host": "Fred Meyer",
-      "usd_per_kwh": 0.54
+      "usd_per_kwh": 0.58
     },
     {
+      "id": "wilsonville_argyle",
       "name": "Wilsonville, OR - Argyle Square",
       "host": "Argyle Square",
       "usd_per_kwh": 0.52
     },
     {
+      "id": "woodburn_elmers",
       "name": "Woodburn, OR",
       "host": "Elmer's",
-      "usd_per_kwh": 0.49
+      "usd_per_kwh": 0.56
     },
     {
+      "id": "keizer_target",
       "name": "Keizer, OR",
       "host": "Target",
-      "usd_per_kwh": 0.41
+      "usd_per_kwh": 0.46
     },
     {
+      "id": "salem_target",
       "name": "Salem, OR",
       "host": "Target",
-      "usd_per_kwh": 0.41
+      "usd_per_kwh": 0.5
     },
     {
+      "id": "albany_winco",
       "name": "Albany, OR",
       "host": "WinCo Foods",
       "usd_per_kwh": 0.44
     },
     {
+      "id": "kelso_panera",
       "name": "Kelso, WA",
       "host": "Panera Bread",
       "usd_per_kwh": 0.42
     },
     {
+      "id": "chehalis_home_depot",
       "name": "Chehalis, WA",
       "host": "Home Depot",
       "usd_per_kwh": 0.42
     },
     {
+      "id": "centralia_outlets",
       "name": "Centralia, WA",
       "host": "Centralia Outlets",
       "usd_per_kwh": 0.42
     },
     {
+      "id": "rochester_station88",
       "name": "Rochester, WA",
       "host": "Station 88",
       "usd_per_kwh": 0.42
     },
     {
+      "id": "tumwater_pilot",
       "name": "Tumwater, WA",
       "host": "Pilot",
       "usd_per_kwh": 0.42
     },
     {
+      "id": "tacoma_mall_s_steele",
       "name": "Tacoma, WA - South Steele Street",
       "host": "Tacoma Mall",
-      "usd_per_kwh": 0.24
+      "usd_per_kwh": 0.42
     },
     {
+      "id": "tacoma_rainer_place",
       "name": "Tacoma, WA - South 40th Street",
       "host": "Rainer Place",
       "usd_per_kwh": 0.44
     },
     {
+      "id": "federal_way_center_plaza",
       "name": "Federal Way, WA - South 320th Street",
       "host": "Center Plaza",
       "usd_per_kwh": 0.46
     },
     {
+      "id": "tukwila_park_place",
       "name": "Tukwila, WA - Southcenter Parkway",
       "host": "Park Place",
       "usd_per_kwh": 0.45
@@ -112,66 +133,64 @@
   "stations_total": 5375,
   "other": [
     {
+      "id": "afdc_65864",
+      "station_ids": [
+        "afdc_65864"
+      ],
       "city": "Castle Rock",
       "network": "EVCS",
       "dc_ports": 2
     },
     {
-      "city": "Centralia",
-      "network": "ChargePoint Network",
-      "dc_ports": 1
-    },
-    {
+      "id": "afdc_65861",
+      "station_ids": [
+        "afdc_65861"
+      ],
       "city": "Centralia",
       "network": "EVCS",
       "dc_ports": 2
     },
     {
+      "id": "afdc_166926",
+      "station_ids": [
+        "afdc_166926"
+      ],
       "city": "Lacey",
       "network": "EV Connect",
       "dc_ports": 2
     },
     {
-      "city": "Olympia",
-      "network": "ChargePoint Network",
-      "dc_ports": 2
-    },
-    {
+      "id": "afdc_65866",
+      "station_ids": [
+        "afdc_65866"
+      ],
       "city": "Ridgefield",
       "network": "EVCS",
       "dc_ports": 2
     },
     {
-      "city": "Seattle",
-      "network": "ChargePoint Network",
-      "dc_ports": 4
-    },
-    {
-      "city": "Tukwila",
-      "network": "ChargePoint Network",
-      "dc_ports": 1
-    },
-    {
+      "id": "afdc_73412",
+      "station_ids": [
+        "afdc_73412"
+      ],
       "city": "Tumwater",
       "network": "EVCS",
-      "dc_ports": 2
-    },
-    {
-      "city": "Vancouver",
-      "network": "ChargePoint Network",
       "dc_ports": 2
     }
   ],
   "owner_named": [
     {
+      "id": "lake_oswego_chargepoint",
       "name": "ChargePoint, Lake Oswego (AAA, 6 Centerpointe Dr)",
       "usd_per_kwh": 0.25
     },
     {
+      "id": "first_alternative_corvallis_chargepoint",
       "name": "ChargePoint, First Alt Co-op Corvallis (1007 SE 3rd St)",
       "usd_per_kwh": 0.26
     },
     {
+      "id": "cowlitz_crossing_evcs",
       "name": "EVCS, Cowlitz Crossing Convenience, Ridgefield",
       "usd_per_kwh": 0.3
     }
