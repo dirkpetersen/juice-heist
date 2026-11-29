@@ -9,8 +9,11 @@
       "lon": -122.73999,
       "location_source": "geocoded from street address (OpenStreetMap building)",
       "dc_fast": true,
-      "max_kw": 62,
-      "usd_per_kwh": 0.25
+      "max_kw": 125,
+      "usd_per_kwh": 0.25,
+      "max_kw_source": "owner, 2026-11-29",
+      "max_kw_shared": 62,
+      "max_kw_note": "Owner: 125 kW alone, drops to 62 kW when a second car charges."
     },
     {
       "id": "first_alternative_corvallis_chargepoint",
@@ -34,10 +37,11 @@
       "dc_fast": true,
       "dc_ports": 8,
       "max_kw": null,
-      "usd_per_kwh": 0.59,
-      "price_note": "Standard $0.59/kWh. $0.30/kWh with a $200 purchase (owner-supplied).",
+      "usd_per_kwh": 0.3,
+      "price_note": "Shown at $0.30/kWh, the rate with a $200 purchase (the plan used in the commute model). Standard rate $0.59/kWh.",
       "usd_per_kwh_with_200_purchase": 0.3,
-      "status": "owner-supplied, new station"
+      "status": "owner-supplied, new station",
+      "usd_per_kwh_standard": 0.59
     }
   ]
 }

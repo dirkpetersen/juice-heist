@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3b57">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Commute plans: which subscriptions pay off</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #eef3f7; --card: #ffffff; --ink: #191919; --muted: #666666; --line: #e7e7e7; --axis: #c2c2c2;
+    --brand: #1f3b57; --brand-ink: #cfe0ef;
+    --bar: #257de0; --bar-best: #1b64be; --wash: #eaf2fc;
+    --good-ink: #006c10; --ring: rgba(11,11,11,0.10);
+    --net-tesla: #ec4647; --net-evcs: #6a4ce2; --net-cp: #257de0; --net-free: #008a17;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #0b0b0b; --card: #191919; --ink: #efefef; --muted: #9c9c9c; --line: #303030; --axis: #474747;
+      --brand: #14273a; --brand-ink: #a9c3da;
+      --bar: #338ced; --bar-best: #6aabf1; --wash: #15263a;
+      --good-ink: #53c556; --ring: rgba(255,255,255,0.10);
+      --net-tesla: #eb6263; --net-evcs: #9887ef; --net-cp: #338ced; --net-free: #0aac23;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+         padding-bottom: env(safe-area-inset-bottom); }
+  main { max-width: 1080px; margin: 0 auto; padding: 0 12px 32px; }
+  a { color: var(--bar); }
+
+  header { background: var(--brand); color: #fff; margin: 0 -12px; padding: 20px 18px 18px;
+           padding-top: calc(16px + env(safe-area-inset-top)); border-radius: 0 0 18px 18px; }
+  header h1 { font-size: 1.35rem; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--brand-ink); font-size: .92rem; }
+  header nav { margin-top: 10px; font-size: .9rem; }
+  header nav a { color: #fff; opacity: .9; margin-right: 14px; }
+
+  .card { background: var(--card); border-radius: 16px; padding: 14px 14px 16px; margin-top: 14px;
+          box-shadow: 0 0 0 1px var(--ring), 0 4px 14px rgba(31,59,87,.06); }
+  .card h2 { font-size: 1.02rem; margin: 2px 0 10px; }
+  .sub { color: var(--muted); font-size: .86rem; margin: -4px 0 10px; }
+
+  /* filters: one row of segmented controls */
+  .filters { display: grid; gap: 10px; }
+  .filter label { display: block; font-size: .78rem; color: var(--muted); margin-bottom: 4px;
+                  text-transform: uppercase; letter-spacing: .04em; }
+  .seg { display: flex; flex-wrap: wrap; gap: 4px; background: var(--bg); padding: 3px; border-radius: 11px; }
+  .seg button { flex: 1 1 auto; border: 0; background: transparent; color: var(--ink); font: inherit;
+                font-size: .88rem; padding: 8px 10px; border-radius: 9px; cursor: pointer; min-height: 38px; }
+  .seg button[aria-pressed="true"] { background: var(--card); font-weight: 650;
+                                     box-shadow: 0 0 0 1px var(--ring), 0 1px 3px rgba(0,0,0,.12); }
+  .seg button:focus-visible { outline: 2px solid var(--bar); outline-offset: 1px; }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: end; }
+  .hero .eyebrow { grid-column: 1 / -1; font-size: .8rem; color: var(--muted); text-transform: uppercase;
+                   letter-spacing: .05em; }
+  .hero .name { font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+  .hero .price { font-size: 2.3rem; font-weight: 750; line-height: 1; text-align: right; }
+  .hero .price small { font-size: .9rem; font-weight: 500; color: var(--muted); }
+  .hero .facts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .pill { background: var(--bg); border-radius: 999px; padding: 4px 10px; font-size: .84rem; }
+  .pill.good { color: var(--good-ink); font-weight: 600; }
+
+  /* bar chart (HTML bars, anchored to the left baseline) */
+  .bars { display: grid; gap: 10px; position: relative; }
+  .bar-row { display: grid; grid-template-columns: minmax(112px, 32%) 1fr auto; gap: 10px; align-items: center;
+             cursor: pointer; border-radius: 8px; padding: 2px 4px; }
+  .bar-row:hover, .bar-row:focus-visible, .bar-row.active { background: var(--wash); outline: none; }
+  .bar-label { font-size: .9rem; line-height: 1.2; }
+  .bar-label small { display: block; color: var(--muted); font-size: .78rem; }
+  .bar-track { position: relative; height: 28px; border-left: 1px solid var(--axis); }
+  .bar-fill { position: absolute; left: 0; top: 4px; bottom: 4px; background: var(--bar);
+              border-radius: 0 4px 4px 0; min-width: 2px; }
+  .bar-row.best .bar-fill { background: var(--bar-best); }
+  .bar-value { font-size: .86rem; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; line-height: 1.2; }
+  .bar-value b { font-weight: 700; font-size: .95rem; }
+  .bar-value span { display: block; color: var(--muted); font-size: .78rem; }
+  .tip { position: absolute; z-index: 5; pointer-events: none; background: var(--card); color: var(--ink);
+         border-radius: 10px; padding: 8px 10px; font-size: .82rem; min-width: 190px;
+         box-shadow: 0 0 0 1px var(--ring), 0 8px 24px rgba(0,0,0,.18); display: none; }
+  .tip table { border-collapse: collapse; width: 100%; }
+  .tip td { padding: 1px 0; } .tip td + td { text-align: right; padding-left: 12px; font-variant-numeric: tabular-nums; }
+  details.tableview { margin-top: 12px; font-size: .86rem; }
+  details.tableview summary { cursor: pointer; color: var(--muted); }
+
+  table.data { border-collapse: collapse; width: 100%; font-size: .86rem; margin-top: 8px; }
+  table.data th, table.data td { padding: 6px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+  table.data td.n, table.data th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  table.data th { color: var(--muted); font-weight: 600; font-size: .78rem; }
+
+  /* matrix of all scenarios */
+  .matrix { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: .84rem; }
+  .matrix th { color: var(--muted); font-weight: 600; font-size: .76rem; text-align: left; padding: 2px 4px; }
+  .matrix td { background: var(--bg); border-radius: 10px; padding: 8px; cursor: pointer; vertical-align: top; }
+  .matrix td:hover { background: var(--wash); }
+  .matrix td.sel { box-shadow: inset 0 0 0 2px var(--bar); background: var(--wash); }
+  .matrix td b { display: block; font-size: 1rem; font-variant-numeric: tabular-nums; }
+  .matrix td span { color: var(--muted); }
+
+  /* option tabs and trips */
+  .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+  .tabs button { flex: 0 0 auto; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+                 font: inherit; font-size: .86rem; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .trips { display: grid; gap: 12px; margin-top: 12px; }
+  .trip { border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+  .trip-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .trip-head h3 { margin: 0; font-size: .98rem; }
+  .trip-head .cost { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .trip-meta { color: var(--muted); font-size: .82rem; margin: 2px 0 8px; }
+  .leg { margin-top: 8px; }
+  .leg h4 { margin: 0 0 4px; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
+            display: flex; justify-content: space-between; gap: 10px; }
+  .leg h4 span:last-child { white-space: nowrap; text-transform: none; letter-spacing: 0; }
+  ol.stops { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid var(--line); }
+  ol.stops li { position: relative; padding: 4px 0 6px 6px; font-size: .88rem; }
+  ol.stops li::before { content: ""; position: absolute; left: -21px; top: 9px; width: 10px; height: 10px;
+                        border-radius: 50%; background: var(--card); border: 2px solid var(--muted); }
+  ol.stops li.tesla::before { border-color: var(--net-tesla); background: var(--net-tesla); }
+  ol.stops li.evcs::before { border-color: var(--net-evcs); background: var(--net-evcs); }
+  ol.stops li.cp::before { border-color: var(--net-cp); background: var(--net-cp); }
+  ol.stops li.free::before { border-color: var(--net-free); background: var(--net-free); }
+  ol.stops li.info::before { width: 6px; height: 6px; left: -19px; top: 11px; }
+  .stop-top { display: flex; justify-content: space-between; gap: 8px; }
+  .stop-top .t { color: var(--muted); font-variant-numeric: tabular-nums; flex: 0 0 auto; }
+  .stop-where { font-weight: 600; }
+  .stop-detail { color: var(--muted); font-size: .82rem; }
+  .net { display: inline-block; font-size: .7rem; font-weight: 700; padding: 1px 6px; border-radius: 6px;
+         border: 1px solid currentColor; margin-left: 4px; vertical-align: 1px; color: var(--muted); }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: .8rem; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+
+  .grid2 { display: grid; gap: 14px; }
+  @media (min-width: 900px) {
+    .filters { grid-template-columns: repeat(4, 1fr); }
+    .grid2 { grid-template-columns: 1fr 1fr; align-items: start; }
+    .trips { grid-template-columns: 1fr 1fr 1fr; }
+  }
+  .note { color: var(--muted); font-size: .82rem; }
+  .err { color: #dc3c3d; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Commute plans: which subscriptions pay off</h1>
+    <p>Seattle to Corvallis and back, one month of trips. Charging cost only; home charging is free (solar).</p>
+    <nav><a href="index.html">Map and prices</a><a href="calculator.html">Calculator</a></nav>
+  </header>
+
+  <section class="card" aria-label="Scenario">
+    <div class="filters" id="filters"></div>
+  </section>
+
+  <div class="grid2">
+    <div>
+      <section class="card" id="hero" aria-live="polite"></section>
+      <section class="card" style="position:relative">
+        <h2>Monthly cost by subscription option</h2>
+        <p class="sub" id="chart-sub"></p>
+        <div class="bars" id="bars"></div>
+        <div class="tip" id="tip" role="tooltip"></div>
+        <details class="tableview"><summary>Show as table</summary><div id="bars-table"></div></details>
+      </section>
+    </div>
+    <section class="card">
+      <h2>All scenarios at a glance</h2>
+      <p class="sub" id="matrix-sub"></p>
+      <div id="matrix"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Where to charge</h2>
+    <p class="sub">Pick an option to see every stop of every trip in the month.</p>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="legend">
+      <span><i style="background:var(--net-tesla)"></i>Tesla</span>
+      <span><i style="background:var(--net-evcs)"></i>EVCS</span>
+      <span><i style="background:var(--net-cp)"></i>ChargePoint</span>
+      <span><i style="background:var(--net-free)"></i>Free (campground)</span>
+    </div>
+    <div class="trips" id="trips"></div>
+  </section>
+
+  <section class="card">
+    <h2>How this is calculated</h2>
+    <div class="note" id="how"></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const usd = v => "$" + v.toFixed(2);
+const usd0 = v => "$" + Math.round(v);
+const hrs = v => v.toFixed(1) + " h";
+
+const SUB = {
+  none: ["No subscriptions", "pay as you go"],
+  evcs_plan: ["EVCS plan", "$60 for 200 kWh"],
+  tesla_membership: ["Tesla membership", "$12.99, Lightning only"],
+  evcs_plan_and_tesla_membership: ["EVCS + Tesla", "$72.99"],
+};
+const FILTERS = [
+  ["road_chargers", "Road chargers", {
+    lake_oswego_62kw: "Lake Oswego 62 kW", lake_oswego_125kw: "Lake Oswego 125 kW", no_lake_oswego: "No Lake Oswego" }],
+  ["truck_trips_per_month", "Truck trips a month", { 1: "Once", 2: "Twice" }],
+  ["weekday_charging", "Tue and Wed charging", { albany_tesla: "Albany Tesla", corvallis_chargepoint: "Corvallis ChargePoint" }],
+  ["planner", "Planner", { time_valued: "Cost + time", money_only: "Money only" }],
+];
+const state = { road_chargers: "lake_oswego_62kw", truck_trips_per_month: "1",
+                weekday_charging: "corvallis_chargepoint", planner: "time_valued", option: null };
+let DATA;
+
+function scenario() {
+  return DATA.scenarios.find(s => FILTERS.every(([k]) => String(s.dimensions[k]) === state[k]));
+}
+
+function renderFilters() {
+  document.getElementById("filters").innerHTML = FILTERS.map(([key, label, opts]) =>
+    `<div class="filter"><label id="l-${key}">${esc(label)}</label><div class="seg" role="group" aria-labelledby="l-${key}">` +
+    Object.entries(opts).map(([v, t]) =>
+      `<button type="button" data-k="${key}" data-v="${esc(v)}" aria-pressed="${state[key] === v}">${esc(t)}</button>`).join("") +
+    `</div></div>`).join("");
+}
+
+function renderHero(sc) {
+  const [best, second] = sc.options;
+  const [name, sub] = SUB[best.subscriptions];
+  const vt = sc.value_of_time_usd_h;
+  document.getElementById("hero").innerHTML =
+    `<div class="hero"><div class="eyebrow">Best option for this scenario</div>
+      <div><div class="name">${esc(name)}</div><div class="note">${esc(sub)}</div></div>
+      <div class="price">${usd0(best.month_usd)}<small> / month</small></div>
+      <div class="facts">
+        <span class="pill good">${usd(second.month_usd - best.month_usd)} cheaper than ${esc(SUB[second.subscriptions][0])}</span>
+        <span class="pill">${hrs(best.commute_hours_month)} commuting a month</span>
+        <span class="pill">${esc(sc.tesla_monday_trips_per_month)} Tesla Mon, 1 Tesla Tue, ${esc(sc.truck_trips_per_month)} truck</span>
+        ${vt ? `<span class="pill">time valued at $${vt}/h</span>` : `<span class="pill">money only</span>`}
+      </div></div>`;
+}
+
+function renderBars(sc) {
+  const opts = sc.options;
+  const max = Math.max(...opts.map(o => o.month_usd));
+  document.getElementById("chart-sub").textContent =
+    "Total for the month, fees included. Hover or tap a bar for the breakdown.";
+  const bars = document.getElementById("bars");
+  bars.innerHTML = opts.map((o, i) => {
+    const [name, sub] = SUB[o.subscriptions];
+    const w = (o.month_usd / max * 100).toFixed(1);
+    return `<div class="bar-row${i === 0 ? " best" : ""}${state.option === o.subscriptions ? " active" : ""}" tabindex="0"
+        data-i="${i}" role="button" aria-label="${esc(name)}: ${usd(o.month_usd)} a month, ${hrs(o.commute_hours_month)}">
+      <div class="bar-label">${esc(name)}<small>${esc(sub)}</small></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${w}%"></div></div>
+      <div class="bar-value"><b>${usd0(o.month_usd)}</b><span>${hrs(o.commute_hours_month)}${i === 0 ? " · best" : ""}</span></div>
+    </div>`;
+  }).join("");
+  document.getElementById("bars-table").innerHTML =
+    `<table class="data"><thead><tr><th>Option</th><th class="n">Month</th><th class="n">Fees</th><th class="n">Charging</th><th class="n">Hours</th><th class="n">EVCS kWh</th></tr></thead><tbody>` +
+    opts.map(o => `<tr><td>${esc(SUB[o.subscriptions][0])}</td><td class="n">${usd(o.month_usd)}</td><td class="n">${usd(o.fees_usd)}</td>` +
+      `<td class="n">${usd(o.charging_usd)}</td><td class="n">${hrs(o.commute_hours_month)}</td><td class="n">${Math.round(o.evcs_plan_kwh_used)}</td></tr>`).join("") +
+    `</tbody></table>`;
+}
+
+function showTip(row, o) {
+  const tip = document.getElementById("tip");
+  tip.innerHTML = `<b>${esc(SUB[o.subscriptions][0])}</b><table>
+    <tr><td>Month total</td><td>${usd(o.month_usd)}</td></tr>
+    <tr><td>Fees</td><td>${usd(o.fees_usd)}</td></tr>
+    <tr><td>Charging</td><td>${usd(o.charging_usd)}</td></tr>
+    <tr><td>Above best</td><td>${usd(o.more_than_best_usd)}</td></tr>
+    <tr><td>Commute time</td><td>${hrs(o.commute_hours_month)}</td></tr>
+    <tr><td>EVCS plan kWh used</td><td>${Math.round(o.evcs_plan_kwh_used)} / 200</td></tr></table>`;
+  tip.style.display = "block";
+  const host = tip.offsetParent.getBoundingClientRect(), r = row.getBoundingClientRect();
+  tip.style.top = (r.bottom - host.top + 6) + "px";
+  tip.style.left = Math.max(8, Math.min(host.width - tip.offsetWidth - 8, r.left - host.left + r.width * 0.35)) + "px";
+}
+
+function renderMatrix() {
+  const roads = FILTERS[0][2], weeks = FILTERS[2][2];
+  const sel = scenario();
+  const planner = state.planner;
+  document.getElementById("matrix-sub").textContent =
+    `Best option and its monthly cost in every scenario (${planner === "time_valued" ? "cost + time" : "money only"} planner). Tap a cell to open it.`;
+  let h = `<table class="matrix"><thead><tr><th></th><th>Truck once</th><th>Truck twice</th></tr></thead><tbody>`;
+  for (const [rk, rt] of Object.entries(roads)) for (const [wk, wt] of Object.entries(weeks)) {
+    h += `<tr><th>${esc(rt)}<br><span style="font-weight:400">${esc(wt)}</span></th>`;
+    for (const t of [1, 2]) {
+      const sc = DATA.scenarios.find(s => s.dimensions.road_chargers === rk && s.dimensions.weekday_charging === wk &&
+                                          s.dimensions.truck_trips_per_month === t && s.dimensions.planner === planner);
+      const b = sc.options[0];
+      h += `<td class="${sc === sel ? "sel" : ""}" data-r="${rk}" data-w="${wk}" data-t="${t}" tabindex="0">
+        <b>${usd0(b.month_usd)}</b>${esc(SUB[b.subscriptions][0])}<br><span>${hrs(b.commute_hours_month)}</span></td>`;
+    }
+    h += `</tr>`;
+  }
+  document.getElementById("matrix").innerHTML = h + `</tbody></table>`;
+}
+
+function stopClass(st) {
+  if (st.type !== "charge" && st.type !== "stay") return "info";
+  if (st.cost_usd === 0 && /campground/i.test(st.where)) return "free";
+  if (/EVCS/.test(st.where)) return "evcs";
+  if (/ChargePoint/.test(st.where)) return "cp";
+  return "tesla";
+}
+
+const shortWhere = w => w
+  .replace(/^ChargePoint, (.*?) \([^)]*\)(.*)$/, "$1 ChargePoint$2")   // drop the street address
+  .replace(/, (WA|OR)( - )?/, " ")                                         // "Ridgefield, WA - Junction" -> "Ridgefield Junction"
+  .replace(" Co-op", "");
+
+function stopHtml(st) {
+  const cls = stopClass(st);
+  const t = st.arrive;
+  const bits = [`${st.kwh.toFixed(1)} kWh`];
+  bits.push(st.cost_usd === 0 ? "free" : `${usd(st.usd_per_kwh)}/kWh = ${usd(st.cost_usd)}`);
+  if (st.charge_minutes) bits.push(`${st.charge_minutes} min`);
+  if (st.battery_after_pct != null) bits.push(`to ${st.battery_after_pct} %`);
+  if (st.wait_minutes) bits.push(`then wait ${st.wait_minutes} min for the rush to end`);
+  if (st.evcs_plan_kwh) bits.push(`${st.evcs_plan_kwh.toFixed(1)} kWh from the plan`);
+  const label = st.type === "stay" ? "Corvallis week" : "";
+  return `<li class="${cls}"><div class="stop-top"><span class="stop-where">${esc(shortWhere(st.where))}${label ? `<span class="net">${label}</span>` : ""}</span>
+    <span class="t">${esc(t)}</span></div><div class="stop-detail">${esc(bits.join(" · "))}</div></li>`;
+}
+
+function legHtml(trip, leg, title, usdv, hours) {
+  const stops = trip.stops.filter(s => s.leg === leg && s.type !== "stay");
+  const stay = leg === "northbound" ? trip.stops.filter(s => s.type === "stay") : [];
+  const pdx = trip.portland.filter(z => z.leg === leg);
+  let items = stay.map(stopHtml).join("") + stops.map(stopHtml).join("");
+  if (pdx.length) {
+    const d = pdx.reduce((a, z) => a + z.rush_delay_minutes, 0);
+    items += `<li class="info"><div class="stop-top"><span>Portland ${esc(pdx[0].enter)} to ${esc(pdx[pdx.length - 1].exit.slice(4))}</span></div>
+      <div class="stop-detail">${d > 0 ? `rush hour, about ${d} min extra` : "no rush"}</div></li>`;
+  }
+  if (!stops.length && !stay.length) items = `<li class="info"><div class="stop-detail">No paid charging on this leg</div></li>` + items;
+  return `<div class="leg"><h4><span>${title}</span><span>${usd(usdv)} · ${hrs(hours)}</span></h4><ol class="stops">${items}</ol></div>`;
+}
+
+function renderTrips(sc) {
+  const opt = sc.options.find(o => o.subscriptions === state.option) || sc.options[0];
+  state.option = opt.subscriptions;
+  document.getElementById("tabs").innerHTML = sc.options.map(o =>
+    `<button type="button" role="tab" data-o="${o.subscriptions}" aria-selected="${o === opt}">${esc(SUB[o.subscriptions][0])} · ${usd0(o.month_usd)}</button>`).join("");
+  document.getElementById("trips").innerHTML = opt.trips.map(tr => {
+    const name = { T_MON: "Tesla, leave Monday 18:00", T_TUE: "Tesla, leave Tuesday 04:00", L_MON: "Lightning, leave Monday 18:00" }[tr.plan] || tr.label;
+    return `<article class="trip"><div class="trip-head"><h3>${esc(name)}</h3><span class="cost">${usd(tr.trip_charging_usd)} a trip</span></div>
+      <div class="trip-meta">${esc(tr.trips_per_month)}× a month · ${Math.round(tr.trip_kwh)} kWh used · ${tr.charge_minutes} min charging · home by ${esc(tr.seattle_arrival)}</div>
+      ${legHtml(tr, "southbound", "Southbound", tr.outbound_usd, tr.outbound_hours)}
+      ${legHtml(tr, "northbound", tr.stops.some(s => s.type === "stay") ? "Week + northbound" : "Northbound", tr.inbound_usd, tr.inbound_hours)}</article>`;
+  }).join("");
+}
+
+function render() {
+  const sc = scenario();
+  if (!sc) return;
+  if (!sc.options.some(o => o.subscriptions === state.option)) state.option = sc.options[0].subscriptions;
+  renderFilters(); renderHero(sc); renderBars(sc); renderMatrix(); renderTrips(sc);
+}
+
+document.addEventListener("click", e => {
+  document.getElementById("tip").style.display = "none";
+  const f = e.target.closest("[data-k]");
+  if (f) { state[f.dataset.k] = f.dataset.v; return render(); }
+  const cell = e.target.closest("td[data-r]");
+  if (cell) { Object.assign(state, { road_chargers: cell.dataset.r, weekday_charging: cell.dataset.w,
+                                     truck_trips_per_month: cell.dataset.t }); return render(); }
+  const tab = e.target.closest("[data-o]");
+  if (tab) { state.option = tab.dataset.o; return renderTripsAndBars(); }
+  const row = e.target.closest(".bar-row");
+  if (row) { state.option = scenario().options[+row.dataset.i].subscriptions; renderTripsAndBars();
+             document.getElementById("tabs").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+});
+document.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches(".bar-row, td[data-r]")) { e.preventDefault(); e.target.click(); }
+});
+function renderTripsAndBars() { const sc = scenario(); renderBars(sc); renderTrips(sc); }
+const bars = document.getElementById("bars");
+bars.addEventListener("pointerover", e => { const r = e.target.closest(".bar-row"); if (r) showTip(r, scenario().options[+r.dataset.i]); });
+bars.addEventListener("focusin", e => { const r = e.target.closest(".bar-row"); if (r) showTip(r, scenario().options[+r.dataset.i]); });
+bars.addEventListener("pointerleave", () => { document.getElementById("tip").style.display = "none"; });
+bars.addEventListener("focusout", () => { document.getElementById("tip").style.display = "none"; });
+
+fetch("data/commute_comparison.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+  DATA = d;
+  const a = d.assumptions, v = d.vehicles;
+  document.getElementById("how").innerHTML = `<p>${esc(d.how_to_read)}</p>
+    <table class="data"><tbody>
+    <tr><th>Tesla</th><td>${esc(v.tesla.name)}: ${v.tesla.usable_kwh} kWh usable, ${v.tesla.miles_per_kwh_southbound} mi/kWh south, ${v.tesla.miles_per_kwh_northbound} north, ${v.tesla.peak_kw} kW peak</td></tr>
+    <tr><th>Lightning</th><td>${esc(v.lightning.name)}: ${v.lightning.usable_kwh} kWh, ${v.lightning.miles_per_kwh_southbound} mi/kWh south, ${v.lightning.miles_per_kwh_northbound} north, ${v.lightning.peak_kw} kW peak</td></tr>
+    <tr><th>Portland</th><td>Rush ${a.rush_windows_h.map(w => w.join("–")).join(" and ")} h on weekdays at ${a.rush_mph} mph (assumed)</td></tr>
+    <tr><th>Trips</th><td>${a.trips_per_month} round trips a month; return leaves Corvallis Thursday 14:00, home by 22:00</td></tr>
+    <tr><th>Tesla non-member</th><td>member rate × ${a.tesla_nonmember_factor}</td></tr>
+    <tr><th>Built</th><td>${esc(d.generated)}</td></tr></tbody></table>`;
+  render();
+}).catch(err => {
+  document.getElementById("hero").innerHTML = `<p class="err">Could not load the comparison data: ${esc(err.message)}</p>`;
+});
+</script>
+</body>
+</html>

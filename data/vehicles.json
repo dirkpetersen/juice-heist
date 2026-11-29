@@ -1,0 +1,36 @@
+{
+  "note": "Owner figures unless a source is given. Consumption differs by direction: southbound is driven faster at night.",
+  "vehicles": {
+    "tesla": {
+      "name": "2021 Tesla Model S Long Range Plus",
+      "battery_kwh_new": 98.0,
+      "battery_health": 0.93,
+      "usable_kwh": 91.1,
+      "miles_per_kwh_southbound": 3.0,
+      "miles_per_kwh_northbound": 3.2,
+      "consumption_note": "Owner: 3.0 southbound, 3.2 northbound. No heat pump, so winter will be lower.",
+      "peak_kw": 250,
+      "charge_curve_kw": [[0, 200], [20, 190], [35, 165], [50, 150], [68, 100], [80, 70], [90, 40], [100, 15]],
+      "charge_curve_note": "kW by state of charge %. Fitted to an owner report (above 150 kW to 50 %, above 100 kW to 68 %, 10-80 % in 27 min) and EV Database (10-80 % in 35 min on V3). Gives about 28 min for 10-80 %.",
+      "charge_curve_sources": [
+        "https://teslamotorsclub.com/tmc/threads/2021-model-s-long-range-real-world-super-charging-is-fast.244646/",
+        "https://ev-database.org/car/1323/Tesla-Model-S-Long-Range-Plus"
+      ],
+      "needs_ccs_adapter_for": ["ChargePoint", "EVCS"]
+    },
+    "lightning": {
+      "name": "2025 Ford F-150 Lightning Flash (extended range battery)",
+      "usable_kwh": 131.0,
+      "miles_per_kwh_southbound": 1.5,
+      "miles_per_kwh_northbound": 1.7,
+      "consumption_note": "Owner: 1.5 southbound (faster at night), 1.7 northbound.",
+      "peak_kw": 190,
+      "charge_curve_kw": [[0, 190], [35, 190], [50, 165], [60, 140], [70, 120], [80, 100], [90, 50], [100, 15]],
+      "charge_curve_note": "kW by state of charge %. Peak 190 kW from the owner (Ford lists 155 kW). Shape from InsideEVs: holds peak for some minutes, at least 100 kW up to 80 %, slow above 85 %. Ford: 15-80 % in about 38 min on a 150 kW charger.",
+      "charge_curve_sources": [
+        "https://insideevs.com/news/615115/ford-f150-lightning-charging-analysis/",
+        "https://www.ford.com/support/how-tos/electric-vehicles/f-150-lightning/f-150-lightning-charging-frequently-asked-questions"
+      ]
+    }
+  }
+}
