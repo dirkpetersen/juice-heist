@@ -15,11 +15,12 @@
     {
       "id": "tesla_member_rate",
       "topic": "Tesla member rate per kWh",
-      "claim": "About $0.396 per kWh for members in Q3 (Paren report via NotATeslaApp). Non-members pay roughly 40 % more.",
+      "claim": "About $0.396 per kWh for members in Q3 (Paren report via NotATeslaApp). Non-members pay 37 % more.",
       "status": "confirmed",
       "source": "https://notateslaapp.com/news/4885/tesla-supercharger-prices-are-up-15-in-the-last-year",
       "source_2": "https://thenewswheel.com/subscription-lets-non-evs-tesla-charging-premium/",
-      "note": "Secondary reporting. Rates vary by site and time of day. The Tesla app on the map shows the live band rates."
+      "note": "Secondary reporting. Rates vary by site and time of day. The Tesla app on the map shows the live band rates.",
+      "owner_figure": "Non-members pay 37 % more than members (owner, 2026-11-29)."
     },
     {
       "id": "tesla_membership_break_even",

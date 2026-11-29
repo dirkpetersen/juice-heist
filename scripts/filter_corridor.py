@@ -19,7 +19,7 @@ I5 = [tuple(p) for p in ROUTE]
 MAX_MILES = 1.0
 MI_PER_DEG_LAT = 69.0
 MI_PER_DEG_LON = 69.0 * 0.6947  # cos(46 deg), the middle of the route
-NETWORKS = ("evcs", "walmart", "ev connect", "evconnect", "ionna")  # Tesla comes from data/pricing-tesla.json
+NETWORKS = ("evcs", "walmart", "ev connect", "evconnect", "ionna")  # Tesla comes from data/prices-tesla.json
 
 
 def _to_miles(lat, lon):
@@ -59,7 +59,7 @@ def keep(s):
 
 def summarise(s):
     return {
-        "id": f"afdc_{s['id']}",  # one id space with pricing-tesla and extra_stations, so files can link
+        "id": f"afdc_{s['id']}",  # one id space with prices-tesla and extra_stations, so files can link
         "afdc_id": s.get("id"),
         "name": s.get("station_name"),
         "network": s.get("ev_network"),

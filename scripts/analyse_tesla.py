@@ -1,4 +1,4 @@
-"""Add the price analysis to data/pricing-tesla.json, the one Tesla pricing file (primary key: id).
+"""Add the price analysis to data/prices-tesla.json, the one Tesla pricing file (primary key: id).
 Per site: min, max and banded or flat. Top level: min, median and max across sites for each hour.
 
 Run: python3 scripts/analyse_tesla.py
@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PRICING = ROOT / "data" / "pricing-tesla.json"
+PRICING = ROOT / "data" / "prices-tesla.json"
 
 
 def price_at(site, hour):

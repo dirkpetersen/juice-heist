@@ -4,7 +4,7 @@ Writes:
   data/corridor_map.svg   the map shown on the Pages landing page
   data/prices-now.json    the price list shown under the map
 
-Tesla prices come from data/pricing-tesla.json for the given hour.
+Tesla prices come from data/prices-tesla.json for the given hour.
 EVCS, EV Connect, IONNA and Walmart stations come from data/corridor-chargers.json.
 Stations the owner named, with their prices, come from data/extra-stations.json.
 
@@ -92,7 +92,7 @@ def badge(x, y, price, ring, dashed=False):
 
 
 def tesla_rows(hour):
-    sites = json.loads((DATA / "pricing-tesla.json").read_text())["sites"]
+    sites = json.loads((DATA / "prices-tesla.json").read_text())["sites"]
     rows = []
     for s in sites:
         rows.append({"id": s["id"], "name": s["name"], "host": s["host"], "usd_per_kwh": price_at(s, hour),

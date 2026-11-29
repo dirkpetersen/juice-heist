@@ -405,7 +405,7 @@ fetch("data/commute-comparison.json", { cache: "no-store" }).then(r => r.json())
     <tr><th>Trips</th><td>${a.trips_per_month} round trips a month; return leaves Corvallis Thursday 14:00, home by 22:00</td></tr>
     <tr><th>Tesla non-member</th><td>member rate × ${a.tesla_nonmember_factor}</td></tr>
     <tr><th>Built</th><td>${esc(d.generated)}</td></tr>
-    <tr><th>Data</th><td><a href="data/commute-comparison.json">commute-comparison.json</a> · <a href="data/vehicles.json">vehicles.json</a> · <a href="data/pricing-tesla.json">pricing-tesla.json</a> · <a href="data/extra-stations.json">extra-stations.json</a>. Each stop has a <code>charger_id</code>; tap a stop name to open that charger.</td></tr></tbody></table>`;
+    <tr><th>Data</th><td><a href="data/commute-comparison.json">commute-comparison.json</a> · <a href="data/vehicles.json">vehicles.json</a> · <a href="data/prices-tesla.json">prices-tesla.json</a> · <a href="data/extra-stations.json">extra-stations.json</a>. Each stop has a <code>charger_id</code>; tap a stop name to open that charger.</td></tr></tbody></table>`;
   render();
 }).catch(err => {
   document.getElementById("hero").innerHTML = `<p class="err">Could not load the comparison data: ${esc(err.message)}</p>`;

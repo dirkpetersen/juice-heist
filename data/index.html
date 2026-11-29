@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f3b57">
+<title>Data files: structure and links</title>
+<style>
+  :root { color-scheme: light dark; --bg: #eef3f7; --card: #fff; --ink: #191919; --muted: #666; --line: #e3e9ef; --brand: #1f3b57; --code: #f3f6f9; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0b0b0b; --card: #191919; --ink: #efefef; --muted: #9c9c9c; --line: #303030; --brand: #14273a; --code: #222; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 0 12px 32px; }
+  header { background: var(--brand); color: #fff; margin: 0 -12px; padding: 20px 18px; border-radius: 0 0 18px 18px; }
+  header h1 { margin: 0 0 4px; font-size: 1.35rem; }
+  header p { margin: 0; color: #cfe0ef; }
+  header a { color: #fff; }
+  section { background: var(--card); border-radius: 16px; padding: 14px 16px; margin-top: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  h2 a { color: inherit; }
+  h3 { font-size: .92rem; margin: 14px 0 4px; }
+  .meta { color: var(--muted); font-size: .86rem; margin: 0 0 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+  th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: .78rem; }
+  td:first-child { white-space: nowrap; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 5px; font-size: .84em; }
+  .pk { font-size: .72rem; font-weight: 700; color: #fff; background: #1a9641; border-radius: 5px; padding: 1px 5px; margin-left: 4px; }
+  .fk { font-size: .72rem; font-weight: 700; color: #fff; background: #257de0; border-radius: 5px; padding: 1px 5px; margin-left: 4px; }
+  ul { margin: 6px 0; padding-left: 20px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Data files: structure and links</h1>
+  <p>All files in <code style="background:transparent;color:#fff">data/</code> are public JSON. <a href="../index.html">Map and prices</a> · <a href="../compare.html">Compare commute plans</a></p>
+</header>
+
+<section>
+  <h2>How the files link</h2>
+  <p>Every charger has one unique string <code>id</code><span class="pk">PK</span>. All files use the same id space, so a reference in one file finds the charger in another file. Fields marked <span class="fk">FK</span> hold such a charger id.</p>
+  <ul>
+    <li>Tesla Superchargers: ids from <a href="prices-tesla.json">prices-tesla.json</a>, for example <code>albany_winco</code>.</li>
+    <li>Stations the owner named: ids from <a href="extra-stations.json">extra-stations.json</a>, for example <code>lake_oswego_chargepoint</code>.</li>
+    <li>Downloaded stations (AFDC): <code>afdc_&lt;AFDC number&gt;</code> in <a href="corridor-chargers.json">corridor-chargers.json</a>, for example <code>afdc_65864</code>.</li>
+  </ul>
+  <p>The web page link for a charger is <code>index.html#&lt;id&gt;</code>. It opens the landing page at that charger. <code>scripts/commute_plan.py --test</code> checks that all ids are unique and that every commute stop links to a real charger.</p>
+  <p>Money is in US dollars (<code>usd</code>). Energy is in kWh. Hours are Pacific clock hours, 0 to 23. Commute times such as <code>"Tue 04:00"</code> are day and Pacific time.</p>
+</section>
+
+<section id="prices-tesla">
+  <h2><a href="prices-tesla.json">prices-tesla.json</a></h2>
+  <p class="meta">The one Tesla pricing file. Edited by hand from the Tesla app. <code>scripts/analyse_tesla.py</code> adds the price analysis. Read by <code>make_map.py</code> and <code>commute_plan.py</code>.</p>
+  <table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td><code>primary_key</code></td><td>string</td><td>Always <code>"id"</code>: the key field of <code>sites[]</code>.</td></tr>
+    <tr><td><code>source</code>, <code>currency</code></td><td>string</td><td>Where and when the prices were read; <code>"USD"</code>.</td></tr>
+    <tr><td><code>congestion_fee_max_usd_per_min</code></td><td>number</td><td>Highest Tesla congestion fee. Not used in cost sums.</td></tr>
+    <tr><td><code>sites[].id</code><span class="pk">PK</span></td><td>string</td><td>Charger id.</td></tr>
+    <tr><td><code>sites[].name</code>, <code>host</code></td><td>string</td><td>Name in the Tesla app, and the host business.</td></tr>
+    <tr><td><code>sites[].max_kw</code></td><td>number</td><td>Stall power rating.</td></tr>
+    <tr><td><code>sites[].bands[]</code></td><td>list</td><td>Time-of-day prices: <code>from</code> hour, <code>to</code> hour (not included), <code>usd_per_kwh</code>. If <code>to</code> is smaller than <code>from</code>, the band goes past midnight.</td></tr>
+    <tr><td><code>sites[].flat_usd_per_kwh</code></td><td>number</td><td>Used in place of <code>bands</code> when the site has one price all day.</td></tr>
+    <tr><td><code>sites[].lat</code>, <code>lon</code>, <code>coord_source</code></td><td>number, string</td><td>Location and how it was found.</td></tr>
+    <tr><td><code>sites[].min_usd_per_kwh</code>, <code>max_usd_per_kwh</code>, <code>time_of_day_pricing</code></td><td>number, string</td><td>Added by the analysis: lowest and highest price in 24 h; <code>"banded"</code> or <code>"flat"</code>.</td></tr>
+    <tr><td><code>analysis</code></td><td>object</td><td>Across all sites: <code>per_hour[]</code> (<code>hour</code>, <code>min</code>, <code>median</code>, <code>max</code>), site counts, cheapest and most expensive hours by median.</td></tr>
+  </tbody></table>
+</section>
+
+<section id="extra-stations">
+  <h2><a href="extra-stations.json">extra-stations.json</a></h2>
+  <p class="meta">Non-Tesla stations the owner named, with the owner's prices. Edited by hand. Read by <code>make_map.py</code> and <code>commute_plan.py</code>.</p>
+  <table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td><code>stations[].id</code><span class="pk">PK</span></td><td>string</td><td>Charger id.</td></tr>
+    <tr><td><code>name</code>, <code>network</code></td><td>string</td><td>Display name; network (<code>"ChargePoint Network"</code>, <code>"EVCS"</code>).</td></tr>
+    <tr><td><code>lat</code>, <code>lon</code>, <code>location_source</code></td><td>number, string</td><td>Location and how it was found.</td></tr>
+    <tr><td><code>usd_per_kwh</code></td><td>number</td><td>Price per kWh. For EVCS this is the plan price ($60 for 200 kWh = $0.30).</td></tr>
+    <tr><td><code>usd_per_kwh_standard</code></td><td>number</td><td>EVCS only: price without the plan, and after the 200 kWh ($0.59).</td></tr>
+    <tr><td><code>session_fee_usd</code></td><td>number</td><td>Fee for each charging session, if any.</td></tr>
+    <tr><td><code>max_kw</code>, <code>max_kw_shared</code></td><td>number or null</td><td>Power with one car; power when a second car shares the charger. <code>null</code> = not known (the model then uses 150 kW).</td></tr>
+    <tr><td><code>dc_fast</code>, <code>dc_ports</code>, <code>status</code>, <code>*_note</code>, <code>*_source</code></td><td>various</td><td>Extra details and where they came from.</td></tr>
+  </tbody></table>
+</section>
+
+<section id="corridor-chargers">
+  <h2><a href="corridor-chargers.json">corridor-chargers.json</a></h2>
+  <p class="meta">DC fast chargers of EVCS, EV Connect, IONNA and Walmart near I-5. Written daily by <code>scripts/fetch_afdc.py</code> and <code>scripts/filter_corridor.py</code> from the US AFDC station list. Read by <code>make_map.py</code>.</p>
+  <table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td><code>stations_scanned</code>, <code>count</code></td><td>number</td><td>Stations read from AFDC; stations kept.</td></tr>
+    <tr><td><code>stations[].id</code><span class="pk">PK</span></td><td>string</td><td><code>afdc_&lt;afdc_id&gt;</code>.</td></tr>
+    <tr><td><code>afdc_id</code></td><td>number</td><td>The AFDC station number.</td></tr>
+    <tr><td><code>name</code>, <code>network</code>, <code>address</code>, <code>city</code>, <code>state</code>, <code>zip</code></td><td>string</td><td>From AFDC.</td></tr>
+    <tr><td><code>lat</code>, <code>lon</code></td><td>number</td><td>Location.</td></tr>
+    <tr><td><code>dc_fast_ports</code>, <code>level2_ports</code></td><td>number</td><td>Number of ports.</td></tr>
+    <tr><td><code>connectors</code>, <code>access</code>, <code>status</code></td><td>list, string</td><td>AFDC connector types, access code, status code (<code>E</code> = open).</td></tr>
+  </tbody></table>
+</section>
+
+<section id="prices-now">
+  <h2><a href="prices-now.json">prices-now.json</a></h2>
+  <p class="meta">Prices at the current hour, for the landing page. Written every hour (04:00 to 22:00 Pacific) by <code>scripts/make_map.py</code>, together with <a href="corridor_map.svg">corridor_map.svg</a>.</p>
+  <table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td><code>hour</code>, <code>built</code></td><td>number, string</td><td>Pacific hour of the prices; build time.</td></tr>
+    <tr><td><code>tesla[]</code></td><td>list</td><td><code>id</code><span class="fk">FK</span>, <code>name</code>, <code>host</code>, <code>usd_per_kwh</code> at this hour.</td></tr>
+    <tr><td><code>owner_named[]</code></td><td>list</td><td><code>id</code><span class="fk">FK</span>, <code>name</code>, <code>usd_per_kwh</code>.</td></tr>
+    <tr><td><code>other[]</code></td><td>list</td><td>Downloaded stations grouped by site: <code>id</code><span class="fk">FK</span> (first station), <code>station_ids</code><span class="fk">FK</span>, <code>city</code>, <code>network</code>, <code>dc_ports</code>.</td></tr>
+    <tr><td><code>stations_scanned</code>, <code>stations_total</code></td><td>number</td><td>Download progress of the AFDC list.</td></tr>
+  </tbody></table>
+</section>
+
+<section id="vehicles">
+  <h2><a href="vehicles.json">vehicles.json</a></h2>
+  <p class="meta">The two cars. Edited by hand. Both cars have the same fields. Read by <code>commute_plan.py</code>.</p>
+  <table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td><code>vehicles.tesla</code>, <code>vehicles.lightning</code></td><td>object</td><td>One object for each car, with the fields below.</td></tr>
+    <tr><td><code>name</code></td><td>string</td><td>Model and year.</td></tr>
+    <tr><td><code>battery_kwh_new</code>, <code>battery_health</code>, <code>usable_kwh</code></td><td>number</td><td>Usable kWh when new; health factor; usable kWh now (= new × health).</td></tr>
+    <tr><td><code>miles_per_kwh_southbound</code>, <code>miles_per_kwh_northbound</code></td><td>number</td><td>Consumption for each direction (southbound is faster, at night).</td></tr>
+    <tr><td><code>peak_kw</code>, <code>charge_curve_kw</code></td><td>number, list</td><td>Peak charge power; charge power by battery %, as <code>[[percent, kW], ...]</code>.</td></tr>
+    <tr><td><code>charge_port</code>, <code>needs_adapter_for</code></td><td>string, list</td><td>Port type (<code>NACS</code> or <code>CCS1</code>); networks that need an adapter.</td></tr>
+    <tr><td><code>*_note</code>, <code>charge_curve_sources</code></td><td>string, list</td><td>Where the figures came from.</td></tr>
+  </tbody></table>
+</section>
+
+<section id="commute-comparison">
+  <h2><a href="commute-comparison.json">commute-comparison.json</a></h2>
+  <p class="meta">All commute scenarios for the comparison dashboard. Written by <code>python3 scripts/commute_plan.py --compare</code> (about 2 minutes). Read by <a href="../compare.html">compare.html</a>.</p>
+  <table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td><code>generated</code>, <code>how_to_read</code></td><td>string</td><td>Build date; a short explanation.</td></tr>
+    <tr><td><code>dimensions</code></td><td>object</td><td>The values of each scenario dimension, with a description.</td></tr>
+    <tr><td><code>assumptions</code>, <code>vehicles</code></td><td>object</td><td>All model inputs (speeds, rush hours, prices, fees) and a copy of vehicles.json.</td></tr>
+    <tr><td><code>summary[]</code></td><td>list</td><td>One row for each scenario: <code>scenario</code> id, the four dimensions, <code>best</code>, and <code>month_usd</code> + <code>commute_hours_month</code> for each subscription option.</td></tr>
+    <tr><td><code>scenarios[].id</code><span class="pk">PK</span></td><td>string</td><td>For example <code>lake_oswego_62kw__truck_1x__albany_tesla__time_valued</code>.</td></tr>
+    <tr><td><code>scenarios[].dimensions</code></td><td>object</td><td><code>road_chargers</code> (<code>lake_oswego_62kw</code>, <code>lake_oswego_125kw</code>, <code>no_lake_oswego</code>), <code>truck_trips_per_month</code> (1, 2), <code>weekday_charging</code> (<code>albany_tesla</code>, <code>corvallis_chargepoint</code>), <code>planner</code> (<code>time_valued</code>, <code>money_only</code>).</td></tr>
+    <tr><td><code>scenarios[].options[]</code></td><td>list</td><td>The four subscription options, cheapest first: <code>rank</code>, <code>subscriptions</code> (<code>none</code>, <code>evcs_plan</code>, <code>tesla_membership</code>, <code>evcs_plan_and_tesla_membership</code>), <code>month_usd</code>, <code>more_than_best_usd</code>, <code>fees_usd</code>, <code>charging_usd</code>, <code>commute_hours_month</code>, <code>evcs_plan_kwh_used</code>.</td></tr>
+    <tr><td><code>options[].trips[]</code></td><td>list</td><td>One entry for each trip type in the month: <code>plan</code> (<code>T_MON</code>, <code>T_TUE</code>, <code>L_MON</code>), <code>trips_per_month</code>, <code>trip_kwh</code>, <code>outbound_usd</code>, <code>inbound_usd</code>, <code>trip_charging_usd</code>, <code>outbound_hours</code>, <code>inbound_hours</code>, <code>charge_minutes</code>, <code>seattle_arrival</code>, notes.</td></tr>
+    <tr><td><code>trips[].stops[]</code></td><td>list</td><td><code>charger_id</code><span class="fk">FK</span> (null for the free campground top-up), <code>leg</code>, <code>type</code> (<code>charge</code> or <code>stay</code>), <code>where</code>, <code>arrive</code>, <code>kwh</code>, <code>usd_per_kwh</code>, <code>cost_usd</code>, <code>evcs_plan_kwh</code>, <code>charge_minutes</code>, <code>battery_after_pct</code>, <code>wait_minutes</code>.</td></tr>
+    <tr><td><code>trips[].portland[]</code></td><td>list</td><td>Drive through Portland: <code>leg</code>, <code>enter</code>, <code>exit</code>, <code>rush_delay_minutes</code>.</td></tr>
+  </tbody></table>
+</section>
+
+<section id="commute-plans">
+  <h2><a href="commute-plans.json">commute-plans.json</a></h2>
+  <p class="meta">Single trip plans and monthly mixes for the default settings. Written by <code>python3 scripts/commute_plan.py</code> (about 4 minutes). Not read by a page.</p>
+  <table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td><code>route_miles</code>, <code>assumptions</code></td><td>number, object</td><td>Seattle to Corvallis distance; model inputs.</td></tr>
+    <tr><td><code>plans[]</code></td><td>list</td><td>One round trip for each car and plan. Same trip fields as <code>trips[]</code> above, plus <code>car</code>, <code>evcs_kwh_trip</code>, <code>fixed_monthly_usd</code>, <code>monthly_total_usd</code>.</td></tr>
+    <tr><td><code>mixed_month*</code></td><td>list</td><td>A month of trips for each subscription option: <code>evcs_plan</code>, <code>tesla_membership</code>, <code>month_usd</code>, <code>fees_usd</code>, <code>energy_usd</code>, <code>evcs_kwh_used</code>, <code>commute_hours_month</code>, <code>trips[]</code>. The name tells the variant (truck twice, money only, 125 kW, Tesla and EVCS only).</td></tr>
+  </tbody></table>
+</section>
+
+<section id="facts">
+  <h2><a href="facts.json">facts.json</a></h2>
+  <p class="meta">Owner claims and their check against published sources. Edited by hand. Read by the landing page.</p>
+  <table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td><code>checked</code>, <code>note</code></td><td>string</td><td>Date of the check; meaning of each status.</td></tr>
+    <tr><td><code>facts[].id</code><span class="pk">PK</span></td><td>string</td><td>Fact id (not a charger id).</td></tr>
+    <tr><td><code>topic</code>, <code>claim</code></td><td>string</td><td>What the fact is about; the claim.</td></tr>
+    <tr><td><code>status</code></td><td>string</td><td><code>confirmed</code>, <code>owner</code>, <code>conflict</code> or <code>not_found</code>.</td></tr>
+    <tr><td><code>source</code>, <code>source_2</code>, <code>owner_figure</code>, <code>published</code>, <code>note</code></td><td>string</td><td>Sources and details.</td></tr>
+  </tbody></table>
+</section>
+
+<section id="i5-route">
+  <h2><a href="i5-route.json">i5-route.json</a></h2>
+  <p class="meta">The driving route, Seattle to Corvallis. Fixed. Read by all scripts to find the route mile of each charger.</p>
+  <table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td><code>source</code>, <code>distance_miles</code></td><td>string, number</td><td>OSRM route; length.</td></tr>
+    <tr><td><code>points_lat_lon</code></td><td>list</td><td><code>[[lat, lon], ...]</code> from Seattle to Corvallis.</td></tr>
+  </tbody></table>
+</section>
+</main>
+</body>
+</html>

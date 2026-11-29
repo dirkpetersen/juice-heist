@@ -151,7 +151,7 @@ def chargers(car, evcs, member, pts, cum):
     out = []
     tag, mult = ("Tesla", 1.0) if car == "T" else (("Tesla membership", 1.0) if member
                                                    else ("Tesla, non-member", A["tesla_nonmember_factor"]))
-    for s in json.loads((DATA / "pricing-tesla.json").read_text())["sites"]:
+    for s in json.loads((DATA / "prices-tesla.json").read_text())["sites"]:
         if "lat" not in s:
             continue
         m, off = locate(pts, cum, s["lat"], s["lon"])
@@ -204,7 +204,7 @@ def search(car, depart_t, evcs, member, stay, pts, cum, C, cap=None, vot=None):
 
     stay_entries = []
     if stay:
-        alb = next(s for s in json.loads((DATA / "pricing-tesla.json").read_text())["sites"] if s["id"] == A["albany_stop"])
+        alb = next(s for s in json.loads((DATA / "prices-tesla.json").read_text())["sites"] if s["id"] == A["albany_stop"])
         d_alb = C - locate(pts, cum, alb["lat"], alb["lon"])[0]
         kwh = (A["stay_local_miles_day"] + 2 * d_alb) * effs["in"]
         if A["stay_charger"] == "corvallis_chargepoint":  # First Alt ChargePoint, 62 kW, during the work day
@@ -503,7 +503,7 @@ def compare_all():
 
 def charger_ids():
     """All station ids across the station files. They share one id space, so other files can link to them."""
-    ids = [s["id"] for s in json.loads((DATA / "pricing-tesla.json").read_text())["sites"]]
+    ids = [s["id"] for s in json.loads((DATA / "prices-tesla.json").read_text())["sites"]]
     ids += [s["id"] for s in json.loads((DATA / "extra-stations.json").read_text())["stations"]]
     ids += [s["id"] for s in json.loads((DATA / "corridor-chargers.json").read_text())["stations"]]
     assert len(ids) == len(set(ids)), "duplicate charger id"
