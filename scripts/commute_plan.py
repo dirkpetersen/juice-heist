@@ -42,6 +42,7 @@ A = {
     "traffic_extra_usd_h": 10.0,                # planner weight only: extra for 1 h of rush-hour delay
     "wait_window_miles": 40,
     "stop_weight_usd": 1.0,                     # planner weight only: avoids tiny extra stops
+    "min_gap_between_stops_h": 1.5,             # owner: with 2 stops on a leg, at least 90 min from leaving one to the next
     "min_stop_minutes": 5,                      # owner: a road charging stop lasts at least 5 min
     "min_stop_kwh": 10.0,                       # a real stop; smaller ones only add 10 min overhead
     "min_miles_between_stops": 20,              # no two charging stops on one leg closer than this
@@ -350,6 +351,8 @@ def search(car, depart_t, evcs, member, stay, pts, cum, C, cap=None, vot=None, s
             room = min(top - soc_arr, A["max_stop_kwh"])
             prev = [x["mile"] for x in log if x["type"] == "charge" and x["leg"] == node["leg"] and "mile" in x]
             too_close = bool(prev) and abs(prev[-1] - node["mile"]) < A["min_miles_between_stops"]
+            left = [x["leave"] for x in log if x["type"] == "charge" and x["leg"] == node["leg"] and "leave" in x]
+            too_close = too_close or bool(left) and t + node["off"] / S - left[-1] < A["min_gap_between_stops_h"]
             sleep_here = sleep and node["leg"] == "out"
             if sleep_here:  # owner: one stop after Portland, charge to 100 % and sleep
                 room = B - soc_arr
@@ -492,7 +495,8 @@ def plan(code, label, car, depart_t, pts, cum, C, evcs=False, member=True, stay=
         "charge_minutes": round(sum(x.get("charge_min", 0.0) for x in stops)),
         "stops": [{"leg": "southbound" if x["leg"] == "out" else "northbound", "type": x["type"],
                    "charger_id": x["charger_id"],
-                   "where": x["where"], "arrive": when(x["t"]), "kwh": round(x["kwh"], 1),
+                   "where": x["where"], "arrive": when(x["t"]),
+                   "arrive_h": round(x["t"], 3), "leave_h": round(x["leave"], 3) if "leave" in x else None, "kwh": round(x["kwh"], 1),
                    "usd_per_kwh": round(x["shown"], 3), "cost_usd": round(x["cost"], 2),
                    "evcs_plan_kwh": round(x.get("evcs_kwh", 0.0), 1),
                    "charge_minutes": round(x.get("charge_min", 0.0)),
@@ -796,6 +800,10 @@ def self_test():
         assert all(s["charger_id"] in ids for s in p["stops"] if s["charger_id"] is not None)
         for s in p["stops"]:  # owner rules for road stops: at most 80 % and 50 kWh, at least 5 min
             assert s["charger_id"] is None or s["charge_minutes"] >= A["min_stop_minutes"], s
+        for leg in ("southbound", "northbound"):  # owner: at least 90 min between two stops on one leg
+            road = [s for s in p["stops"] if s["leg"] == leg and s["type"] == "charge" and s["charger_id"]]
+            for a, b in zip(road, road[1:]):
+                assert b["leave_h"] is None or b["arrive_h"] - a["leave_h"] >= A["min_gap_between_stops_h"] - 1e-6, (a, b)
             assert s["type"] == "stay" or s["kwh"] <= A["max_stop_kwh"] + 0.1 or s["charger_id"] is None, s
             assert s["battery_after_pct"] is None or s["battery_after_pct"] <= 80, s
     Bt, _, ct = car_cfg("T")
