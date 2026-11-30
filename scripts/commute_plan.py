@@ -50,6 +50,8 @@ A = {
     "max_stop_kwh": 50.0,                       # owner: more than 50 kWh at once slows charging
     "return_depart_h": 3 * 24 + 14.0,           # Thu 14:00 from Corvallis (hours from Mon 00:00)
     "latest_arrival_h": 3 * 24 + 22.0,          # Thu 22:00 in Seattle
+    "tesla_monday_albany_by_h": 23.0,           # owner: Tesla Monday trip reaches Albany by Mon 23:00
+    "lightning_corvallis_by_h": 23.0,           # owner: Lightning Monday trip reaches Corvallis by Mon 23:00
     "membership_usd_month": 12.99,
     "evcs_prepaid_usd_kwh": 0.30,               # $60 / 200 kWh, shown per kWh
     "evcs_standard_usd_kwh": 0.59,
@@ -269,11 +271,14 @@ def search(car, depart_t, evcs, member, stay, pts, cum, C, cap=None, vot=None, s
     for p, q in zip(seq, seq[1:]):
         e.append(e[-1] + abs(p["mile"] - q["mile"]) * effs[q["leg"]])
 
-    use_day, stay_st = 0.0, None
+    use_day, stay_st, by = 0.0, None, None
+    if car == "L":
+        by = A["lightning_corvallis_by_h"]
     if stay:  # T_MON: Tue and Wed local driving, one fast charge session (or none)
         alb = next(s for s in json.loads((DATA / "prices-tesla.json").read_text())["sites"] if s["id"] == A["albany_stop"])
         d_alb = C - locate(pts, cum, alb["lat"], alb["lon"])[0]
         use_day = (A["stay_local_miles_day"] + 2 * d_alb) * effs["in"]
+        by = A["tesla_monday_albany_by_h"] + d_alb / S  # Albany is d_alb miles before Corvallis, no traffic late evening
         if A["stay_charger"] == "corvallis_chargepoint":  # First Alt ChargePoint, 62 kW, during the work day
             fa = next(s for s in json.loads((DATA / "extra-stations.json").read_text())["stations"]
                       if s["id"] == "first_alternative_corvallis_chargepoint")
@@ -300,6 +305,8 @@ def search(car, depart_t, evcs, member, stay, pts, cum, C, cap=None, vot=None, s
         if node["kind"] == "start":
             opts.append((soc, used, t, 0.0, ()))
         elif node["kind"] == "corvallis":
+            if by is not None and t > by:
+                continue  # owner: too late on Monday evening
             ent = [{"type": "arrive", "leg": "out", "t": t}]
             s2 = soc
             if car == "L":
@@ -501,11 +508,22 @@ def with_setting(key, value, pts, cum, C, **kw):
 
 
 def plan_trip(code, label, car, stay, times, pts, cum, C, **kw):
-    """plan() with its own departure time from Seattle and from Corvallis (hours from Mon 00:00)."""
-    dep, ret = times
-    old, A["return_depart_h"] = A["return_depart_h"], ret
+    """plan() with its own departure time from Seattle and from Corvallis (hours from Mon 00:00).
+    The best times come from one base scenario; when a slower scenario misses a deadline (Monday arrival,
+    home by Thursday 22:00), leave one or both ends earlier in 30 min steps (fewest steps first),
+    never before the window start."""
+    lo = next(d[5][0] for d in DEPART_TRIPS if code.startswith(d[0]))
+    tries = sorted({(max(lo, times[0] - i * DEPART_STEP_H), max(RETURN_WINDOW[0], times[1] - j * DEPART_STEP_H))
+                    for i in range(9) for j in range(9)}, key=lambda x: (times[0] - x[0]) + (times[1] - x[1]))
+    old = A["return_depart_h"]
     try:
-        return plan(code, label, car, dep, pts, cum, C, stay=stay, **kw)
+        for dep, ret in tries:
+            A["return_depart_h"] = ret
+            try:
+                return plan(code, label, car, dep, pts, cum, C, stay=stay, **kw)
+            except RuntimeError:
+                pass
+        raise RuntimeError(f"{code}: no departure time meets the deadlines")
     finally:
         A["return_depart_h"] = old
 
@@ -586,7 +604,7 @@ def _scenario(spec):
 
 DEPART_TRIPS = [  # code, label, car, stays Tue and Wed, default departure, southbound window (hours from Mon 00:00)
     ("T_MON", "Tesla, Monday trip (Albany Tue and Wed)", "T", True, 18.0, (12.0, 22.0)),
-    ("T_TUE", "Tesla, Tuesday early trip", "T", False, 28.0, (25.0, 32.0)),
+    ("T_TUE", "Tesla, Tuesday early trip", "T", False, 28.0, (27.0, 32.0)),  # owner: not before Tue 03:00
     ("L_MON", "Lightning, Monday trip", "L", False, 18.0, (12.0, 22.0)),
 ]
 RETURN_WINDOW = (3 * 24 + 12.0, 3 * 24 + 19.0)   # owner: meeting until Thu noon, never leave Corvallis before 12:00
@@ -752,6 +770,13 @@ def self_test():
         assert all(x["charge_minutes"] <= 30 and x["battery_after_pct"] <= 80 for x in stays), stays
     A["stay_charger"] = old
     assert RETURN_WINDOW[0] >= 3 * 24 + 12.0  # owner: never leave Corvallis before Thu noon
+    assert next(d for d in DEPART_TRIPS if d[0] == "T_TUE")[5][0] >= 27.0  # owner: not before Tue 03:00
+    for car, stay in (("T", True), ("L", False)):  # owner: Monday trips there by 23:00
+        try:
+            plan("TEST", "test", car, 21.5, pts, cum, C, stay=stay)
+            raise AssertionError(f"{car} Monday 21:30 cannot be there by 23:00")
+        except RuntimeError:
+            pass
     print("self-test passed")
 
 
