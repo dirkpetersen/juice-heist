@@ -42,6 +42,7 @@ A = {
     "traffic_extra_usd_h": 10.0,                # planner weight only: extra for 1 h of rush-hour delay
     "wait_window_miles": 40,
     "stop_weight_usd": 1.0,                     # planner weight only: avoids tiny extra stops
+    "min_stop_minutes": 5,                      # owner: a road charging stop lasts at least 5 min
     "min_stop_kwh": 10.0,                       # a real stop; smaller ones only add 10 min overhead
     "min_miles_between_stops": 20,              # no two charging stops on one leg closer than this
     "stop_overhead_h": 10 / 60,                 # exit, park, plug in, start, return to I-5
@@ -372,6 +373,8 @@ def search(car, depart_t, evcs, member, stay, pts, cum, C, cap=None, vot=None, s
                 t1 = t + node["off"] / S
                 real, shown, fee = price(node, t1)
                 ch_h = charge_hours(curve, B, soc_arr, amt, node["kw"])
+                if ch_h * 60 < A["min_stop_minutes"]:
+                    continue
                 t3 = t1 + ch_h + A["stop_overhead_h"] + node["off"] / S
                 s2 = soc_arr + amt - node["off"] * eff
                 within = min(amt, max(0.0, cap - used)) if node["kind"] == "evcs" else 0.0
@@ -791,7 +794,8 @@ def self_test():
         cheap = plan("TEST", "test", car, dep, pts, cum, C, evcs=True, member=False, vot=0.0)
         assert cheap["trip_charging_usd"] <= p["trip_charging_usd"] + 0.01, "money_only must not cost more"
         assert all(s["charger_id"] in ids for s in p["stops"] if s["charger_id"] is not None)
-        for s in p["stops"]:  # owner rules for road stops: at most 80 % and 50 kWh
+        for s in p["stops"]:  # owner rules for road stops: at most 80 % and 50 kWh, at least 5 min
+            assert s["charger_id"] is None or s["charge_minutes"] >= A["min_stop_minutes"], s
             assert s["type"] == "stay" or s["kwh"] <= A["max_stop_kwh"] + 0.1 or s["charger_id"] is None, s
             assert s["battery_after_pct"] is None or s["battery_after_pct"] <= 80, s
     Bt, _, ct = car_cfg("T")
