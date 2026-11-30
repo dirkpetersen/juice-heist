@@ -134,8 +134,10 @@ def kwh_in(curve, B, soc_kwh, room, station_kw, hours):
 
 
 def clock(t):
+    """Owner: 12-hour clock on the site, for example "11 pm" or "7:30 am"."""
     m = int(round(t * 60))
-    return f"{(m // 60) % 24:02d}:{m % 60:02d}"
+    h, mm = (m // 60) % 24, m % 60
+    return f"{h % 12 or 12}{f':{mm:02d}' if mm else ''} {'am' if h < 12 else 'pm'}"
 
 
 def when(t):
@@ -766,7 +768,8 @@ def self_test():
     pts, cum = load_route()
     C = cum[-1]
     assert 240 < C < 275
-    assert clock(18.5) == "18:30" and clock(18.9999) == "19:00" and when(24 + 4) == "Tue 04:00"
+    assert clock(18.5) == "6:30 pm" and clock(18.9999) == "7 pm" and when(24 + 4) == "Tue 4 am"
+    assert clock(0) == "12 am" and clock(12.25) == "12:15 pm" and clock(23) == "11 pm"
     src, A["traffic_source"] = A["traffic_source"], "assumed"
     _, d_rush, z = travel(150, 200, 7.0)
     _, d_free, _ = travel(150, 200, 12.0)

@@ -133,7 +133,7 @@
 
   <footer>
     <div id="built"></div>
-    Map and prices rebuild every hour from 04:00 to 22:00 Pacific, every day. Station list updates daily.<br>
+    Map and prices rebuild every hour, day and night. Station list updates daily.<br>
     Data (JSON, chargers keyed by <code>id</code>, <a href="data/index.html">structure of all files</a>):
     <a href="data/prices-tesla.json">Tesla pricing</a> &middot;
     <a href="data/extra-stations.json">stations you named</a> &middot;
@@ -152,7 +152,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const colour = p => p == null ? '#9aa0a6' : p < 0.25 ? '#1a9641' : p < 0.40 ? '#a6d96a' : p < 0.50 ? '#fdae61' : '#d7191c';
   const cents = p => p == null ? 'n/a' : Math.round(p * 100) + '¢';
-  const hh = h => String(h).padStart(2, '0') + ':00';
+  const hh = h => `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}`;
 
   // inline the map so each circle can show its details on hover or tap
   fetch('data/corridor_map.svg', { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject())
@@ -184,7 +184,7 @@
     .then(d => {
       document.getElementById('subtitle').textContent =
         `Seattle to Corvallis. Prices at ${hh(d.hour)} Pacific.`;
-      document.getElementById('built').textContent = d.built ? `Last built ${d.built.replace('T', ' ')} Pacific` : '';
+      document.getElementById('built').textContent = d.built ? `Last built ${new Date(d.built).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} Pacific` : '';
 
       const tesla = [...d.tesla].sort((a, b) => a.usd_per_kwh - b.usd_per_kwh);
       const cheapest = tesla[0];

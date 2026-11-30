@@ -49,7 +49,7 @@ python3 scripts/commute_plan.py --compare && python3 scripts/commute_plan.py
 
 ## Workflow
 
-`.github/workflows/update-dashboard.yml`: hourly at :05, every day, but it skips 23:00 to 04:00 Pacific. It rebuilds the map and prices and commits `data/`. The station list downloads daily at 13:00 UTC. Weekly only (Sunday 14:30 UTC) it downloads TomTom traffic and rebuilds both commute files. Stay in the TomTom free tier (2,500 requests a day): no extra schedules, do not run `fetch_traffic.py` more than a few times a day. Secrets: `NREL_API_KEY`, `TOMTOM_KEY`.
+`.github/workflows/update-dashboard.yml`: hourly at :05, day and night (owner: no night pause). The site shows times on the 12-hour clock ("11 pm"), owner wish; `clock()` in `commute_plan.py`. It rebuilds the map and prices and commits `data/`. The station list downloads daily at 13:00 UTC. Weekly only (Sunday 14:30 UTC) it downloads TomTom traffic and rebuilds both commute files. Stay in the TomTom free tier (2,500 requests a day): no extra schedules, do not run `fetch_traffic.py` more than a few times a day. Secrets: `NREL_API_KEY`, `TOMTOM_KEY`.
 
 ## Checks before a push
 

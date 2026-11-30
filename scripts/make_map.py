@@ -198,7 +198,7 @@ def build_svg(hour):
     o.append(f'<rect width="{W}" height="{TOTAL_H}" fill="#f3f6f9"/>')
     o.append(f'<rect width="{W}" height="{HEAD}" fill="#1f3b57"/>')
     o.append(f'<text x="18" y="28" font-size="17" font-weight="700" fill="#ffffff">I-5 charging, Seattle to Corvallis</text>')
-    o.append(f'<text x="18" y="48" font-size="12" fill="#cfe0ef">Prices at {hour:02d}:00 Pacific, cents per kWh</text>')
+    o.append(f'<text x="18" y="48" font-size="12" fill="#cfe0ef">Prices at {hour % 12 or 12} {'am' if hour < 12 else 'pm'} Pacific, cents per kWh</text>')
 
     o.append(f'<polyline points="{pts}" fill="none" stroke="#c8d9ea" stroke-width="11" '
              f'stroke-linejoin="round" stroke-linecap="round"/>')
@@ -319,7 +319,7 @@ def self_test():
     svg = build_svg(8)
     assert "<title>" in svg
     assert svg.startswith("<svg") and svg.rstrip().endswith("</svg>")
-    assert "Prices at 08:00 Pacific" in svg
+    assert "Prices at 8 am Pacific" in svg
     prices = build_prices(8)
     assert prices["hour"] == 8 and len(prices["tesla"]) == 21
     print("self-test passed")

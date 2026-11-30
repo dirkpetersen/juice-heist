@@ -46,7 +46,7 @@
     <li>Downloaded stations (AFDC): <code>afdc_&lt;AFDC number&gt;</code> in <a href="corridor-chargers.json">corridor-chargers.json</a>, for example <code>afdc_65864</code>.</li>
   </ul>
   <p>The web page link for a charger is <code>index.html#&lt;id&gt;</code>. It opens the landing page at that charger. <code>scripts/commute_plan.py --test</code> checks that all ids are unique and that every commute stop links to a real charger.</p>
-  <p>Money is in US dollars (<code>usd</code>). Energy is in kWh. Hours are Pacific clock hours, 0 to 23. Commute times such as <code>"Tue 04:00"</code> are day and Pacific time.</p>
+  <p>Money is in US dollars (<code>usd</code>). Energy is in kWh. Hours are Pacific clock hours, 0 to 23. Commute times such as <code>"Tue 4 am"</code> or <code>"Mon 7:30 pm"</code> are day and Pacific time (12-hour clock).</p>
 </section>
 
 <section id="prices-tesla">
@@ -98,7 +98,7 @@
 
 <section id="prices-now">
   <h2><a href="prices-now.json">prices-now.json</a></h2>
-  <p class="meta">Prices at the current hour, for the landing page. Written every hour (04:00 to 22:00 Pacific) by <code>scripts/make_map.py</code>, together with <a href="corridor_map.svg">corridor_map.svg</a>.</p>
+  <p class="meta">Prices at the current hour, for the landing page. Written every hour, day and night, by <code>scripts/make_map.py</code>, together with <a href="corridor_map.svg">corridor_map.svg</a>.</p>
   <table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
     <tr><td><code>hour</code>, <code>built</code></td><td>number, string</td><td>Pacific hour of the prices; build time.</td></tr>
     <tr><td><code>tesla[]</code></td><td>list</td><td><code>id</code><span class="fk">FK</span>, <code>name</code>, <code>host</code>, <code>usd_per_kwh</code> at this hour.</td></tr>

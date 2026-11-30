@@ -24,7 +24,7 @@ All data is public JSON in `data/`. File names use hyphens. Every charger has on
 
 ## Updates
 
-A GitHub Actions workflow rebuilds the map and prices every hour, every day, but not from 23:00 to 04:00 Pacific. It downloads the station list once a day. The commute files are rebuilt by hand:
+A GitHub Actions workflow rebuilds the map and prices every hour, day and night. It downloads the station list once a day. The commute files are rebuilt by hand:
 
 ```
 python3 scripts/commute_plan.py --compare  # data/commute-comparison.json (first: finds the best departure times)
