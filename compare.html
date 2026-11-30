@@ -460,10 +460,10 @@ function render() {
 document.addEventListener("click", e => {
   document.getElementById("tip").style.display = "none";
   const f = e.target.closest("[data-k]");
-  if (f) { state[f.dataset.k] = f.dataset.v; return render(); }
+  if (f) { state[f.dataset.k] = f.dataset.v; state.option = null; return render(); }  // new scenario: show its best option
   const cell = e.target.closest("td[data-r]");
   if (cell) { Object.assign(state, { road_chargers: cell.dataset.r, weekday_charging: cell.dataset.w,
-                                     truck_trips_per_month: cell.dataset.t }); return render(); }
+                                     truck_trips_per_month: cell.dataset.t, option: null }); return render(); }
   const tab = e.target.closest("[data-o]");
   if (tab) { state.option = tab.dataset.o; return renderTripsAndBars(); }
   const row = e.target.closest(".bar-row");
