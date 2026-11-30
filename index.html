@@ -33,7 +33,13 @@
     margin-top: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 14px rgba(31,59,87,.06);
   }
   .card h2 { font-size: 1.02rem; margin: 2px 0 10px; }
-  .map img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .map img, .map svg { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .map { position: relative; }
+  .map .mark { cursor: pointer; }
+  .map .mark:hover circle, .map .mark.on circle { stroke-width: 4; }
+  #tip { position: absolute; display: none; z-index: 2; max-width: 260px; pointer-events: none;
+         background: #1d1d1f; color: #fff; font-size: .82rem; line-height: 1.35; padding: 8px 10px;
+         border-radius: 10px; white-space: pre-line; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
 
   .stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px; }
   .stat { background: var(--card); border-radius: 14px; padding: 12px 8px; text-align: center;
@@ -89,7 +95,11 @@
 
   <section class="card map" aria-label="Map">
     <h2>Map</h2>
-    <img src="data/corridor_map.svg" alt="Map of I-5 from Seattle to Corvallis with charging stations and current Tesla prices" loading="eager">
+    <div id="map" role="img" aria-label="Map of I-5 from Seattle to Corvallis with charging stations and current Tesla prices">
+      <img src="data/corridor_map.svg" alt="" loading="eager">
+    </div>
+    <div id="tip" role="status"></div>
+    <p class="muted">Hover or tap a circle for details. Circles near each other are moved apart; a thin line points to the true location.</p>
   </section>
 
   <section class="card" aria-label="Tesla prices">
@@ -133,7 +143,8 @@
     <a href="data/commute-comparison.json">commute comparison</a> &middot;
     <a href="data/commute-plans.json">commute plans</a> &middot;
     <a href="data/facts.json">facts</a> &middot;
-    <a href="data/i5-route.json">route</a>
+    <a href="data/i5-route.json">route</a> &middot;
+    <a href="data/traffic-tomtom.json">traffic</a>
   </footer>
 </main>
 
@@ -142,6 +153,31 @@
   const colour = p => p == null ? '#9aa0a6' : p < 0.25 ? '#1a9641' : p < 0.40 ? '#a6d96a' : p < 0.50 ? '#fdae61' : '#d7191c';
   const cents = p => p == null ? 'n/a' : Math.round(p * 100) + '¢';
   const hh = h => String(h).padStart(2, '0') + ':00';
+
+  // inline the map so each circle can show its details on hover or tap
+  fetch('data/corridor_map.svg', { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject())
+    .then(svg => {
+      const box = document.getElementById('map'), tip = document.getElementById('tip');
+      box.innerHTML = svg;
+      box.querySelectorAll('.mark').forEach(g => {
+        const t = g.querySelector('title');
+        g.dataset.tip = t.textContent; t.remove();  // own tooltip instead of the slow native one
+      });
+      const show = (g, ev) => {
+        box.querySelectorAll('.mark.on').forEach(m => m.classList.remove('on'));
+        if (!g) { tip.style.display = 'none'; return; }
+        g.classList.add('on');
+        tip.textContent = g.dataset.tip;
+        tip.style.display = 'block';
+        const card = box.parentElement.getBoundingClientRect();
+        const x = ev.clientX - card.left, y = ev.clientY - card.top;
+        tip.style.left = Math.max(8, Math.min(x - tip.offsetWidth / 2, card.width - tip.offsetWidth - 8)) + 'px';
+        tip.style.top = (y - tip.offsetHeight - 14 < 0 ? y + 18 : y - tip.offsetHeight - 14) + 'px';
+      };
+      box.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse') show(ev.target.closest('.mark'), ev); });
+      box.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') show(null); });
+      box.addEventListener('click', ev => show(ev.target.closest('.mark'), ev));
+    }).catch(() => {});  // the plain <img> stays if this fails
 
   fetch('data/prices-now.json', { cache: 'no-store' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })

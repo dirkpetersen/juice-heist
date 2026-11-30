@@ -14,6 +14,7 @@
     --bar: #257de0; --bar-best: #1b64be; --wash: #eaf2fc;
     --good-ink: #006c10; --ring: rgba(11,11,11,0.10);
     --net-tesla: #ec4647; --net-evcs: #6a4ce2; --net-cp: #257de0; --net-free: #008a17;
+    --rush: #e08a00;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -23,6 +24,7 @@
       --bar: #338ced; --bar-best: #6aabf1; --wash: #15263a;
       --good-ink: #53c556; --ring: rgba(255,255,255,0.10);
       --net-tesla: #eb6263; --net-evcs: #9887ef; --net-cp: #338ced; --net-free: #0aac23;
+      --rush: #f0a030;
     }
   }
   * { box-sizing: border-box; }
@@ -113,6 +115,7 @@
   .trip-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
   .trip-head h3 { margin: 0; font-size: .98rem; }
   .trip-head .cost { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .trip-when { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .92rem; margin: 4px 0 2px; }
   .trip-meta { color: var(--muted); font-size: .82rem; margin: 2px 0 8px; }
   .leg { margin-top: 8px; }
   .leg h4 { margin: 0 0 4px; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
@@ -132,6 +135,7 @@
   .stop-where { font-weight: 600; }
   .stop-where a { color: inherit; text-decoration-color: var(--axis); text-underline-offset: 2px; }
   .stop-detail { color: var(--muted); font-size: .82rem; }
+  .stop-load { font-size: .9rem; margin: 1px 0; }
   .net { display: inline-block; font-size: .7rem; font-weight: 700; padding: 1px 6px; border-radius: 6px;
          border: 1px solid currentColor; margin-left: 4px; vertical-align: 1px; color: var(--muted); }
   .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: .8rem; color: var(--muted); margin-top: 8px; }
@@ -144,6 +148,21 @@
     .trips { grid-template-columns: 1fr 1fr 1fr; }
   }
   .note { color: var(--muted); font-size: .82rem; }
+
+  /* when to leave: one column per departure time, height = hours on the road */
+  .depart { display: grid; gap: 14px; }
+  .dleg h4 { margin: 0 0 6px; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
+             display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .dleg h4 b { text-transform: none; letter-spacing: 0; color: var(--ink); }
+  .slots { display: flex; align-items: flex-end; gap: 2px; height: 64px; border-bottom: 1px solid var(--axis); }
+  .slot { flex: 1 1 0; min-width: 6px; height: 100%; display: flex; align-items: flex-end; cursor: pointer; }
+  .slot i { display: block; width: 100%; background: var(--bar); border-radius: 3px 3px 0 0; opacity: .55; }
+  .slot.rush i { background: var(--rush); opacity: .85; }
+  .slot.best i { background: var(--bar-best); opacity: 1; }
+  .slot:hover i, .slot.on i { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .slot-axis { display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted);
+               font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .slot-info { font-size: .84rem; min-height: 2.6em; margin-top: 4px; }
   .err { color: #dc3c3d; }
 </style>
 </head>
@@ -191,6 +210,18 @@
   </section>
 
   <section class="card">
+    <h2>When to leave</h2>
+    <p class="sub" id="depart-sub"></p>
+    <div class="legend">
+      <span><i style="background:var(--bar-best)"></i>Best time</span>
+      <span><i style="background:var(--bar);opacity:.55"></i>No rush</span>
+      <span><i style="background:var(--rush)"></i>10 min or more traffic delay</span>
+    </div>
+    <div class="depart trips" id="depart"></div>
+    <details class="tableview"><summary>Show as table</summary><div id="depart-table"></div></details>
+  </section>
+
+  <section class="card">
     <h2>How this is calculated</h2>
     <div class="note" id="how"></div>
   </section>
@@ -212,8 +243,8 @@ const SUB = {
 const FILTERS = [
   ["road_chargers", "Road chargers", {
     lake_oswego_62kw: "Lake Oswego 62 kW", lake_oswego_125kw: "Lake Oswego 125 kW", no_lake_oswego: "No Lake Oswego" }],
-  ["truck_trips_per_month", "Truck trips a month", { 1: "Once", 2: "Twice" }],
-  ["weekday_charging", "Tue and Wed charging", { albany_tesla: "Albany Tesla", corvallis_chargepoint: "Corvallis ChargePoint" }],
+  ["truck_trips_per_month", "Truck trips a month", { 0: "None", 1: "Once", 2: "Twice" }],
+  ["weekday_charging", "Tesla fast charge in Corvallis", { albany_tesla: "30 min Albany Tesla", corvallis_chargepoint: "30 min Corvallis ChargePoint", none: "None" }],
   ["planner", "Planner", { time_valued: "Cost + time", money_only: "Money only" }],
 ];
 const state = { road_chargers: "lake_oswego_62kw", truck_trips_per_month: "1",
@@ -292,10 +323,10 @@ function renderMatrix() {
   const planner = state.planner;
   document.getElementById("matrix-sub").textContent =
     `Best option and its monthly cost in every scenario (${planner === "time_valued" ? "cost + time" : "money only"} planner). Tap a cell to open it.`;
-  let h = `<table class="matrix"><thead><tr><th></th><th>Truck once</th><th>Truck twice</th></tr></thead><tbody>`;
+  let h = `<table class="matrix"><thead><tr><th></th><th>No truck</th><th>Truck once</th><th>Truck twice</th></tr></thead><tbody>`;
   for (const [rk, rt] of Object.entries(roads)) for (const [wk, wt] of Object.entries(weeks)) {
     h += `<tr><th>${esc(rt)}<br><span style="font-weight:400">${esc(wt)}</span></th>`;
-    for (const t of [1, 2]) {
+    for (const t of [0, 1, 2]) {
       const sc = DATA.scenarios.find(s => s.dimensions.road_chargers === rk && s.dimensions.weekday_charging === wk &&
                                           s.dimensions.truck_trips_per_month === t && s.dimensions.planner === planner);
       const b = sc.options[0];
@@ -323,17 +354,16 @@ const shortWhere = w => w
 function stopHtml(st) {
   const cls = stopClass(st);
   const t = st.arrive;
-  const bits = [`${st.kwh.toFixed(1)} kWh`];
-  bits.push(st.cost_usd === 0 ? "free" : `${usd(st.usd_per_kwh)}/kWh = ${usd(st.cost_usd)}`);
-  if (st.charge_minutes) bits.push(`${st.charge_minutes} min`);
-  if (st.battery_after_pct != null) bits.push(`to ${st.battery_after_pct} %`);
+  const load = (st.charge_minutes ? `Charge ${st.charge_minutes} min, add ` : "Add ") + `${st.kwh.toFixed(1)} kWh` +
+    (st.battery_after_pct != null ? ` (${st.battery_before_pct ?? "?"} % to ${st.battery_after_pct} %)` : "");
+  const bits = [st.cost_usd === 0 ? "free" : `${usd(st.usd_per_kwh)}/kWh = ${usd(st.cost_usd)}`];
   if (st.wait_minutes) bits.push(`then wait ${st.wait_minutes} min for the rush to end`);
   if (st.evcs_plan_kwh) bits.push(`${st.evcs_plan_kwh.toFixed(1)} kWh from the plan`);
-  const label = st.type === "stay" ? "Corvallis week" : "";
+  const label = st.type === "stay" ? "in Corvallis" : "";
   const name = esc(shortWhere(st.where));
   const where = st.charger_id ? `<a href="index.html#${encodeURIComponent(st.charger_id)}">${name}</a>` : name;
   return `<li class="${cls}"><div class="stop-top"><span class="stop-where">${where}${label ? `<span class="net">${label}</span>` : ""}</span>
-    <span class="t">${esc(t)}</span></div><div class="stop-detail">${esc(bits.join(" · "))}</div></li>`;
+    <span class="t">${esc(t)}</span></div><div class="stop-load"><b>${esc(load)}</b></div><div class="stop-detail">${esc(bits.join(" · "))}</div></li>`;
 }
 
 function legHtml(trip, leg, title, usdv, hours) {
@@ -356,13 +386,61 @@ function renderTrips(sc) {
   document.getElementById("tabs").innerHTML = sc.options.map(o =>
     `<button type="button" role="tab" data-o="${o.subscriptions}" aria-selected="${o === opt}">${esc(SUB[o.subscriptions][0])} · ${usd0(o.month_usd)}</button>`).join("");
   document.getElementById("trips").innerHTML = opt.trips.map(tr => {
-    const name = { T_MON: "Tesla, leave Monday 18:00", T_TUE: "Tesla, leave Tuesday 04:00", L_MON: "Lightning, leave Monday 18:00" }[tr.plan] || tr.label;
+    const name = tr.label;
     return `<article class="trip"><div class="trip-head"><h3>${esc(name)}</h3><span class="cost">${usd(tr.trip_charging_usd)} a trip</span></div>
-      <div class="trip-meta">${esc(tr.trips_per_month)}× a month · ${Math.round(tr.trip_kwh)} kWh used · ${tr.charge_minutes} min charging · home by ${esc(tr.seattle_arrival)}</div>
-      ${legHtml(tr, "southbound", "Southbound", tr.outbound_usd, tr.outbound_hours)}
-      ${legHtml(tr, "northbound", tr.stops.some(s => s.type === "stay") ? "Week + northbound" : "Northbound", tr.inbound_usd, tr.inbound_hours)}</article>`;
+      <div class="trip-when"><span>Leave Seattle <b>${esc(tr.depart_seattle)}</b></span><span>Leave Corvallis <b>${esc(tr.depart_corvallis)}</b></span><span>Home <b>${esc(tr.seattle_arrival)}</b></span></div>
+      <div class="trip-meta">${esc(tr.trips_per_month)}× a month · ${Math.round(tr.trip_kwh)} kWh used · ${tr.charge_minutes} min fast charging</div>
+      ${legHtml(tr, "southbound", `Southbound, leave Seattle ${tr.depart_seattle}`, tr.outbound_usd, tr.outbound_hours)}
+      ${legHtml(tr, "northbound", (tr.stops.some(s => s.type === "stay") ? "Corvallis + northbound" : "Northbound") + `, leave Corvallis ${tr.depart_corvallis}`, tr.inbound_usd, tr.inbound_hours)}</article>`;
   }).join("");
 }
+
+const delayOf = o => o.traffic_delay_minutes ?? o.rush_delay_minutes;
+const slotText = o => `Leave ${o.depart}, arrive ${o.arrive} · ${hrs(o.hours)} · ` +
+  (delayOf(o) ? `${delayOf(o)} min traffic delay (Portland ${o.rush_delay_minutes})` : "no traffic delay") +
+  (o.wait_minutes ? ` · waits ${o.wait_minutes} min` : "") + ` · ${usd(o.charging_usd)} charging`;
+
+function renderDepartures() {
+  const D = DATA.departure_times;
+  if (!D) return;
+  document.getElementById("depart-sub").textContent = "Each bar is one departure time, every 30 minutes. " +
+    "Taller bar = longer trip (driving, charging, waiting). Best = the shortest trip; the monthly costs above use the best times. Hover or tap a bar. " +
+    (D.traffic_source === "tomtom" ? "Drive times: TomTom predicted traffic for each part of I-5 (from past traffic, not live)."
+                                   : "Portland rush hours are assumed, not traffic data.");
+  const legs = [["southbound", "Leave Seattle"], ["northbound", "Leave Corvallis"]];
+  document.getElementById("depart").innerHTML = D.trips.map((tr, ti) => `<article class="trip"><div class="trip-head"><h3>${esc(tr.label)}</h3></div>` +
+    legs.map(([leg, title]) => {
+      const L = tr[leg], opts = L.options;
+      const lo = Math.min(...opts.map(o => o.hours)), hi = Math.max(...opts.map(o => o.hours));
+      const best = opts.find(o => o.depart === L.best_departure);
+      return `<div class="dleg leg"><h4><span>${title}</span><span>best <b>${esc(L.best_departure.slice(4))}</b>, usual ${esc(L.usual_departure.slice(4))}</span></h4>
+        <div class="slots" data-t="${ti}" data-leg="${leg}">` + opts.map((o, i) => {
+          const h = 30 + (hi > lo ? (o.hours - lo) / (hi - lo) * 70 : 0);
+          const cls = o.depart === L.best_departure ? "best" : delayOf(o) >= 10 ? "rush" : "";
+          return `<span class="slot ${cls}" data-i="${i}" tabindex="0" aria-label="${esc(slotText(o))}"><i style="height:${h.toFixed(0)}%"></i></span>`;
+        }).join("") + `</div>
+        <div class="slot-axis"><span>${esc(opts[0].depart.slice(4))}</span><span>${esc(opts[opts.length - 1].depart.slice(4))}</span></div>
+        <div class="slot-info" aria-live="polite">${esc(slotText(best))}</div></div>`;
+    }).join("") + `</article>`).join("");
+  document.getElementById("depart-table").innerHTML = `<table class="data"><thead><tr><th>Trip</th><th>Leave</th><th>Arrive</th>
+    <th class="n">Hours</th><th class="n">Delay min</th><th class="n">Charging</th></tr></thead><tbody>` +
+    D.trips.flatMap(tr => legs.flatMap(([leg]) => tr[leg].options.map(o =>
+      `<tr><td>${esc(tr.label)}${o.depart === tr[leg].best_departure ? " <b>best</b>" : ""}</td><td>${esc(o.depart)}</td><td>${esc(o.arrive)}</td>
+       <td class="n">${o.hours.toFixed(2)}</td><td class="n">${delayOf(o)}</td><td class="n">${usd(o.charging_usd)}</td></tr>`))).join("") +
+    `</tbody></table>`;
+}
+
+function showSlot(slot) {
+  const box = slot.parentElement, D = DATA.departure_times;
+  const o = D.trips[+box.dataset.t][box.dataset.leg].options[+slot.dataset.i];
+  box.querySelectorAll(".slot.on").forEach(x => x.classList.remove("on"));
+  slot.classList.add("on");
+  box.parentElement.querySelector(".slot-info").textContent = slotText(o);
+}
+const departBox = document.getElementById("depart");
+departBox.addEventListener("pointerover", e => { const s = e.target.closest(".slot"); if (s) showSlot(s); });
+departBox.addEventListener("focusin", e => { const s = e.target.closest(".slot"); if (s) showSlot(s); });
+departBox.addEventListener("click", e => { const s = e.target.closest(".slot"); if (s) showSlot(s); });
 
 function render() {
   const sc = scenario();
@@ -401,12 +479,16 @@ fetch("data/commute-comparison.json", { cache: "no-store" }).then(r => r.json())
     <table class="data"><tbody>
     <tr><th>Tesla</th><td>${esc(v.tesla.name)}: ${v.tesla.usable_kwh} kWh usable, ${v.tesla.miles_per_kwh_southbound} mi/kWh south, ${v.tesla.miles_per_kwh_northbound} north, ${v.tesla.peak_kw} kW peak</td></tr>
     <tr><th>Lightning</th><td>${esc(v.lightning.name)}: ${v.lightning.usable_kwh} kWh, ${v.lightning.miles_per_kwh_southbound} mi/kWh south, ${v.lightning.miles_per_kwh_northbound} north, ${v.lightning.peak_kw} kW peak</td></tr>
-    <tr><th>Portland</th><td>Rush ${a.rush_windows_h.map(w => w.join("–")).join(" and ")} h on weekdays at ${a.rush_mph} mph (assumed)</td></tr>
-    <tr><th>Trips</th><td>${a.trips_per_month} round trips a month; return leaves Corvallis Thursday 14:00, home by 22:00</td></tr>
+    <tr><th>Traffic</th><td>${a.traffic_source === "tomtom"
+      ? `TomTom predicted drive times (past traffic) for 5 parts of I-5, every 30 minutes, at the time the car gets there. Data: <a href="data/traffic-tomtom.json">traffic-tomtom.json</a>`
+      : `Portland rush ${a.rush_windows_h.map(w => w.join("–")).join(" and ")} h on weekdays at ${a.rush_mph} mph (assumed)`}</td></tr>
+    <tr><th>Trips</th><td>${a.trips_per_month} round trips a month, each at its best departure times (see "When to leave"); home by Thursday 22:00</td></tr>
+    <tr><th>Charging limits</th><td>Leave home at 100 %; the Lightning tops up to 100 % at the Corvallis campground. Road stops: at most ${Math.round(a.max_soc_frac * 100)} % and ${a.max_stop_kwh} kWh</td></tr>
     <tr><th>Tesla non-member</th><td>member rate × ${a.tesla_nonmember_factor}</td></tr>
     <tr><th>Built</th><td>${esc(d.generated)}</td></tr>
     <tr><th>Data</th><td><a href="data/commute-comparison.json">commute-comparison.json</a> · <a href="data/vehicles.json">vehicles.json</a> · <a href="data/prices-tesla.json">prices-tesla.json</a> · <a href="data/extra-stations.json">extra-stations.json</a>. Each stop has a <code>charger_id</code>; tap a stop name to open that charger.</td></tr></tbody></table>`;
   render();
+  renderDepartures();
 }).catch(err => {
   document.getElementById("hero").innerHTML = `<p class="err">Could not load the comparison data: ${esc(err.message)}</p>`;
 });

@@ -38,10 +38,10 @@ LON_PX = K * COS                                 # px per degree of longitude
 X0 = (W - (LON_RIGHT - LON_LEFT) * LON_PX) / 2   # centre the route horizontally
 TOTAL_STATIONS = 5375                            # EV stations in WA and OR per AFDC
 
-CITIES = [  # name, lat, lon, label side
-    ("Seattle", 47.606, -122.33, "r"), ("Tacoma", 47.25, -122.44, "r"), ("Olympia", 47.04, -122.90, "l"),
-    ("Centralia", 46.72, -122.96, "l"), ("Kelso", 46.15, -122.91, "l"), ("Portland", 45.52, -122.68, "r"),
-    ("Salem", 44.94, -123.03, "r"), ("Albany", 44.63, -123.10, "r"), ("Corvallis", 44.56, -123.26, "r"),
+CITIES = [  # name, lat, lon; label side is chosen by label_side()
+    ("Seattle", 47.606, -122.33), ("Tacoma", 47.25, -122.44), ("Olympia", 47.04, -122.90),
+    ("Centralia", 46.72, -122.96), ("Kelso", 46.15, -122.91), ("Portland", 45.52, -122.68),
+    ("Salem", 44.94, -123.03), ("Albany", 44.63, -123.10), ("Corvallis", 44.56, -123.26),
 ]
 
 NETWORK_COLOURS = {  # ring colour per network
@@ -81,6 +81,10 @@ def ring_colour(network):
     return DEFAULT_RING
 
 
+BADGE_R, DOT_R, CITY_R, GAP = 12.75, 6.75, 3.5, 1.5   # outer radius incl. stroke; GAP between circles
+CITY_ROOM = 10   # free space kept around a city dot, so its name fits beside it
+
+
 def badge(x, y, price, ring, dashed=False):
     """Round price badge, cents inside. Dashed ring marks an unconfirmed station."""
     fill = price_colour(price)
@@ -91,12 +95,81 @@ def badge(x, y, price, ring, dashed=False):
             f'fill="{text_on(fill)}">{cents}</text>')
 
 
+def spread(marks):
+    """Move circles apart until none overlaps another. Marks with "fixed" (cities) stay.
+
+    Each mark has x, y, r. Positions change in place. Deterministic, so the map
+    does not move between hourly builds.
+    """
+    for _ in range(400):
+        moved = False
+        for i, a in enumerate(marks):
+            for b in marks[i + 1:]:
+                dx, dy = b["x"] - a["x"], b["y"] - a["y"]
+                d = math.hypot(dx, dy)
+                need = a["r"] + b["r"] + GAP
+                if d >= need - 0.01:
+                    continue
+                if d < 0.01:  # same spot: push along a fixed direction
+                    dx, dy, d = 1.0, 0.6, math.hypot(1.0, 0.6)
+                push = need - d + 0.02
+                ux, uy = dx / d, dy / d
+                if a.get("fixed") or b.get("fixed"):
+                    m = b if a.get("fixed") else a
+                    sign = 1 if m is b else -1
+                    m["x"] += sign * ux * push
+                    m["y"] += sign * uy * push
+                else:
+                    a["x"] -= ux * push / 2
+                    a["y"] -= uy * push / 2
+                    b["x"] += ux * push / 2
+                    b["y"] += uy * push / 2
+                moved = True
+        for m in marks:
+            m["x"] = min(max(m["x"], m["r"] + 2), W - m["r"] - 2)
+        if not moved:
+            break
+    for m in marks:
+        m["x"], m["y"] = round(m["x"], 1), round(m["y"], 1)
+    return marks
+
+
+def overlaps(marks):
+    return [(a.get("tip", ""), b.get("tip", "")) for i, a in enumerate(marks) for b in marks[i + 1:]
+            if math.hypot(a["x"] - b["x"], a["y"] - b["y"]) < a["r"] + b["r"] - 0.05]
+
+
+def label_side(m, text, size, marks, boxes):
+    """Pick right, left, above or below for a label: the place whose text box hits the fewest circles and labels."""
+    w, h = len(text) * size * 0.6, size
+    r = CITY_R if m["kind"] == "city" else m["r"]
+    best = None
+    for side in ("r", "l", "t", "b", "tr", "tl", "br", "bl"):
+        x0 = {"r": m["x"] + r + 3, "l": m["x"] - r - 3 - w}.get(side[-1], m["x"] - w / 2)
+        yc = {"t": m["y"] - r - h / 2 - 2, "b": m["y"] + r + h / 2 + 2}.get(side[0], m["y"])
+        box = (x0, yc - h / 2, x0 + w, yc + h / 2)
+        hits = sum(1 for c in marks if c is not m and box[0] - c["r"] < c["x"] < box[2] + c["r"]
+                   and box[1] - c["r"] < c["y"] < box[3] + c["r"])
+        hits += sum(1 for b in boxes if box[0] < b[2] and b[0] < box[2] and box[1] < b[3] and b[1] < box[3])
+        hits += 5 * (box[0] < 2 or box[2] > W - 2)  # off the map
+        hits += 0.5 * (side != "r" and side != "l")  # prefer beside the circle
+        if best is None or hits < best[0]:
+            best = (hits, side, box)
+    boxes.append(best[2])
+    return best[1]
+
+
+def cents_text(p):
+    return "no price" if p is None else f"{round(p * 100)} cents per kWh"
+
+
 def tesla_rows(hour):
     sites = json.loads((DATA / "prices-tesla.json").read_text())["sites"]
     rows = []
     for s in sites:
         rows.append({"id": s["id"], "name": s["name"], "host": s["host"], "usd_per_kwh": price_at(s, hour),
-                     "lat": s.get("lat"), "lon": s.get("lon")})
+                     "lat": s.get("lat"), "lon": s.get("lon"), "max_kw": s.get("max_kw"),
+                     "min": s.get("min_usd_per_kwh"), "max": s.get("max_usd_per_kwh")})
     return rows
 
 
@@ -106,7 +179,8 @@ def other_rows():
     for st in stations["stations"]:
         key = (st["city"], st["network"], round(st["lat"], 3), round(st["lon"], 3))
         g = groups.setdefault(key, {"id": st["id"], "station_ids": [], "city": st["city"], "network": st["network"],
-                                    "dc_ports": 0, "lat": st["lat"], "lon": st["lon"], "usd_per_kwh": None})
+                                    "dc_ports": 0, "lat": st["lat"], "lon": st["lon"], "usd_per_kwh": None,
+                                    "name": st.get("name", ""), "address": st.get("address", "")})
         g["station_ids"].append(st["id"])
         g["dc_ports"] += st.get("dc_fast_ports") or 0
     return stations["stations_scanned"], list(groups.values())
@@ -131,43 +205,73 @@ def build_svg(hour):
     o.append(f'<polyline points="{pts}" fill="none" stroke="#2f5d8a" stroke-width="4" '
              f'stroke-linejoin="round" stroke-linecap="round"/>')
 
-    for name, lat, lon, side in CITIES:
+    marks = []
+    for name, lat, lon in CITIES:
         x, y = xy(lat, lon)
-        dx = 10 if side == "r" else -10
-        anchor = "start" if side == "r" else "end"
-        o.append(f'<circle cx="{x}" cy="{y}" r="3.5" fill="#333"/>')
-        o.append(f'<text x="{x + dx}" y="{y + 4}" font-size="11.5" font-weight="600" fill="#333" '
-                 f'text-anchor="{anchor}">{name}</text>')
-
+        marks.append({"kind": "city", "x": x, "y": y, "r": CITY_ROOM, "fixed": True, "name": name})
     for st in others:
         x, y = xy(st["lat"], st["lon"])
-        o.append(f'<circle cx="{x}" cy="{y}" r="5.5" fill="#ffffff" stroke="{ring_colour(st["network"])}" '
-                 f'stroke-width="2.5"/>')
-
-    labelled = set()
+        tip = f'{st["name"] or st["city"]} ({st["network"]})\n{st["address"]}, {st["city"]}\n{st["dc_ports"]} DC fast ports. No price data.'
+        marks.append({"kind": "other", "x": x, "y": y, "x0": x, "y0": y, "r": DOT_R, "id": st["id"],
+                      "ring": ring_colour(st["network"]), "tip": tip})
+    labelled = {c[0] for c in CITIES}  # the city dot already names these
     for s in tesla:
         if s["lat"] is None:
             continue
         x, y = xy(s["lat"], s["lon"])
-        o.append(badge(x, y, s["usd_per_kwh"], "#ffffff"))
         city = s["name"].split(",")[0].strip()
-        if city in labelled:
-            continue  # one name per city, so clusters stay readable
-        labelled.add(city)
-        if x > 270:
-            tx, anchor = x - 15, "end"
-        else:
-            tx, anchor = x + 15, "start"
-        o.append(f'<text x="{tx}" y="{y + 3.5}" font-size="10.5" font-weight="600" fill="#222" '
-                 f'text-anchor="{anchor}" stroke="#f3f6f9" stroke-width="3" paint-order="stroke">{escape(city)}</text>')
-
+        rng = f'\nToday {round(s["min"] * 100)} to {round(s["max"] * 100)} cents' if s["min"] is not None else ""
+        kw = f', up to {s["max_kw"]} kW' if s["max_kw"] else ""
+        tip = f'Tesla {s["name"]}\n{s["host"]}{kw}\nNow {cents_text(s["usd_per_kwh"])}{rng}'
+        marks.append({"kind": "tesla", "x": x, "y": y, "x0": x, "y0": y, "r": BADGE_R, "id": s["id"],
+                      "price": s["usd_per_kwh"], "label": None if city in labelled else city, "tip": tip})
+        labelled.add(city)  # one name per city, so clusters stay readable
     for st in extra:
         x, y = xy(st["lat"], st["lon"])
-        o.append(badge(x, y, st["usd_per_kwh"], ring_colour(st["network"]), st.get("unconfirmed", False)))
         short = st["name"].split(",")[1].split("(")[0].strip() if "," in st["name"] else st["name"]
-        tx, anchor = (x - 15, "end") if x > 270 else (x + 15, "start")
-        o.append(f'<text x="{tx}" y="{y + 3.5}" font-size="10.5" font-weight="600" fill="#1f3b57" '
-                 f'text-anchor="{anchor}" stroke="#f3f6f9" stroke-width="3" paint-order="stroke">{escape(short)}</text>')
+        kw = f', up to {st["max_kw"]} kW' if st.get("max_kw") else ""
+        note = f'\n{st["max_kw_note"]}' if st.get("max_kw_note") else ""
+        tip = f'{st["name"]} ({st["network"]}{kw})\nYour price: {cents_text(st["usd_per_kwh"])}{note}'
+        marks.append({"kind": "extra", "x": x, "y": y, "x0": x, "y0": y, "r": BADGE_R, "id": st["id"],
+                      "price": st["usd_per_kwh"], "ring": ring_colour(st["network"]),
+                      "dashed": st.get("unconfirmed", False), "label": short, "owner": True, "tip": tip})
+    spread(marks)
+    assert not overlaps(marks), overlaps(marks)
+
+    for m in marks:  # thin line from a moved circle back to its true location
+        if m["kind"] != "city" and math.hypot(m["x"] - m["x0"], m["y"] - m["y0"]) > 2:
+            o.append(f'<line x1="{m["x0"]}" y1="{m["y0"]}" x2="{m["x"]}" y2="{m["y"]}" stroke="#555" '
+                     f'stroke-width="1" opacity=".6"/><circle cx="{m["x0"]}" cy="{m["y0"]}" r="1.6" fill="#555"/>')
+    boxes = []
+    for m in marks:
+        if m["kind"] == "city":
+            m["side"] = label_side(m, m["name"], 11.5, marks, boxes)
+        elif m.get("label"):
+            m["side"] = label_side(m, m["label"], 10.5, marks, boxes)
+    for m in marks:
+        x, y = m["x"], m["y"]
+        if m["kind"] == "city":
+            o.append(f'<circle cx="{x}" cy="{y}" r="{CITY_R}" fill="#333"/>')
+            continue
+        o.append(f'<g class="mark" data-id="{escape(m["id"])}"><title>{escape(m["tip"])}</title>')
+        if m["kind"] == "other":
+            o.append(f'<circle cx="{x}" cy="{y}" r="5.5" fill="#ffffff" stroke="{m["ring"]}" stroke-width="2.5"/>')
+        else:
+            o.append(badge(x, y, m["price"], m.get("ring", "#ffffff"), m.get("dashed", False)))
+        o.append('</g>')
+    for m in marks:  # labels last, so no circle covers one
+        text = m["name"] if m["kind"] == "city" else m.get("label")
+        if not text:
+            continue
+        size, gap = (11.5, 3) if m["kind"] == "city" else (10.5, 3)
+        side, x, y = m["side"], m["x"], m["y"]
+        r = CITY_R if m["kind"] == "city" else m["r"]
+        tx, anchor = {"r": (x + r + gap, "start"), "l": (x - r - gap, "end")}.get(side[-1], (x, "middle"))
+        ty = {"t": y - r - size / 2 - 2, "b": y + r + size / 2 + 2}.get(side[0], y)
+        fill = "#1f3b57" if m.get("owner") else "#333" if m["kind"] == "city" else "#222"
+        o.append(f'<text x="{round(tx, 1)}" y="{round(ty + size * 0.35, 1)}" font-size="{size}" font-weight="600" '
+                 f'fill="{fill}" text-anchor="{anchor}" stroke="#f3f6f9" stroke-width="3" paint-order="stroke" '
+                 f'pointer-events="none">{escape(text)}</text>')
 
     fy = HEAD + MAP_H + 18
     price_items = [("#1a9641", "under 25"), ("#a6d96a", "25 to 39"), ("#fdae61", "40 to 49"),
@@ -210,7 +314,10 @@ def build_prices(hour):
 def self_test():
     assert xy(LAT_TOP, LON_LEFT)[1] == HEAD + PAD_Y
     assert price_colour(0.20) == "#1a9641" and price_colour(0.45) == "#fdae61" and price_colour(None) == "#9aa0a6"
+    pair = spread([{"x": 10, "y": 10, "r": 5}, {"x": 10, "y": 10, "r": 5}, {"x": 12, "y": 10, "r": 3, "fixed": True}])
+    assert not overlaps(pair) and pair[2]["x"] == 12
     svg = build_svg(8)
+    assert "<title>" in svg
     assert svg.startswith("<svg") and svg.rstrip().endswith("</svg>")
     assert "Prices at 08:00 Pacific" in svg
     prices = build_prices(8)

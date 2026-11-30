@@ -4,6 +4,7 @@ on:
   schedule:
     - cron: "0 13 * * *"    # daily 13:00 UTC (05:00 or 06:00 Pacific): refresh the station list
     - cron: "5 * * * *"     # hourly, every day; the window check below skips 23:00 to 04:00 Pacific
+    - cron: "30 14 * * 0"   # weekly, Sunday 14:30 UTC: TomTom traffic, then rebuild the commute files
   workflow_dispatch:
 
 permissions:
@@ -43,13 +44,22 @@ jobs:
           python3 scripts/fetch_afdc.py
           python3 scripts/filter_corridor.py
 
+      - name: Traffic and commute plans (weekly only: about 450 TomTom requests, free tier is 2,500 a day)
+        if: github.event.schedule == '30 14 * * 0'
+        env:
+          TOMTOM_KEY: ${{ secrets.TOMTOM_KEY }}
+        run: |
+          python3 scripts/fetch_traffic.py
+          python3 scripts/commute_plan.py --compare
+          python3 scripts/commute_plan.py
+
       - name: Rebuild price map for the current hour
         if: steps.window.outputs.run == 'true' || github.event.schedule == '0 13 * * *' || github.event_name == 'workflow_dispatch'
         run: |
           python3 scripts/make_map.py
 
       - name: Commit changes
-        if: steps.window.outputs.run == 'true' || github.event.schedule == '0 13 * * *' || github.event_name == 'workflow_dispatch'
+        if: steps.window.outputs.run == 'true' || github.event.schedule == '0 13 * * *' || github.event.schedule == '30 14 * * 0' || github.event_name == 'workflow_dispatch'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

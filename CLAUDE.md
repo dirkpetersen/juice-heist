@@ -4,7 +4,7 @@ GitHub Pages dashboard for EV charging cost on I-5, Seattle to Corvallis. The ow
 
 ## Pages
 
-- `index.html`: map, Tesla prices now, stations the owner named, facts, other stations. Reads `data/prices-now.json`, `data/facts.json`, `data/corridor_map.svg`. Each charger list item has its charger id as HTML id, so `index.html#<id>` opens it.
+- `index.html`: map (inlined SVG, hover or tap a circle for details), Tesla prices now, stations the owner named, facts, other stations. Reads `data/prices-now.json`, `data/facts.json`, `data/corridor_map.svg`. Each charger list item has its charger id as HTML id, so `index.html#<id>` opens it.
 - `compare.html`: commute plan dashboard. Reads `data/commute-comparison.json`. Each stop links to `index.html#<charger_id>`.
 - `data/index.html`: the structure of every JSON file. Update it when a JSON structure changes.
 
@@ -23,35 +23,37 @@ Each script has a self-test: `python3 scripts/<name>.py --test`.
 | Script | Writes | When |
 |---|---|---|
 | `fetch_afdc.py` | raw AFDC pages in `temp/afdc/` (needs `NREL_API_KEY`) | daily (workflow) |
+| `fetch_traffic.py` | `data/traffic-tomtom.json` (needs `TOMTOM_KEY`, env or `temp/TOMTOM_KEY`; about 450 requests; refuses more than 600) | weekly (workflow), before `commute_plan.py` |
 | `filter_corridor.py` | `data/corridor-chargers.json` | daily (workflow) |
 | `analyse_tesla.py` | analysis fields in `data/prices-tesla.json` | after a Tesla price edit |
-| `make_map.py` | `data/corridor_map.svg`, `data/prices-now.json` | hourly (workflow) |
+| `make_map.py` | `data/corridor_map.svg` (circles spread so none overlaps, `<title>` per circle), `data/prices-now.json` | hourly (workflow) |
 | `commute_plan.py` | `data/commute-plans.json` (about 4 min) | after a model or price change |
-| `commute_plan.py --compare` | `data/commute-comparison.json` (8 processes, about 2 min) | after a model or price change |
+| `commute_plan.py --compare` | `data/commute-comparison.json` (54 scenarios + departure sweep, about 3 min) | after a model or price change |
 
 Regenerate all, in this order:
 
 ```
 for s in analyse_tesla filter_corridor make_map commute_plan; do python3 scripts/$s.py --test || break; done
 python3 scripts/analyse_tesla.py && python3 scripts/filter_corridor.py && python3 scripts/make_map.py
-python3 scripts/commute_plan.py && python3 scripts/commute_plan.py --compare
+python3 scripts/commute_plan.py --compare && python3 scripts/commute_plan.py
 ```
 
 ## Commute model (`scripts/commute_plan.py`)
 
-- Cost of charging only. The car leaves home at 100 %. Model inputs are in the dict `A` at the top of the file. Cars come from `data/vehicles.json`.
-- One search for each round trip: chargers along the route, Corvallis, chargers back, home. It tracks time of day (Tesla band prices, Portland rush hour), charge curves and the EVCS allowance.
+- Cost of charging only. The car leaves home at 100 %; the Lightning tops up to 100 % at the Corvallis campground. Owner rule for road stops: at most 80 % (`max_soc_frac`) and at most 50 kWh at one stop (`max_stop_kwh`), because bigger sessions slow down. The self-test checks both. Model inputs are in the dict `A` at the top of the file. Cars come from `data/vehicles.json`.
+- One search for each round trip: chargers along the route, Corvallis, chargers back, home. It tracks time of day (Tesla band prices, traffic), charge curves and the EVCS allowance.
 - `time_valued` planner: money + $20 for each hour of commute time. `money_only`: money only. The self-test checks that money_only is never dearer.
-- Monthly mix: Tesla Mon 18:00 trips (Tue and Wed in Corvallis), one Tesla Tue 04:00 trip, 1 or 2 Lightning trips. EVCS $60 buys 200 kWh; the Tesla membership $12.99 applies to the Lightning.
-- Rush hour times and speeds are assumptions, not traffic data.
+- Monthly mix: Tesla Monday trips (Tue and Wed in Corvallis; owner: one 30 min fast charge there, `stay_session_h`, or none: `weekday_charging` = `albany_tesla`, `corvallis_chargepoint` or `none`), one Tesla Tuesday early trip, 0, 1 or 2 Lightning trips. Each trip uses its best departure times from the sweep below (owner: shortest trip). Without a sweep the usual times apply (Mon 18:00, Tue 04:00, Thu 14:00). EVCS $60 buys 200 kWh; the Tesla membership $12.99 applies to the Lightning.
+- `--compare` also tries every departure time (every 30 min) for each trip type and direction (`departure_times`, shown as "When to leave" on compare.html). Best = shortest trip; within 5 min, lowest score. Owner: never leave Corvallis before Thu 12:00 (`RETURN_WINDOW`, meeting until noon); home by Thu 22:00 (`latest_arrival_h`). The sweep runs first, then the scenarios use the best times. Plain `commute_plan.py` reads the best times from `commute-comparison.json`, so run `--compare` first. `_depart` resets `A` first, because pool workers keep settings from earlier scenario tasks.
+- Traffic: with `data/traffic-tomtom.json`, each of 5 route sections takes the TomTom predicted time for the moment the car enters it (`A["traffic_source"] = "tomtom"`). Outside the fetched windows the no-traffic time applies. Without the file the model falls back to assumed Portland rush windows. "Rush" for waiting at a charger = Portland delay above `rush_delay_min`.
 
 ## Workflow
 
-`.github/workflows/update-dashboard.yml`: hourly at :05, every day, but it skips 23:00 to 04:00 Pacific. It rebuilds the map and prices and commits `data/`. The station list downloads daily at 13:00 UTC. The commute files are not rebuilt by the workflow.
+`.github/workflows/update-dashboard.yml`: hourly at :05, every day, but it skips 23:00 to 04:00 Pacific. It rebuilds the map and prices and commits `data/`. The station list downloads daily at 13:00 UTC. Weekly only (Sunday 14:30 UTC) it downloads TomTom traffic and rebuilds both commute files. Stay in the TomTom free tier (2,500 requests a day): no extra schedules, do not run `fetch_traffic.py` more than a few times a day. Secrets: `NREL_API_KEY`, `TOMTOM_KEY`.
 
 ## Checks before a push
 
 1. All self-tests pass.
 2. Pages load locally: `python3 -m http.server 8765`, then open `index.html`, `compare.html` and `data/index.html`.
 3. Headless Chromium for screenshots: `~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell --no-sandbox --screenshot=...`. Install missing system packages with `mom install -y <package>`.
-4. Never commit `temp/` (it holds `NREL_API_KEY` and raw downloads).
+4. Never commit `temp/` (it holds `NREL_API_KEY`, `TOMTOM_KEY` and raw downloads).

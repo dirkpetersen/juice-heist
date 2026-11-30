@@ -108,6 +108,17 @@
   </tbody></table>
 </section>
 
+<section id="traffic-tomtom">
+  <h2><a href="traffic-tomtom.json">traffic-tomtom.json</a></h2>
+  <p class="meta">Predicted drive times on I-5 from TomTom (past traffic, not live). Written weekly by <code>scripts/fetch_traffic.py</code>. Read by <code>commute_plan.py</code>.</p>
+  <table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td><code>source</code>, <code>fetched</code>, <code>monday</code></td><td>string</td><td>Data source; download time; the Monday the departure dates were taken from (a week or more ahead).</td></tr>
+    <tr><td><code>step_h</code></td><td>number</td><td>Hours between slots (0.5).</td></tr>
+    <tr><td><code>legs.southbound</code>, <code>legs.northbound</code></td><td>object</td><td><code>start_h</code>: first slot, hours from Monday 00:00 (southbound Mon 10:00 to Tue 14:00, northbound Thu 08:00 to 24:00); <code>sections[]</code>.</td></tr>
+    <tr><td><code>sections[]</code></td><td>list</td><td><code>id</code> (<code>seattle_tacoma</code>, <code>tacoma_olympia</code>, <code>olympia_vancouver</code>, <code>portland</code>, <code>wilsonville_corvallis</code>), <code>from_mile</code>, <code>to_mile</code> (route miles from Seattle), <code>tomtom_miles</code>, <code>free_minutes</code> (no traffic), <code>minutes[]</code> (one for each slot, entering the section at that time).</td></tr>
+  </tbody></table>
+</section>
+
 <section id="vehicles">
   <h2><a href="vehicles.json">vehicles.json</a></h2>
   <p class="meta">The two cars. Edited by hand. Both cars have the same fields. Read by <code>commute_plan.py</code>.</p>
@@ -124,18 +135,19 @@
 
 <section id="commute-comparison">
   <h2><a href="commute-comparison.json">commute-comparison.json</a></h2>
-  <p class="meta">All commute scenarios for the comparison dashboard. Written by <code>python3 scripts/commute_plan.py --compare</code> (about 2 minutes). Read by <a href="../compare.html">compare.html</a>.</p>
+  <p class="meta">All commute scenarios for the comparison dashboard. Written by <code>python3 scripts/commute_plan.py --compare</code> (about 3 minutes). Read by <a href="../compare.html">compare.html</a>.</p>
   <table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
     <tr><td><code>generated</code>, <code>how_to_read</code></td><td>string</td><td>Build date; a short explanation.</td></tr>
     <tr><td><code>dimensions</code></td><td>object</td><td>The values of each scenario dimension, with a description.</td></tr>
     <tr><td><code>assumptions</code>, <code>vehicles</code></td><td>object</td><td>All model inputs (speeds, rush hours, prices, fees) and a copy of vehicles.json.</td></tr>
     <tr><td><code>summary[]</code></td><td>list</td><td>One row for each scenario: <code>scenario</code> id, the four dimensions, <code>best</code>, and <code>month_usd</code> + <code>commute_hours_month</code> for each subscription option.</td></tr>
     <tr><td><code>scenarios[].id</code><span class="pk">PK</span></td><td>string</td><td>For example <code>lake_oswego_62kw__truck_1x__albany_tesla__time_valued</code>.</td></tr>
-    <tr><td><code>scenarios[].dimensions</code></td><td>object</td><td><code>road_chargers</code> (<code>lake_oswego_62kw</code>, <code>lake_oswego_125kw</code>, <code>no_lake_oswego</code>), <code>truck_trips_per_month</code> (1, 2), <code>weekday_charging</code> (<code>albany_tesla</code>, <code>corvallis_chargepoint</code>), <code>planner</code> (<code>time_valued</code>, <code>money_only</code>).</td></tr>
+    <tr><td><code>scenarios[].dimensions</code></td><td>object</td><td><code>road_chargers</code> (<code>lake_oswego_62kw</code>, <code>lake_oswego_125kw</code>, <code>no_lake_oswego</code>), <code>truck_trips_per_month</code> (0, 1, 2), <code>weekday_charging</code>: the one 30 min Tesla fast charge in Corvallis (<code>albany_tesla</code>, <code>corvallis_chargepoint</code>, <code>none</code>), <code>planner</code> (<code>time_valued</code>, <code>money_only</code>).</td></tr>
     <tr><td><code>scenarios[].options[]</code></td><td>list</td><td>The four subscription options, cheapest first: <code>rank</code>, <code>subscriptions</code> (<code>none</code>, <code>evcs_plan</code>, <code>tesla_membership</code>, <code>evcs_plan_and_tesla_membership</code>), <code>month_usd</code>, <code>more_than_best_usd</code>, <code>fees_usd</code>, <code>charging_usd</code>, <code>commute_hours_month</code>, <code>evcs_plan_kwh_used</code>.</td></tr>
-    <tr><td><code>options[].trips[]</code></td><td>list</td><td>One entry for each trip type in the month: <code>plan</code> (<code>T_MON</code>, <code>T_TUE</code>, <code>L_MON</code>), <code>trips_per_month</code>, <code>trip_kwh</code>, <code>outbound_usd</code>, <code>inbound_usd</code>, <code>trip_charging_usd</code>, <code>outbound_hours</code>, <code>inbound_hours</code>, <code>charge_minutes</code>, <code>seattle_arrival</code>, notes.</td></tr>
-    <tr><td><code>trips[].stops[]</code></td><td>list</td><td><code>charger_id</code><span class="fk">FK</span> (null for the free campground top-up), <code>leg</code>, <code>type</code> (<code>charge</code> or <code>stay</code>), <code>where</code>, <code>arrive</code>, <code>kwh</code>, <code>usd_per_kwh</code>, <code>cost_usd</code>, <code>evcs_plan_kwh</code>, <code>charge_minutes</code>, <code>battery_after_pct</code>, <code>wait_minutes</code>.</td></tr>
+    <tr><td><code>options[].trips[]</code></td><td>list</td><td>One entry for each trip type in the month: <code>plan</code> (<code>T_MON</code>, <code>T_TUE</code>, <code>L_MON</code>), <code>trips_per_month</code>, <code>trip_kwh</code>, <code>outbound_usd</code>, <code>inbound_usd</code>, <code>trip_charging_usd</code>, <code>outbound_hours</code>, <code>inbound_hours</code>, <code>charge_minutes</code>, <code>depart_seattle</code>, <code>depart_corvallis</code> (the best departure times used), <code>seattle_arrival</code>, <code>traffic_delay_minutes</code> (southbound, northbound), notes. With 0 truck trips there is no <code>L_MON</code> entry.</td></tr>
+    <tr><td><code>trips[].stops[]</code></td><td>list</td><td><code>charger_id</code><span class="fk">FK</span> (null for the free campground top-up), <code>leg</code>, <code>type</code> (<code>charge</code>, or <code>stay</code> for the session in Corvallis), <code>where</code>, <code>arrive</code>, <code>kwh</code>, <code>usd_per_kwh</code>, <code>cost_usd</code>, <code>evcs_plan_kwh</code>, <code>charge_minutes</code>, <code>battery_before_pct</code>, <code>battery_after_pct</code>, <code>wait_minutes</code>.</td></tr>
     <tr><td><code>trips[].portland[]</code></td><td>list</td><td>Drive through Portland: <code>leg</code>, <code>enter</code>, <code>exit</code>, <code>rush_delay_minutes</code>.</td></tr>
+    <tr><td><code>departure_times</code></td><td>object</td><td>When to leave. <code>how_to_read</code>, <code>traffic_source</code> (<code>tomtom</code> or <code>assumed</code>), <code>rush_windows_h</code>, and <code>trips[]</code>: one entry for each trip type (<code>plan</code>, <code>label</code>) with <code>southbound</code> (leave Seattle) and <code>northbound</code> (leave Corvallis). Each has <code>usual_departure</code>, <code>best_departure</code> (the shortest trip; within 5 minutes, the lowest score), <code>best_h</code> (the same, hours from Monday 00:00) and <code>options[]</code>, one for each departure time every 30 minutes: <code>depart</code>, <code>arrive</code>, <code>hours</code>, <code>rush_delay_minutes</code> (Portland), <code>traffic_delay_minutes</code> (whole leg), <code>wait_minutes</code>, <code>charging_usd</code>, <code>score</code> (charging + $20 an hour). Base case: Lake Oswego shared, EVCS plan and Tesla membership.</td></tr>
   </tbody></table>
 </section>
 
@@ -144,6 +156,7 @@
   <p class="meta">Single trip plans and monthly mixes for the default settings. Written by <code>python3 scripts/commute_plan.py</code> (about 4 minutes). Not read by a page.</p>
   <table><thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead><tbody>
     <tr><td><code>route_miles</code>, <code>assumptions</code></td><td>number, object</td><td>Seattle to Corvallis distance; model inputs.</td></tr>
+    <tr><td><code>departures</code></td><td>object</td><td>For each trip type (<code>T_MON</code>, <code>T_TUE</code>, <code>L_MON</code>): [leave Seattle, leave Corvallis], the best times read from <code>commute-comparison.json</code>.</td></tr>
     <tr><td><code>plans[]</code></td><td>list</td><td>One round trip for each car and plan. Same trip fields as <code>trips[]</code> above, plus <code>car</code>, <code>evcs_kwh_trip</code>, <code>fixed_monthly_usd</code>, <code>monthly_total_usd</code>.</td></tr>
     <tr><td><code>mixed_month*</code></td><td>list</td><td>A month of trips for each subscription option: <code>evcs_plan</code>, <code>tesla_membership</code>, <code>month_usd</code>, <code>fees_usd</code>, <code>energy_usd</code>, <code>evcs_kwh_used</code>, <code>commute_hours_month</code>, <code>trips[]</code>. The name tells the variant (truck twice, money only, 125 kW, Tesla and EVCS only).</td></tr>
   </tbody></table>
