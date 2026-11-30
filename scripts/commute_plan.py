@@ -16,6 +16,7 @@ Self-check: python3 scripts/commute_plan.py --test
 """
 import functools
 import heapq
+import itertools
 import json
 import math
 import sys
@@ -41,13 +42,15 @@ A = {
     "traffic_extra_usd_h": 10.0,                # planner weight only: extra for 1 h of rush-hour delay
     "wait_window_miles": 40,
     "stop_weight_usd": 1.0,                     # planner weight only: avoids tiny extra stops
-    "min_stop_kwh": 3.0,
+    "min_stop_kwh": 10.0,                       # a real stop; smaller ones only add 10 min overhead
     "min_miles_between_stops": 20,              # no two charging stops on one leg closer than this
     "stop_overhead_h": 10 / 60,                 # exit, park, plug in, start, return to I-5
     "max_detour_miles": 2.5,
     "reserve_frac": 0.10,                       # keep 10 % at every point
     "max_soc_frac": 0.80,                       # owner: road stops never charge above 80 % (home and campground: 100 %)
     "max_stop_kwh": 50.0,                       # owner: more than 50 kWh at once slows charging
+    "max_stops_per_leg": 1,                     # owner option: exactly 1 or 2 road charging stops each way
+                                                # (Tuesday early trip south: always one stop after Portland, to 100 %, to sleep)
     "return_depart_h": 3 * 24 + 14.0,           # Thu 14:00 from Corvallis (hours from Mon 00:00)
     "latest_arrival_h": 3 * 24 + 22.0,          # Thu 22:00 in Seattle
     "tesla_monday_albany_by_h": 23.0,           # owner: Tesla Monday trip reaches Albany by Mon 23:00
@@ -250,7 +253,8 @@ def price(node, t):
     return node["usd"], node["usd"], node["fee"]
 
 
-def search(car, depart_t, evcs, member, stay, pts, cum, C, cap=None, vot=None, steps_h=4):
+def search(car, depart_t, evcs, member, stay, pts, cum, C, cap=None, vot=None, steps_h=4, max_stops=None,
+           sleep=False):
     vot = A["value_of_time_usd_h"] if vot is None else vot
     traffic_w = A["traffic_extra_usd_h"] if vot else 0.0  # money_only (vot 0): no planner weights at all
     stop_w = A["stop_weight_usd"] if vot else 0.0
@@ -294,12 +298,15 @@ def search(car, depart_t, evcs, member, stay, pts, cum, C, cap=None, vot=None, s
     cnt = 0
     while heap:
         obj, _, i, soc, used, t, log = heapq.heappop(heap)
-        key = (i, round(soc), round(used / 2), round(t * steps_h))
+        key = (i, round(soc), round(used / 2), round(t * steps_h), sum(1 for x in log if "mile" in x))
         if key in seen:
             continue
         seen.add(key)
         node = seq[i]
+        n_leg = lambda leg: sum(1 for x in log if x.get("leg") == leg and "mile" in x)  # road stops only
         if node["kind"] == "home":
+            if max_stops and n_leg("in") < max_stops["in"]:
+                continue
             return {"log": log, "soc_end": soc, "soc0": B, "t_end": t, "B": B, "effs": effs, "t0": depart_t}
         opts = []  # (soc, used, t, extra objective, log entries)
         if node["kind"] == "start":
@@ -307,6 +314,8 @@ def search(car, depart_t, evcs, member, stay, pts, cum, C, cap=None, vot=None, s
         elif node["kind"] == "corvallis":
             if by is not None and t > by:
                 continue  # owner: too late on Monday evening
+            if max_stops and n_leg("out") < (1 if sleep else max_stops["out"]):
+                continue
             ent = [{"type": "arrive", "leg": "out", "t": t}]
             s2 = soc
             if car == "L":
@@ -340,6 +349,12 @@ def search(car, depart_t, evcs, member, stay, pts, cum, C, cap=None, vot=None, s
             room = min(top - soc_arr, A["max_stop_kwh"])
             prev = [x["mile"] for x in log if x["type"] == "charge" and x["leg"] == node["leg"] and "mile" in x]
             too_close = bool(prev) and abs(prev[-1] - node["mile"]) < A["min_miles_between_stops"]
+            sleep_here = sleep and node["leg"] == "out"
+            if sleep_here:  # owner: one stop after Portland, charge to 100 % and sleep
+                room = B - soc_arr
+                too_close = bool(prev) or node["mile"] < A["portland_zone_miles"][1]
+            elif max_stops and len(prev) >= max_stops[node["leg"]]:
+                too_close = True
             last = corv if (car == "L" and node["leg"] == "out") else len(seq) - 1
             cands = {room} | {f * B - soc_arr for f in (0.5, 0.6, 0.7, 0.8) if f * B > soc_arr}
             for j in range(i + 1, last + 1):
@@ -347,7 +362,9 @@ def search(car, depart_t, evcs, member, stay, pts, cum, C, cap=None, vot=None, s
                 if 0 < need < room:
                     cands.add(need)
             if node["kind"] == "evcs" and cap - used > 0:
-                cands.add(cap - used)  # use up the plan kWh; more than that is billed at the standard rate
+                cands.add(cap - used)
+            if sleep_here:
+                cands = {room}  # use up the plan kWh; more than that is billed at the standard rate
             # round up, so a "just enough" amount still reaches its target above the reserve
             for amt in sorted({min(math.ceil(c * 10) / 10, room) for c in cands}):
                 if amt < A["min_stop_kwh"] or soc_arr < 0 or too_close:
@@ -421,10 +438,24 @@ def leg_notes(log, leg):
 
 
 def plan(code, label, car, depart_t, pts, cum, C, evcs=False, member=True, stay=False, cap=None, vot=None):
-    try:
-        r = search(car, depart_t, evcs, member, stay, pts, cum, C, cap, vot)
-    except RuntimeError:  # 15 min time steps can drop the only path home by the latest arrival: retry with 1 min
-        r = search(car, depart_t, evcs, member, stay, pts, cum, C, cap, vot, steps_h=60)
+    sleep = code.startswith("T_TUE")  # owner: Tuesday early trip, one stop after Portland to 100 %
+    n = A["max_stops_per_leg"]
+    # exactly n stops each way; when that is not possible (the Lightning south needs more than 50 kWh at one
+    # stop), the nearest other count on that leg
+    tries = sorted(itertools.product((1, 2), (1, 2)), key=lambda x: (abs(x[0] - n) + abs(x[1] - n), x))
+    r = None
+    for limit in tries:
+        for steps in (4, 60):  # 15 min time steps can drop the only path home in time: retry with 1 min
+            try:
+                r = search(car, depart_t, evcs, member, stay, pts, cum, C, cap, vot, steps_h=steps,
+                           max_stops=dict(zip(("out", "in"), limit)), sleep=sleep)
+                break
+            except RuntimeError:
+                pass
+        if r:
+            break
+    if r is None:
+        raise RuntimeError("no feasible plan")
     log, B, effs = r["log"], r["B"], r["effs"]
     stops = [x for x in log if x["type"] in ("charge", "stay")]
     out_usd = sum(x["cost"] for x in stops if x["leg"] == "out")
@@ -451,6 +482,7 @@ def plan(code, label, car, depart_t, pts, cum, C, evcs=False, member=True, stay=
         "fixed_monthly_usd": round(fixed, 2),
         "monthly_total_usd": round(monthly, 2),
         "depart_seattle": when(r["t0"]), "depart_corvallis": when(A["return_depart_h"]),
+        "stops_allowed": {"southbound": 1 if sleep else limit[0], "northbound": limit[1]},
         "seattle_arrival": when(r["t_end"]),
         "outbound_hours": round(next(x["t"] for x in log if x["type"] == "arrive") - r["t0"], 2),
         "inbound_hours": round(r["t_end"] - A["return_depart_h"], 2),
@@ -571,21 +603,22 @@ WEEKDAY = {"albany_tesla": "One 30 min fast charge, Tue evening at Albany WinCo 
            "corvallis_chargepoint": "One 30 min fast charge, Tue daytime at First Alt Corvallis ChargePoint (62 kW, $0.26 + $0.99)",
            "none": "No fast charging in Corvallis"}
 TRUCK_TRIPS = (0, 1, 2)
+STOPS = (1, 2)  # road charging stops each way
 SUBS = {(False, False): "none", (True, False): "evcs_plan", (False, True): "tesla_membership",
         (True, True): "evcs_plan_and_tesla_membership"}
 
 
 def _scenario(spec):
     """One scenario (runs in a worker process): set the assumptions, plan the month for all four options."""
-    road, truck, weekday, vot, departs = spec
+    road, truck, weekday, vot, stops, departs = spec
     A.update(A_DEFAULT)  # the worker may have run a departure sweep before
     A["allow_chargepoint"], A["assume_shared_stalls"] = ROADS[road][1], ROADS[road][2]
-    A["stay_charger"] = weekday
+    A["stay_charger"], A["max_stops_per_leg"] = weekday, stops
     pts, cum = load_route()
     rows = mixed_month(pts, cum, cum[-1], truck_trips=truck, vot=vot, departs=departs)
     best = rows[0]["month_usd"]
     keep = ("plan", "label", "trips_per_month", "trip_kwh", "outbound_usd", "inbound_usd", "trip_charging_usd",
-            "outbound_hours", "inbound_hours", "charge_minutes", "depart_seattle", "depart_corvallis", "seattle_arrival", "stops", "portland",
+            "outbound_hours", "inbound_hours", "charge_minutes", "depart_seattle", "depart_corvallis", "seattle_arrival", "stops", "stops_allowed", "portland",
             "outbound_notes", "inbound_notes", "traffic_delay_minutes")
     options = [{"rank": k, "subscriptions": SUBS[(r["evcs_plan"], r["tesla_membership"])],
                 "month_usd": r["month_usd"], "more_than_best_usd": round(r["month_usd"] - best, 2),
@@ -593,9 +626,9 @@ def _scenario(spec):
                 "commute_hours_month": r["commute_hours_month"], "evcs_plan_kwh_used": r["evcs_kwh_used"],
                 "trips": [{f: t[f] for f in keep} for t in r["trips"]]}
                for k, r in enumerate(rows, 1)]
-    return {"id": f"{road}__truck_{truck}x__{weekday}__{'time_valued' if vot else 'money_only'}",
+    return {"id": f"{road}__truck_{truck}x__{weekday}__{stops}_stop__{'time_valued' if vot else 'money_only'}",
             "dimensions": {"road_chargers": road, "truck_trips_per_month": truck, "weekday_charging": weekday,
-                           "planner": "time_valued" if vot else "money_only"},
+                           "stops_per_leg": stops, "planner": "time_valued" if vot else "money_only"},
             "road_chargers": ROADS[road][0], "weekday_charging": WEEKDAY[weekday],
             "tesla_monday_trips_per_month": round(A["trips_per_month"] - 1 - truck, 2),
             "tesla_tuesday_trips_per_month": 1, "truck_trips_per_month": truck,
@@ -685,8 +718,8 @@ def compare_all():
     with ProcessPoolExecutor() as ex:
         departures = departure_times(ex)  # first: the scenarios use the best times
         best = {t["plan"]: (t["southbound"]["best_h"], t["northbound"]["best_h"]) for t in departures["trips"]}
-        specs = [(r, t, w, v, best) for r in ROADS for t in TRUCK_TRIPS for w in WEEKDAY
-                 for v in (A["value_of_time_usd_h"], 0.0)]
+        specs = [(r, t, w, v, n, best) for r in ROADS for t in TRUCK_TRIPS for w in WEEKDAY
+                 for v in (A["value_of_time_usd_h"], 0.0) for n in STOPS]
         scenarios = list(ex.map(_scenario, specs))
     summary = [{"scenario": sc["id"], **sc["dimensions"], "best": sc["best"],
                 **{o["subscriptions"]: {"month_usd": o["month_usd"], "commute_hours_month": o["commute_hours_month"]}
@@ -695,12 +728,14 @@ def compare_all():
            "how_to_read": ("Each scenario is one month: Tesla Monday trips (Tue and Wed in Corvallis, 20 extra miles a "
                            "day plus the drive to Albany and back), one Tesla Tuesday early trip, and 0, 1 or 2 Lightning "
                            "trips, each at its best departure times (departure_times). dimensions: road_chargers, truck_trips_per_month, weekday_charging (the one 30 min "
-                           "Tesla fast charge in Corvallis, or none), planner (time_valued counts commute time at value_of_time_usd_h; "
+                           "Tesla fast charge in Corvallis, or none), stops_per_leg (exactly 1 or 2 road charging stops "
+                           "each way; the Tesla Tuesday trip always stops once going south, after Portland, to 100 %; "
+                           "stops_allowed in each trip shows where 1 stop was not possible), planner (time_valued counts commute time at value_of_time_usd_h; "
                            "money_only minimises money and may wait out rush hour). Options are ranked by month_usd. "
                            "EVCS plan kWh show at $0.30 per kWh per stop, but month_usd counts the $60 fee once. "
                            "Home charging is free (solar); each trip starts at 100 %. Road stops: at most 80 % and 50 kWh."),
            "dimensions": {"road_chargers": {k: v[0] for k, v in ROADS.items()}, "truck_trips_per_month": list(TRUCK_TRIPS),
-                          "weekday_charging": WEEKDAY, "planner": ["time_valued", "money_only"],
+                          "weekday_charging": WEEKDAY, "stops_per_leg": list(STOPS), "planner": ["time_valued", "money_only"],
                           "subscriptions": list(SUBS.values())},
            "assumptions": A, "vehicles": VEHICLES, "summary": summary, "scenarios": scenarios,
            "departure_times": departures}
@@ -769,6 +804,13 @@ def self_test():
         assert len(stays) == (0 if st == "none" else 1), (st, stays)
         assert all(x["charge_minutes"] <= 30 and x["battery_after_pct"] <= 80 for x in stays), stays
     A["stay_charger"] = old
+    for n in STOPS:  # owner: exactly n road stops each way; Tuesday early trip: one stop after Portland to 100 %
+        A["max_stops_per_leg"] = n
+        p = plan("T_TUE", "test", "T", 27.0, pts, cum, C, evcs=True)
+        south = [x for x in p["stops"] if x["leg"] == "southbound"]
+        assert len(south) == 1 and south[0]["battery_after_pct"] == 100, south
+        assert len([x for x in p["stops"] if x["leg"] == "northbound"]) == p["stops_allowed"]["northbound"] == n
+    A["max_stops_per_leg"] = A_DEFAULT["max_stops_per_leg"]
     assert RETURN_WINDOW[0] >= 3 * 24 + 12.0  # owner: never leave Corvallis before Thu noon
     assert next(d for d in DEPART_TRIPS if d[0] == "T_TUE")[5][0] >= 27.0  # owner: not before Tue 03:00
     for car, stay in (("T", True), ("L", False)):  # owner: Monday trips there by 23:00
