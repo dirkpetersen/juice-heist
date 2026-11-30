@@ -246,9 +246,10 @@ const FILTERS = [
   ["truck_trips_per_month", "Truck trips a month", { 0: "None", 1: "Once", 2: "Twice" }],
   ["weekday_charging", "Tesla fast charge in Corvallis", { albany_tesla: "30 min Albany Tesla", corvallis_chargepoint: "30 min Corvallis ChargePoint", none: "None" }],
   ["stops_per_leg", "Charge stops each way", { 1: "One", 2: "Two" }],
+  ["season", "Season", { summer: "Summer", winter: "Winter (cold)" }],
 ];
 const state = { road_chargers: "lake_oswego_62kw", truck_trips_per_month: "1",
-                weekday_charging: "corvallis_chargepoint", stops_per_leg: "1", option: null };
+                weekday_charging: "corvallis_chargepoint", stops_per_leg: "1", season: "summer", option: null };
 let DATA;
 
 function scenario() {
@@ -319,14 +320,14 @@ function renderMatrix() {
   const roads = FILTERS[0][2], weeks = FILTERS[2][2];
   const sel = scenario();
   document.getElementById("matrix-sub").textContent =
-    `Best option and its monthly cost in every scenario (${state.stops_per_leg === "1" ? "one stop" : "two stops"} each way). Tap a cell to open it.`;
+    `Best option and its monthly cost in every scenario (${state.stops_per_leg === "1" ? "one stop" : "two stops"} each way, ${state.season}). Tap a cell to open it.`;
   let h = `<table class="matrix"><thead><tr><th></th><th>No truck</th><th>Truck once</th><th>Truck twice</th></tr></thead><tbody>`;
   for (const [rk, rt] of Object.entries(roads)) for (const [wk, wt] of Object.entries(weeks)) {
     h += `<tr><th>${esc(rt)}<br><span style="font-weight:400">${esc(wt)}</span></th>`;
     for (const t of [0, 1, 2]) {
       const sc = DATA.scenarios.find(s => s.dimensions.road_chargers === rk && s.dimensions.weekday_charging === wk &&
                                           s.dimensions.truck_trips_per_month === t &&
-                                          String(s.dimensions.stops_per_leg) === state.stops_per_leg);
+                                          String(s.dimensions.stops_per_leg) === state.stops_per_leg && s.dimensions.season === state.season);
       const b = sc.options[0];
       h += `<td class="${sc === sel ? "sel" : ""}" data-r="${rk}" data-w="${wk}" data-t="${t}" tabindex="0">
         <b>${usd0(b.month_usd)}</b>${esc(SUB[b.subscriptions][0])}<br><span>${hrs(b.commute_hours_month)}</span></td>`;
@@ -374,10 +375,13 @@ function legHtml(trip, leg, title, usdv, hours) {
     items += `<li class="info"><div class="stop-top"><span>Portland ${esc(pdx[0].enter)} to ${esc(pdx[pdx.length - 1].exit.slice(4))}</span></div>
       <div class="stop-detail">${d > 0 ? `rush hour, about ${d} min extra` : "no rush"}</div></li>`;
   }
-  const want = leg === "southbound" && trip.plan === "T_TUE" ? 1 : Number(state.stops_per_leg);
+  const sleep = leg === "southbound" && trip.sleep_stop;
+  const want = sleep ? 1 : Number(state.stops_per_leg);
   const got = trip.stops_allowed ? trip.stops_allowed[leg] : want;
-  if (leg === "southbound" && trip.plan === "T_TUE")
+  if (sleep)
     items = `<li class="info"><div class="stop-detail">One stop after Portland, charge to 100 % and sleep</div></li>` + items;
+  else if (leg === "southbound" && trip.plan === "T_TUE")
+    items = `<li class="info"><div class="stop-detail">No sleep stop: the car cannot get past Portland with enough charge left (cold weather), so normal stops</div></li>` + items;
   else if (got !== want)
     items = `<li class="info"><div class="stop-detail">${want} stop${want > 1 ? "s" : ""} not possible on this leg (charge or time limits), so ${got} stop${got > 1 ? "s" : ""}</div></li>` + items;
   if (!stops.length && !stay.length) items = `<li class="info"><div class="stop-detail">No paid charging on this leg</div></li>` + items;
@@ -488,6 +492,7 @@ fetch("data/commute-comparison.json", { cache: "no-store" }).then(r => r.json())
       : `Portland rush ${a.rush_windows_h.map(w => w.join("–")).join(" and ")} h on weekdays at ${a.rush_mph} mph (assumed)`}</td></tr>
     <tr><th>Trips</th><td>${a.trips_per_month} round trips a month, each at its best departure times (see "When to leave"). Tesla Monday trip at Albany by Mon 11 pm, Lightning in Corvallis by Mon 11 pm, Tuesday trip not before 3 am and one stop after Portland to 100 % (to sleep); leave Corvallis Thu 12 pm (noon) or later, home by 10 pm</td></tr>
     <tr><th>Charging limits</th><td>Leave home at 100 %; the Lightning tops up to 100 % at the Corvallis campground. Road stops: at least ${a.min_stop_minutes} min, 2 stops on one leg at least ${Math.round(a.min_gap_between_stops_h * 60)} min apart, at most ${Math.round(a.max_soc_frac * 100)} % and ${a.max_stop_kwh} kWh</td></tr>
+    <tr><th>Winter</th><td>${Math.round((a.winter_energy_factor - 1) * 100)} % more energy per mile, ${Math.round((1 - a.winter_charge_factor) * 100)} % slower charging (assumed, not measured). Departure times come from summer</td></tr>
     <tr><th>Tesla non-member</th><td>member rate × ${a.tesla_nonmember_factor}</td></tr>
     <tr><th>Built</th><td>${esc(d.generated)}</td></tr>
     <tr><th>Data</th><td><a href="data/commute-comparison.json">commute-comparison.json</a> · <a href="data/vehicles.json">vehicles.json</a> · <a href="data/prices-tesla.json">prices-tesla.json</a> · <a href="data/extra-stations.json">extra-stations.json</a>. Each stop has a <code>charger_id</code>; tap a stop name to open that charger.</td></tr></tbody></table>`;

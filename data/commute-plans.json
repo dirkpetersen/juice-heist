@@ -50,6 +50,9 @@
     "stay_session_h": 0.5,
     "trips_per_month": 4.33,
     "albany_stop": "albany_winco",
+    "season": "summer",
+    "winter_energy_factor": 1.25,
+    "winter_charge_factor": 0.85,
     "stay_local_miles_day": 20
   },
   "plans": [
@@ -81,6 +84,7 @@
         "southbound": 1,
         "northbound": 1
       },
+      "sleep_stop": true,
       "seattle_arrival": "Thu 9:42 pm",
       "outbound_hours": 5.32,
       "inbound_hours": 5.2,
@@ -230,6 +234,7 @@
         "southbound": 2,
         "northbound": 1
       },
+      "sleep_stop": false,
       "seattle_arrival": "Thu 9:56 pm",
       "outbound_hours": 5.26,
       "inbound_hours": 5.43,
@@ -411,6 +416,7 @@
         "southbound": 1,
         "northbound": 1
       },
+      "sleep_stop": true,
       "seattle_arrival": "Thu 9:41 pm",
       "outbound_hours": 5.29,
       "inbound_hours": 5.18,
@@ -560,6 +566,7 @@
         "southbound": 2,
         "northbound": 1
       },
+      "sleep_stop": false,
       "seattle_arrival": "Thu 9:56 pm",
       "outbound_hours": 5.01,
       "inbound_hours": 5.43,
@@ -742,6 +749,7 @@
         "southbound": 1,
         "northbound": 1
       },
+      "sleep_stop": false,
       "seattle_arrival": "Thu 9:54 pm",
       "outbound_hours": 4.24,
       "inbound_hours": 5.4,
@@ -907,6 +915,7 @@
         "southbound": 1,
         "northbound": 1
       },
+      "sleep_stop": false,
       "seattle_arrival": "Thu 9:54 pm",
       "outbound_hours": 4.24,
       "inbound_hours": 5.4,
@@ -1092,6 +1101,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
           "outbound_hours": 4.24,
           "inbound_hours": 5.4,
@@ -1257,6 +1267,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": true,
           "seattle_arrival": "Thu 9:42 pm",
           "outbound_hours": 5.32,
           "inbound_hours": 5.2,
@@ -1407,6 +1418,7 @@
             "southbound": 2,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:56 pm",
           "outbound_hours": 5.26,
           "inbound_hours": 5.43,
@@ -1601,6 +1613,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
           "outbound_hours": 4.24,
           "inbound_hours": 5.4,
@@ -1766,6 +1779,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": true,
           "seattle_arrival": "Thu 9:41 pm",
           "outbound_hours": 5.29,
           "inbound_hours": 5.18,
@@ -1916,6 +1930,7 @@
             "southbound": 2,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:55 pm",
           "outbound_hours": 5.01,
           "inbound_hours": 5.41,
@@ -2110,6 +2125,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
           "outbound_hours": 4.24,
           "inbound_hours": 5.4,
@@ -2275,6 +2291,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": true,
           "seattle_arrival": "Thu 9:42 pm",
           "outbound_hours": 5.32,
           "inbound_hours": 5.2,
@@ -2425,6 +2442,7 @@
             "southbound": 2,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:56 pm",
           "outbound_hours": 5.26,
           "inbound_hours": 5.43,
@@ -2619,6 +2637,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
           "outbound_hours": 4.24,
           "inbound_hours": 5.4,
@@ -2784,6 +2803,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": true,
           "seattle_arrival": "Thu 9:41 pm",
           "outbound_hours": 5.29,
           "inbound_hours": 5.18,
@@ -2934,6 +2954,7 @@
             "southbound": 2,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:55 pm",
           "outbound_hours": 5.01,
           "inbound_hours": 5.41,
@@ -3130,6 +3151,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
           "outbound_hours": 4.24,
           "inbound_hours": 5.4,
@@ -3295,6 +3317,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": true,
           "seattle_arrival": "Thu 9:42 pm",
           "outbound_hours": 5.32,
           "inbound_hours": 5.2,
@@ -3445,6 +3468,7 @@
             "southbound": 2,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:56 pm",
           "outbound_hours": 5.26,
           "inbound_hours": 5.43,
@@ -3639,6 +3663,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
           "outbound_hours": 4.24,
           "inbound_hours": 5.4,
@@ -3804,6 +3829,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": true,
           "seattle_arrival": "Thu 9:42 pm",
           "outbound_hours": 5.32,
           "inbound_hours": 5.2,
@@ -3954,6 +3980,7 @@
             "southbound": 2,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:56 pm",
           "outbound_hours": 5.26,
           "inbound_hours": 5.43,
@@ -4148,6 +4175,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
           "outbound_hours": 4.24,
           "inbound_hours": 5.4,
@@ -4313,6 +4341,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": true,
           "seattle_arrival": "Thu 9:41 pm",
           "outbound_hours": 5.29,
           "inbound_hours": 5.18,
@@ -4463,6 +4492,7 @@
             "southbound": 2,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:55 pm",
           "outbound_hours": 5.01,
           "inbound_hours": 5.41,
@@ -4657,6 +4687,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
           "outbound_hours": 4.24,
           "inbound_hours": 5.4,
@@ -4822,6 +4853,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": true,
           "seattle_arrival": "Thu 9:41 pm",
           "outbound_hours": 5.29,
           "inbound_hours": 5.18,
@@ -4972,6 +5004,7 @@
             "southbound": 2,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:55 pm",
           "outbound_hours": 5.01,
           "inbound_hours": 5.41,
@@ -5168,6 +5201,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:53 pm",
           "outbound_hours": 4.24,
           "inbound_hours": 5.38,
@@ -5333,6 +5367,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": true,
           "seattle_arrival": "Thu 9:39 pm",
           "outbound_hours": 5.32,
           "inbound_hours": 5.15,
@@ -5483,6 +5518,7 @@
             "southbound": 2,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:56 pm",
           "outbound_hours": 4.95,
           "inbound_hours": 5.43,
@@ -5677,6 +5713,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:53 pm",
           "outbound_hours": 4.24,
           "inbound_hours": 5.38,
@@ -5842,6 +5879,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": true,
           "seattle_arrival": "Thu 9:39 pm",
           "outbound_hours": 5.32,
           "inbound_hours": 5.15,
@@ -5992,6 +6030,7 @@
             "southbound": 2,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:56 pm",
           "outbound_hours": 4.95,
           "inbound_hours": 5.43,
@@ -6186,6 +6225,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
           "outbound_hours": 4.24,
           "inbound_hours": 5.4,
@@ -6351,6 +6391,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": true,
           "seattle_arrival": "Thu 9:41 pm",
           "outbound_hours": 5.29,
           "inbound_hours": 5.18,
@@ -6501,6 +6542,7 @@
             "southbound": 2,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:55 pm",
           "outbound_hours": 5.01,
           "inbound_hours": 5.41,
@@ -6695,6 +6737,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
           "outbound_hours": 4.24,
           "inbound_hours": 5.4,
@@ -6860,6 +6903,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": true,
           "seattle_arrival": "Thu 9:41 pm",
           "outbound_hours": 5.29,
           "inbound_hours": 5.18,
@@ -7010,6 +7054,7 @@
             "southbound": 2,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:55 pm",
           "outbound_hours": 5.01,
           "inbound_hours": 5.41,
@@ -7206,6 +7251,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
           "outbound_hours": 4.24,
           "inbound_hours": 5.4,
@@ -7359,6 +7405,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": true,
           "seattle_arrival": "Thu 9:41 pm",
           "outbound_hours": 5.29,
           "inbound_hours": 5.18,
@@ -7497,6 +7544,7 @@
             "southbound": 2,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:55 pm",
           "outbound_hours": 5.01,
           "inbound_hours": 5.42,
@@ -7679,6 +7727,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
           "outbound_hours": 4.24,
           "inbound_hours": 5.4,
@@ -7832,6 +7881,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": true,
           "seattle_arrival": "Thu 9:40 pm",
           "outbound_hours": 5.32,
           "inbound_hours": 5.17,
@@ -7970,6 +8020,7 @@
             "southbound": 2,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:56 pm",
           "outbound_hours": 4.98,
           "inbound_hours": 5.43,
@@ -8152,6 +8203,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
           "outbound_hours": 4.24,
           "inbound_hours": 5.4,
@@ -8305,6 +8357,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": true,
           "seattle_arrival": "Thu 9:41 pm",
           "outbound_hours": 5.29,
           "inbound_hours": 5.18,
@@ -8443,6 +8496,7 @@
             "southbound": 2,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:55 pm",
           "outbound_hours": 5.01,
           "inbound_hours": 5.42,
@@ -8625,6 +8679,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
           "outbound_hours": 4.24,
           "inbound_hours": 5.4,
@@ -8778,6 +8833,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": true,
           "seattle_arrival": "Thu 9:40 pm",
           "outbound_hours": 5.32,
           "inbound_hours": 5.17,
@@ -8916,6 +8972,7 @@
             "southbound": 2,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:56 pm",
           "outbound_hours": 4.97,
           "inbound_hours": 5.43,
@@ -9100,6 +9157,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
           "outbound_hours": 4.24,
           "inbound_hours": 5.4,
@@ -9253,6 +9311,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": true,
           "seattle_arrival": "Thu 9:41 pm",
           "outbound_hours": 5.29,
           "inbound_hours": 5.18,
@@ -9391,6 +9450,7 @@
             "southbound": 2,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:55 pm",
           "outbound_hours": 5.01,
           "inbound_hours": 5.42,
@@ -9573,6 +9633,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
           "outbound_hours": 4.24,
           "inbound_hours": 5.4,
@@ -9726,6 +9787,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": true,
           "seattle_arrival": "Thu 9:41 pm",
           "outbound_hours": 5.29,
           "inbound_hours": 5.18,
@@ -9864,6 +9926,7 @@
             "southbound": 2,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:55 pm",
           "outbound_hours": 5.01,
           "inbound_hours": 5.42,
@@ -10046,6 +10109,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
           "outbound_hours": 4.24,
           "inbound_hours": 5.4,
@@ -10199,6 +10263,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": true,
           "seattle_arrival": "Thu 9:40 pm",
           "outbound_hours": 5.32,
           "inbound_hours": 5.17,
@@ -10337,6 +10402,7 @@
             "southbound": 2,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:56 pm",
           "outbound_hours": 4.97,
           "inbound_hours": 5.43,
@@ -10519,6 +10585,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
           "outbound_hours": 4.24,
           "inbound_hours": 5.4,
@@ -10672,6 +10739,7 @@
             "southbound": 1,
             "northbound": 1
           },
+          "sleep_stop": true,
           "seattle_arrival": "Thu 9:40 pm",
           "outbound_hours": 5.32,
           "inbound_hours": 5.17,
@@ -10810,6 +10878,7 @@
             "southbound": 2,
             "northbound": 1
           },
+          "sleep_stop": false,
           "seattle_arrival": "Thu 9:56 pm",
           "outbound_hours": 4.98,
           "inbound_hours": 5.43,

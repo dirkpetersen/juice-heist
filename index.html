@@ -132,6 +132,7 @@
   </section>
 
   <footer>
+    <div id="stale" role="alert" style="display:none;color:#fff;background:var(--red);padding:6px 10px;border-radius:6px;margin-bottom:6px"></div>
     <div id="built"></div>
     Map and prices rebuild every hour, day and night. Station list updates daily.<br>
     Data (JSON, chargers keyed by <code>id</code>, <a href="data/index.html">structure of all files</a>):
@@ -185,6 +186,14 @@
       document.getElementById('subtitle').textContent =
         `Seattle to Corvallis. Prices at ${hh(d.hour)} Pacific.`;
       document.getElementById('built').textContent = d.built ? `Last built ${new Date(d.built).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })} Pacific` : '';
+
+      const age_h = (Date.now() - new Date(d.built)) / 3.6e6;  // the hourly update failed if this grows
+      if (age_h > 2) {
+        const s = document.getElementById('stale');
+        s.textContent = `Warning: these prices are ${Math.floor(age_h)} hours old. The hourly update has stopped.`;
+        s.style.display = 'block';
+        document.querySelector('header').after(s);
+      }
 
       const tesla = [...d.tesla].sort((a, b) => a.usd_per_kwh - b.usd_per_kwh);
       const cheapest = tesla[0];
