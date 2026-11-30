@@ -1,6 +1,6 @@
 {
   "hour": 10,
-  "built": "2026-11-30T10:40-08:00",
+  "built": "2026-11-30T10:42-08:00",
   "tesla": [
     {
       "id": "tumwater_kingswood",
@@ -129,9 +129,18 @@
       "usd_per_kwh": 0.45
     }
   ],
-  "stations_scanned": 1600,
+  "stations_scanned": 5419,
   "stations_total": 5375,
   "other": [
+    {
+      "id": "afdc_73440",
+      "station_ids": [
+        "afdc_73440"
+      ],
+      "city": "Albany",
+      "network": "EVCS",
+      "dc_ports": 1
+    },
     {
       "id": "afdc_65864",
       "station_ids": [
@@ -149,6 +158,15 @@
       "city": "Centralia",
       "network": "EVCS",
       "dc_ports": 2
+    },
+    {
+      "id": "afdc_361045",
+      "station_ids": [
+        "afdc_361045"
+      ],
+      "city": "Fife",
+      "network": "EVCS",
+      "dc_ports": 10
     },
     {
       "id": "afdc_166926",
@@ -169,6 +187,24 @@
       "dc_ports": 2
     },
     {
+      "id": "afdc_330519",
+      "station_ids": [
+        "afdc_330519"
+      ],
+      "city": "Tacoma",
+      "network": "EV Connect",
+      "dc_ports": 2
+    },
+    {
+      "id": "afdc_472202",
+      "station_ids": [
+        "afdc_472202"
+      ],
+      "city": "Tacoma",
+      "network": "EV Connect",
+      "dc_ports": 4
+    },
+    {
       "id": "afdc_73412",
       "station_ids": [
         "afdc_73412"
@@ -176,6 +212,15 @@
       "city": "Tumwater",
       "network": "EVCS",
       "dc_ports": 2
+    },
+    {
+      "id": "afdc_332790",
+      "station_ids": [
+        "afdc_332790"
+      ],
+      "city": "Woodburn",
+      "network": "EVCS",
+      "dc_ports": 4
     }
   ],
   "owner_named": [

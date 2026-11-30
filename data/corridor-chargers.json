@@ -1,7 +1,28 @@
 {
-  "stations_scanned": 1600,
-  "count": 5,
+  "stations_scanned": 5419,
+  "count": 10,
   "stations": [
+    {
+      "id": "afdc_73440",
+      "afdc_id": 73440,
+      "name": "Chevron - Albany",
+      "network": "EVCS",
+      "address": "33157 OR-34 SE",
+      "city": "Albany",
+      "state": "OR",
+      "zip": "97322",
+      "lat": 44.556604,
+      "lon": -123.065874,
+      "dc_fast_ports": 1,
+      "level2_ports": 1,
+      "connectors": [
+        "CHADEMO",
+        "J1772",
+        "J1772COMBO"
+      ],
+      "access": "public",
+      "status": "E"
+    },
     {
       "id": "afdc_65864",
       "afdc_id": 65864,
@@ -36,6 +57,27 @@
       "lon": -122.9742834,
       "dc_fast_ports": 2,
       "level2_ports": 1,
+      "connectors": [
+        "CHADEMO",
+        "J1772",
+        "J1772COMBO"
+      ],
+      "access": "public",
+      "status": "E"
+    },
+    {
+      "id": "afdc_361045",
+      "afdc_id": 361045,
+      "name": "Tahoma Market",
+      "network": "EVCS",
+      "address": "6006 Pacific Highway E",
+      "city": "Fife",
+      "state": "WA",
+      "zip": "98424",
+      "lat": 47.2420832,
+      "lon": -122.3479142,
+      "dc_fast_ports": 10,
+      "level2_ports": 5,
       "connectors": [
         "CHADEMO",
         "J1772",
@@ -87,6 +129,46 @@
       "status": "E"
     },
     {
+      "id": "afdc_330519",
+      "afdc_id": 330519,
+      "name": "3606 S Sprague Ave",
+      "network": "EV Connect",
+      "address": "3606 S Sprague Ave",
+      "city": "Tacoma",
+      "state": "WA",
+      "zip": "98409",
+      "lat": 47.225159,
+      "lon": -122.465217,
+      "dc_fast_ports": 2,
+      "level2_ports": null,
+      "connectors": [
+        "J1772COMBO"
+      ],
+      "access": "public",
+      "status": "T"
+    },
+    {
+      "id": "afdc_472202",
+      "afdc_id": 472202,
+      "name": "Manic Meatballs: 14815 Union Ave SW",
+      "network": "EV Connect",
+      "address": "14815 Union Ave SW",
+      "city": "Tacoma",
+      "state": "WA",
+      "zip": "98498",
+      "lat": 47.122807,
+      "lon": -122.551295,
+      "dc_fast_ports": 4,
+      "level2_ports": 2,
+      "connectors": [
+        "CHADEMO",
+        "J1772",
+        "J1772COMBO"
+      ],
+      "access": "public",
+      "status": "E"
+    },
+    {
       "id": "afdc_73412",
       "afdc_id": 73412,
       "name": "Shell Gas Station - Tumwater",
@@ -98,6 +180,27 @@
       "lat": 46.993561,
       "lon": -122.907761,
       "dc_fast_ports": 2,
+      "level2_ports": 1,
+      "connectors": [
+        "CHADEMO",
+        "J1772",
+        "J1772COMBO"
+      ],
+      "access": "public",
+      "status": "E"
+    },
+    {
+      "id": "afdc_332790",
+      "afdc_id": 332790,
+      "name": "Memorial Park and Ride - Woodburn",
+      "network": "EVCS",
+      "address": "2900 Tom Tennant Dr",
+      "city": "Woodburn",
+      "state": "OR",
+      "zip": "97071",
+      "lat": 45.15126,
+      "lon": -122.877262,
+      "dc_fast_ports": 4,
       "level2_ports": 1,
       "connectors": [
         "CHADEMO",
