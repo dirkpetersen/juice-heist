@@ -7,7 +7,7 @@ Live site: https://dirkpetersen.github.io/juice-heist/
 | Page | What it shows |
 |---|---|
 | [index.html](https://dirkpetersen.github.io/juice-heist/) | Map of the route (hover or tap a circle for details) with Tesla prices for the current hour, stations you named, facts and checks, other DC fast chargers. Link to one charger: `index.html#<charger id>`. |
-| [compare.html](https://dirkpetersen.github.io/juice-heist/compare.html) | Commute plan dashboard: monthly charging cost and commute time for each subscription option (none, EVCS plan, Tesla membership, both), in 108 scenarios (0, 1 or 2 truck trips; one 30 min Tesla fast charge in Corvallis, or none; 1 or 2 charge stops each way). Shows the departure times and, at every fast charger, the minutes, kWh and battery level, and the best time to leave Seattle and Corvallis for each trip type. |
+| [compare.html](https://dirkpetersen.github.io/juice-heist/compare.html) | Commute plan dashboard: monthly charging cost and commute time for each subscription option (none, EVCS plan, Tesla membership, both), in 54 scenarios (0, 1 or 2 truck trips; one 30 min Tesla fast charge in Corvallis, or none; 1 or 2 charge stops each way). Shows the departure times and, at every fast charger, the minutes, kWh and battery level, and the best time to leave Seattle and Corvallis for each trip type. |
 | [data/index.html](https://dirkpetersen.github.io/juice-heist/data/index.html) | Structure of every JSON data file, and how the files link by charger id. |
 
 ## Data

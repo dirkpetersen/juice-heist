@@ -246,10 +246,9 @@ const FILTERS = [
   ["truck_trips_per_month", "Truck trips a month", { 0: "None", 1: "Once", 2: "Twice" }],
   ["weekday_charging", "Tesla fast charge in Corvallis", { albany_tesla: "30 min Albany Tesla", corvallis_chargepoint: "30 min Corvallis ChargePoint", none: "None" }],
   ["stops_per_leg", "Charge stops each way", { 1: "One", 2: "Two" }],
-  ["planner", "Planner", { time_valued: "Cost + time", money_only: "Money only" }],
 ];
 const state = { road_chargers: "lake_oswego_62kw", truck_trips_per_month: "1",
-                weekday_charging: "corvallis_chargepoint", stops_per_leg: "1", planner: "time_valued", option: null };
+                weekday_charging: "corvallis_chargepoint", stops_per_leg: "1", option: null };
 let DATA;
 
 function scenario() {
@@ -267,7 +266,6 @@ function renderFilters() {
 function renderHero(sc) {
   const [best, second] = sc.options;
   const [name, sub] = SUB[best.subscriptions];
-  const vt = sc.value_of_time_usd_h;
   document.getElementById("hero").innerHTML =
     `<div class="hero"><div class="eyebrow">Best option for this scenario</div>
       <div><div class="name">${esc(name)}</div><div class="note">${esc(sub)}</div></div>
@@ -276,7 +274,6 @@ function renderHero(sc) {
         <span class="pill good">${usd(second.month_usd - best.month_usd)} cheaper than ${esc(SUB[second.subscriptions][0])}</span>
         <span class="pill">${hrs(best.commute_hours_month)} commuting a month</span>
         <span class="pill">${esc(sc.tesla_monday_trips_per_month)} Tesla Mon, 1 Tesla Tue, ${esc(sc.truck_trips_per_month)} truck</span>
-        ${vt ? `<span class="pill">time valued at $${vt}/h</span>` : `<span class="pill">money only</span>`}
       </div></div>`;
 }
 
@@ -321,15 +318,14 @@ function showTip(row, o) {
 function renderMatrix() {
   const roads = FILTERS[0][2], weeks = FILTERS[2][2];
   const sel = scenario();
-  const planner = state.planner;
   document.getElementById("matrix-sub").textContent =
-    `Best option and its monthly cost in every scenario (${planner === "time_valued" ? "cost + time" : "money only"} planner, ${state.stops_per_leg === "1" ? "one stop" : "two stops"} each way). Tap a cell to open it.`;
+    `Best option and its monthly cost in every scenario (${state.stops_per_leg === "1" ? "one stop" : "two stops"} each way). Tap a cell to open it.`;
   let h = `<table class="matrix"><thead><tr><th></th><th>No truck</th><th>Truck once</th><th>Truck twice</th></tr></thead><tbody>`;
   for (const [rk, rt] of Object.entries(roads)) for (const [wk, wt] of Object.entries(weeks)) {
     h += `<tr><th>${esc(rt)}<br><span style="font-weight:400">${esc(wt)}</span></th>`;
     for (const t of [0, 1, 2]) {
       const sc = DATA.scenarios.find(s => s.dimensions.road_chargers === rk && s.dimensions.weekday_charging === wk &&
-                                          s.dimensions.truck_trips_per_month === t && s.dimensions.planner === planner &&
+                                          s.dimensions.truck_trips_per_month === t &&
                                           String(s.dimensions.stops_per_leg) === state.stops_per_leg);
       const b = sc.options[0];
       h += `<td class="${sc === sel ? "sel" : ""}" data-r="${rk}" data-w="${wk}" data-t="${t}" tabindex="0">
