@@ -789,7 +789,10 @@ def self_test():
     Bl, _, cl = car_cfg("L")
     m_t = charge_hours(ct, Bt, 0.1 * Bt, 0.7 * Bt, 250) * 60
     m_l = charge_hours(cl, Bl, 0.15 * Bl, 0.65 * Bl, 350) * 60
-    assert 25 < m_t < 35 and 28 < m_l < 40, (m_t, m_l)  # Tesla 10-80 %, Lightning 15-80 %
+    assert 32 < m_t < 37 and 42 < m_l < 55, (m_t, m_l)  # owner charge data: Tesla 10-80 % (fastest stops), Lightning 15-80 %
+    assert 22.3 / charge_hours(ct, Bt, 0.1 * Bt, 22.3, 250) >= 137  # Pasco 2026-07-01: at least 137 kW for 22.3 kWh
+    m_fork = charge_hours(cl, Bl, 0.64 * Bl, 0.17 * Bl, 350)  # Forks 64-81 %: owner measured 65 kW (maybe 10-15 % low)
+    assert 65 <= 0.17 * Bl / m_fork <= 80, 0.17 * Bl / m_fork
     assert charge_hours(ct, Bt, 0.1 * Bt, 30, 62) >= 30 / 62 - 0.01  # capped by the station
     for car, dep in (("T", 18.0), ("L", 18.0)):  # one plan per car; plan() checks the energy ledger
         p = plan("TEST", "test", car, dep, pts, cum, C, evcs=True, member=False)

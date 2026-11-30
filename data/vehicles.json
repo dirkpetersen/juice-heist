@@ -13,39 +13,41 @@
       "charge_curve_kw": [
         [
           0,
-          200
+          167
         ],
         [
           20,
-          190
+          158
         ],
         [
           35,
-          165
+          138
         ],
         [
           50,
-          150
+          125
         ],
         [
           68,
-          100
+          83
         ],
         [
           80,
-          70
+          58
         ],
         [
           90,
-          40
+          33
         ],
         [
           100,
-          15
+          12
         ]
       ],
-      "charge_curve_note": "kW by state of charge %. Fitted to an owner report (above 150 kW to 50 %, above 100 kW to 68 %, 10-80 % in 27 min) and EV Database (10-80 % in 35 min on V3). Gives about 28 min for 10-80 %.",
+      "charge_curve_note": "kW by state of charge %. Owner charge data, 10 Supercharger stops (2026-09-28 to 10-29): about 238 kWh, at least 63 kW on average, typical stop at least 86 kW, the faster stops starting below 55 % at least 90 to 112 kW. These are lower bounds (the car is off while Supercharging, so only the parked time is known), and some stops were at slow chargers. So the curve follows the fastest stops: the earlier curve x 1/1.2 (all stops averaged suggest 1/1.4). 10-80 % in about 34 min, 20-60 % at about 130 kW. peak_kw is the rated peak, not measured. Checked with the owner's 2026 Supercharger history (start times and billed kWh): back-to-back sessions give lower bounds of at least 137 kW (Pasco, 22.3 kWh in at most 10 min), 106 kW (Ridgefield, 22.2 kWh), 99 kW (Wilsonville, 43.2 kWh) and 93 kW (Fairview, 46.0 kWh). This rules out the 1/1.4 curve and fits 1/1.2.",
       "charge_curve_sources": [
+        "owner charge data 2026-09-28 to 2026-10-29",
+        "owner Supercharger history 2026 (start time, site, billed kWh)",
         "https://teslamotorsclub.com/tmc/threads/2021-model-s-long-range-real-world-super-charging-is-fast.244646/",
         "https://ev-database.org/car/1323/Tesla-Model-S-Long-Range-Plus"
       ],
@@ -64,43 +66,52 @@
       "miles_per_kwh_southbound": 1.5,
       "miles_per_kwh_northbound": 1.7,
       "consumption_note": "Owner: 1.5 southbound (faster at night), 1.7 northbound.",
-      "peak_kw": 190,
+      "peak_kw": 150,
       "charge_curve_kw": [
         [
           0,
-          190
+          125
         ],
         [
-          35,
-          190
+          45,
+          125
         ],
         [
-          50,
-          165
+          55,
+          110
         ],
         [
-          60,
-          140
-        ],
-        [
-          70,
-          120
-        ],
-        [
-          80,
+          62,
           100
         ],
         [
-          90,
+          70,
+          90
+        ],
+        [
+          75,
+          80
+        ],
+        [
+          76,
+          55
+        ],
+        [
+          80,
           50
         ],
         [
+          90,
+          35
+        ],
+        [
           100,
-          15
+          12
         ]
       ],
-      "charge_curve_note": "kW by state of charge %. Peak 190 kW from the owner (Ford lists 155 kW). Shape from InsideEVs: holds peak for some minutes, at least 100 kW up to 80 %, slow above 85 %. Ford: 15-80 % in about 38 min on a 150 kW charger.",
+      "charge_curve_note": "kW by state of charge %. Owner charge data: Forks 64-81 % avg 65 kW (peak about 101), Chehalis 61-78 % avg about 84 kW (peak 95), Eugene 45-54 % avg about 110 kW (peak 150), about 79 kW overall; 42 to 55 kW above 75 %. The chargers billed about 19 % more than the truck's estimate, so the truck figures may be 10 to 15 % low; the curve sits between the raw and the corrected figures. Steep drop at 75 %. About 1.3 to 1.6 times the earlier curve. Home AC: about 7.6 to 8 kW. peak_kw: highest measured. Supercharger history: sessions without a VIN are the Lightning; Forks, Chehalis and Eugene billed 15 to 20 % more kWh than the truck reported.",
       "charge_curve_sources": [
+        "owner charge data 2026-08-26 to 2026-09-13",
         "https://insideevs.com/news/615115/ford-f150-lightning-charging-analysis/",
         "https://www.ford.com/support/how-tos/electric-vehicles/f-150-lightning/f-150-lightning-charging-frequently-asked-questions"
       ],
