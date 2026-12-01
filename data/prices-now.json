@@ -1,6 +1,6 @@
 {
-  "hour": 22,
-  "built": "2026-11-30T22:33-08:00",
+  "hour": 23,
+  "built": "2026-11-30T23:25-08:00",
   "tesla": [
     {
       "id": "tumwater_kingswood",
@@ -24,7 +24,7 @@
       "id": "ridgefield_junction",
       "name": "Ridgefield, WA - Junction Park & Ride",
       "host": "Junction Park & Ride",
-      "usd_per_kwh": 0.28
+      "usd_per_kwh": 0.21
     },
     {
       "id": "vancouver_fred_meyer",
@@ -48,19 +48,19 @@
       "id": "wilsonville_argyle",
       "name": "Wilsonville, OR - Argyle Square",
       "host": "Argyle Square",
-      "usd_per_kwh": 0.38
+      "usd_per_kwh": 0.25
     },
     {
       "id": "woodburn_elmers",
       "name": "Woodburn, OR",
       "host": "Elmer's",
-      "usd_per_kwh": 0.46
+      "usd_per_kwh": 0.38
     },
     {
       "id": "keizer_target",
       "name": "Keizer, OR",
       "host": "Target",
-      "usd_per_kwh": 0.41
+      "usd_per_kwh": 0.22
     },
     {
       "id": "salem_target",
@@ -114,7 +114,7 @@
       "id": "tacoma_rainer_place",
       "name": "Tacoma, WA - South 40th Street",
       "host": "Rainer Place",
-      "usd_per_kwh": 0.44
+      "usd_per_kwh": 0.22
     },
     {
       "id": "federal_way_center_plaza",
@@ -126,7 +126,7 @@
       "id": "tukwila_park_place",
       "name": "Tukwila, WA - Southcenter Parkway",
       "host": "Park Place",
-      "usd_per_kwh": 0.45
+      "usd_per_kwh": 0.2
     }
   ],
   "stations_scanned": 5419,
