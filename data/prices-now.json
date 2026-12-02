@@ -1,6 +1,6 @@
 {
-  "hour": 19,
-  "built": "2026-12-01T19:23-08:00",
+  "hour": 20,
+  "built": "2026-12-01T20:22-08:00",
   "tesla": [
     {
       "id": "tumwater_kingswood",
@@ -18,7 +18,7 @@
       "id": "tacoma_elmers_s_hosmer",
       "name": "Tacoma, WA - South Hosmer Street",
       "host": "Elmer's",
-      "usd_per_kwh": 0.47
+      "usd_per_kwh": 0.35
     },
     {
       "id": "ridgefield_junction",
@@ -42,7 +42,7 @@
       "id": "tigard_fred_meyer",
       "name": "Tigard, OR - Southwest Pacific Highway",
       "host": "Fred Meyer",
-      "usd_per_kwh": 0.58
+      "usd_per_kwh": 0.35
     },
     {
       "id": "wilsonville_argyle",
@@ -108,7 +108,7 @@
       "id": "tacoma_mall_s_steele",
       "name": "Tacoma, WA - South Steele Street",
       "host": "Tacoma Mall",
-      "usd_per_kwh": 0.42
+      "usd_per_kwh": 0.38
     },
     {
       "id": "tacoma_rainer_place",
@@ -120,7 +120,7 @@
       "id": "federal_way_center_plaza",
       "name": "Federal Way, WA - South 320th Street",
       "host": "Center Plaza",
-      "usd_per_kwh": 0.46
+      "usd_per_kwh": 0.39
     },
     {
       "id": "tukwila_park_place",
