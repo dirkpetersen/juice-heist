@@ -1,6 +1,6 @@
 {
-  "hour": 4,
-  "built": "2026-12-03T04:27-08:00",
+  "hour": 5,
+  "built": "2026-12-03T05:07-08:00",
   "tesla": [
     {
       "id": "tumwater_kingswood",
@@ -129,7 +129,7 @@
       "usd_per_kwh": 0.29
     }
   ],
-  "stations_scanned": 5420,
+  "stations_scanned": 5423,
   "stations_total": 5375,
   "other": [
     {
