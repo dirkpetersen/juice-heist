@@ -1,6 +1,6 @@
 {
-  "hour": 9,
-  "built": "2026-12-04T09:13-08:00",
+  "hour": 10,
+  "built": "2026-12-04T10:17-08:00",
   "tesla": [
     {
       "id": "tumwater_kingswood",
@@ -108,7 +108,7 @@
       "id": "tacoma_mall_s_steele",
       "name": "Tacoma, WA - South Steele Street",
       "host": "Tacoma Mall",
-      "usd_per_kwh": 0.24
+      "usd_per_kwh": 0.42
     },
     {
       "id": "tacoma_rainer_place",
