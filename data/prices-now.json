@@ -1,18 +1,18 @@
 {
-  "hour": 21,
-  "built": "2026-12-03T21:15-08:00",
+  "hour": 22,
+  "built": "2026-12-03T22:23-08:00",
   "tesla": [
     {
       "id": "tumwater_kingswood",
       "name": "Tumwater, WA - Kingswood Drive SW",
       "host": "Kingswood Commercial",
-      "usd_per_kwh": 0.39
+      "usd_per_kwh": 0.21
     },
     {
       "id": "lacey_target",
       "name": "Lacey, WA",
       "host": "Target",
-      "usd_per_kwh": 0.45
+      "usd_per_kwh": 0.2
     },
     {
       "id": "tacoma_elmers_s_hosmer",
