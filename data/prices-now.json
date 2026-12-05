@@ -1,6 +1,6 @@
 {
-  "hour": 7,
-  "built": "2026-12-05T07:12-08:00",
+  "hour": 8,
+  "built": "2026-12-05T08:13-08:00",
   "tesla": [
     {
       "id": "tumwater_kingswood",
@@ -12,13 +12,13 @@
       "id": "lacey_target",
       "name": "Lacey, WA",
       "host": "Target",
-      "usd_per_kwh": 0.2
+      "usd_per_kwh": 0.49
     },
     {
       "id": "tacoma_elmers_s_hosmer",
       "name": "Tacoma, WA - South Hosmer Street",
       "host": "Elmer's",
-      "usd_per_kwh": 0.2
+      "usd_per_kwh": 0.47
     },
     {
       "id": "ridgefield_junction",
@@ -60,13 +60,13 @@
       "id": "keizer_target",
       "name": "Keizer, OR",
       "host": "Target",
-      "usd_per_kwh": 0.22
+      "usd_per_kwh": 0.41
     },
     {
       "id": "salem_target",
       "name": "Salem, OR",
       "host": "Target",
-      "usd_per_kwh": 0.21
+      "usd_per_kwh": 0.41
     },
     {
       "id": "albany_winco",
@@ -120,13 +120,13 @@
       "id": "federal_way_center_plaza",
       "name": "Federal Way, WA - South 320th Street",
       "host": "Center Plaza",
-      "usd_per_kwh": 0.2
+      "usd_per_kwh": 0.46
     },
     {
       "id": "tukwila_park_place",
       "name": "Tukwila, WA - Southcenter Parkway",
       "host": "Park Place",
-      "usd_per_kwh": 0.29
+      "usd_per_kwh": 0.45
     }
   ],
   "stations_scanned": 5435,
