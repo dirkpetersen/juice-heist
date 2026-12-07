@@ -1,6 +1,6 @@
 {
-  "hour": 20,
-  "built": "2026-12-06T20:17-08:00",
+  "hour": 21,
+  "built": "2026-12-06T21:17-08:00",
   "tesla": [
     {
       "id": "tumwater_kingswood",
@@ -30,13 +30,13 @@
       "id": "vancouver_fred_meyer",
       "name": "Vancouver, WA",
       "host": "Fred Meyer",
-      "usd_per_kwh": 0.47
+      "usd_per_kwh": 0.23
     },
     {
       "id": "vancouver_winco_hwy99",
       "name": "Vancouver, WA - Northeast Highway 99",
       "host": "WinCo Foods",
-      "usd_per_kwh": 0.47
+      "usd_per_kwh": 0.23
     },
     {
       "id": "tigard_fred_meyer",
