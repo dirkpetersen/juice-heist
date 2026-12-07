@@ -6,9 +6,9 @@
       "battery_kwh_new": 98.0,
       "battery_health": 0.93,
       "usable_kwh": 91.1,
-      "miles_per_kwh_southbound": 3.0,
-      "miles_per_kwh_northbound": 3.2,
-      "consumption_note": "Owner: 3.0 southbound, 3.2 northbound. No heat pump, so winter will be lower.",
+      "miles_per_kwh_southbound": 2.9,
+      "miles_per_kwh_northbound": 3.4,
+      "consumption_note": "Owner, measured (2026-12): 2.9 southbound, 3.4 northbound. No heat pump, so winter will be lower.",
       "peak_kw": 250,
       "charge_curve_kw": [
         [
