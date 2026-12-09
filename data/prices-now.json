@@ -1,6 +1,6 @@
 {
-  "hour": 18,
-  "built": "2026-12-08T18:18-08:00",
+  "hour": 19,
+  "built": "2026-12-08T19:20-08:00",
   "tesla": [
     {
       "id": "tumwater_kingswood",
@@ -48,7 +48,7 @@
       "id": "wilsonville_argyle",
       "name": "Wilsonville, OR - Argyle Square",
       "host": "Argyle Square",
-      "usd_per_kwh": 0.52
+      "usd_per_kwh": 0.38
     },
     {
       "id": "woodburn_elmers",
@@ -60,13 +60,13 @@
       "id": "keizer_target",
       "name": "Keizer, OR",
       "host": "Target",
-      "usd_per_kwh": 0.46
+      "usd_per_kwh": 0.41
     },
     {
       "id": "salem_target",
       "name": "Salem, OR",
       "host": "Target",
-      "usd_per_kwh": 0.5
+      "usd_per_kwh": 0.41
     },
     {
       "id": "albany_winco",
