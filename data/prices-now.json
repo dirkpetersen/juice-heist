@@ -1,12 +1,12 @@
 {
-  "hour": 8,
-  "built": "2026-12-11T08:18-08:00",
+  "hour": 9,
+  "built": "2026-12-11T09:15-08:00",
   "tesla": [
     {
       "id": "tumwater_kingswood",
       "name": "Tumwater, WA - Kingswood Drive SW",
       "host": "Kingswood Commercial",
-      "usd_per_kwh": 0.21
+      "usd_per_kwh": 0.39
     },
     {
       "id": "lacey_target",
@@ -30,31 +30,31 @@
       "id": "vancouver_fred_meyer",
       "name": "Vancouver, WA",
       "host": "Fred Meyer",
-      "usd_per_kwh": 0.23
+      "usd_per_kwh": 0.47
     },
     {
       "id": "vancouver_winco_hwy99",
       "name": "Vancouver, WA - Northeast Highway 99",
       "host": "WinCo Foods",
-      "usd_per_kwh": 0.23
+      "usd_per_kwh": 0.47
     },
     {
       "id": "tigard_fred_meyer",
       "name": "Tigard, OR - Southwest Pacific Highway",
       "host": "Fred Meyer",
-      "usd_per_kwh": 0.21
+      "usd_per_kwh": 0.54
     },
     {
       "id": "wilsonville_argyle",
       "name": "Wilsonville, OR - Argyle Square",
       "host": "Argyle Square",
-      "usd_per_kwh": 0.25
+      "usd_per_kwh": 0.52
     },
     {
       "id": "woodburn_elmers",
       "name": "Woodburn, OR",
       "host": "Elmer's",
-      "usd_per_kwh": 0.38
+      "usd_per_kwh": 0.49
     },
     {
       "id": "keizer_target",
@@ -114,7 +114,7 @@
       "id": "tacoma_rainer_place",
       "name": "Tacoma, WA - South 40th Street",
       "host": "Rainer Place",
-      "usd_per_kwh": 0.22
+      "usd_per_kwh": 0.44
     },
     {
       "id": "federal_way_center_plaza",
