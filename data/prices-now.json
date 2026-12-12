@@ -1,6 +1,6 @@
 {
-  "hour": 3,
-  "built": "2026-12-12T03:14-08:00",
+  "hour": 4,
+  "built": "2026-12-12T04:21-08:00",
   "tesla": [
     {
       "id": "tumwater_kingswood",
@@ -24,7 +24,7 @@
       "id": "ridgefield_junction",
       "name": "Ridgefield, WA - Junction Park & Ride",
       "host": "Junction Park & Ride",
-      "usd_per_kwh": 0.21
+      "usd_per_kwh": 0.29
     },
     {
       "id": "vancouver_fred_meyer",
@@ -126,7 +126,7 @@
       "id": "tukwila_park_place",
       "name": "Tukwila, WA - Southcenter Parkway",
       "host": "Park Place",
-      "usd_per_kwh": 0.2
+      "usd_per_kwh": 0.29
     }
   ],
   "stations_scanned": 5438,
