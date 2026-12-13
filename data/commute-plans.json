@@ -126,7 +126,7 @@
         }
       ],
       "traffic_delay_minutes": {
-        "southbound": 6,
+        "southbound": 7,
         "northbound": 29
       },
       "portland": [
@@ -274,7 +274,7 @@
         }
       ],
       "traffic_delay_minutes": {
-        "southbound": 6,
+        "southbound": 7,
         "northbound": 29
       },
       "portland": [
@@ -360,10 +360,10 @@
       "outbound_usd": 20.78,
       "outbound_notes": [
         "Mon 7:03 pm Lacey, WA (Tesla membership): 12.7 kWh at $0.45 = $5.73, 12 min, 70 % to 80 %",
-        "Mon 9:15 pm Tigard, OR - Southwest Pacific Highway (Tesla membership): 43.0 kWh at $0.35 = $15.05, 21 min, 16 % to 49 %",
-        "Arrive Corvallis Mon 10:56 pm",
-        "Mon 10:56 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
-        "Portland Mon 8:52 pm to 9:56 pm, no rush"
+        "Mon 9:14 pm Tigard, OR - Southwest Pacific Highway (Tesla membership): 43.0 kWh at $0.35 = $15.05, 21 min, 16 % to 49 %",
+        "Arrive Corvallis Mon 10:55 pm",
+        "Mon 10:55 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
+        "Portland Mon 8:52 pm to 9:55 pm, no rush"
       ],
       "inbound_usd": 9.3,
       "inbound_notes": [
@@ -384,7 +384,7 @@
       },
       "sleep_stop": false,
       "seattle_arrival": "Thu 9:55 pm",
-      "outbound_hours": 4.93,
+      "outbound_hours": 4.92,
       "inbound_hours": 5.42,
       "charge_minutes": 55,
       "stops": [
@@ -394,8 +394,8 @@
           "charger_id": "lacey_target",
           "where": "Lacey, WA (Tesla membership)",
           "arrive": "Mon 7:03 pm",
-          "arrive_h": 19.05,
-          "leave_h": 19.434,
+          "arrive_h": 19.045,
+          "leave_h": 19.429,
           "kwh": 12.7,
           "usd_per_kwh": 0.45,
           "cost_usd": 5.73,
@@ -410,9 +410,9 @@
           "type": "charge",
           "charger_id": "tigard_fred_meyer",
           "where": "Tigard, OR - Southwest Pacific Highway (Tesla membership)",
-          "arrive": "Mon 9:15 pm",
-          "arrive_h": 21.247,
-          "leave_h": 21.765,
+          "arrive": "Mon 9:14 pm",
+          "arrive_h": 21.24,
+          "leave_h": 21.758,
           "kwh": 43.0,
           "usd_per_kwh": 0.35,
           "cost_usd": 15.05,
@@ -427,8 +427,8 @@
           "type": "charge",
           "charger_id": null,
           "where": "Corvallis campground (free top-up to 100 %)",
-          "arrive": "Mon 10:56 pm",
-          "arrive_h": 22.929,
+          "arrive": "Mon 10:55 pm",
+          "arrive_h": 22.922,
           "leave_h": null,
           "kwh": 117.8,
           "usd_per_kwh": 0.0,
@@ -445,7 +445,7 @@
           "charger_id": "ridgefield_junction",
           "where": "Ridgefield, WA - Junction Park & Ride (Tesla membership)",
           "arrive": "Thu 6:41 pm",
-          "arrive_h": 90.68,
+          "arrive_h": 90.681,
           "leave_h": 91.225,
           "kwh": 33.2,
           "usd_per_kwh": 0.28,
@@ -465,24 +465,24 @@
         {
           "leg": "southbound",
           "enter": "Mon 8:52 pm",
-          "exit": "Mon 8:57 pm",
+          "exit": "Mon 8:56 pm",
           "rush_delay_minutes": 0
         },
         {
           "leg": "southbound",
-          "enter": "Mon 8:57 pm",
-          "exit": "Mon 8:59 pm",
+          "enter": "Mon 8:56 pm",
+          "exit": "Mon 8:58 pm",
           "rush_delay_minutes": 0
         },
         {
           "leg": "southbound",
-          "enter": "Mon 8:59 pm",
+          "enter": "Mon 8:58 pm",
           "exit": "Mon 9:14 pm",
           "rush_delay_minutes": 0
         },
         {
           "leg": "southbound",
-          "enter": "Mon 9:46 pm",
+          "enter": "Mon 9:45 pm",
           "exit": "Mon 9:47 pm",
           "rush_delay_minutes": 0
         },
@@ -495,7 +495,7 @@
         {
           "leg": "southbound",
           "enter": "Mon 9:53 pm",
-          "exit": "Mon 9:56 pm",
+          "exit": "Mon 9:55 pm",
           "rush_delay_minutes": 0
         },
         {
@@ -544,10 +544,10 @@
       "outbound_usd": 20.78,
       "outbound_notes": [
         "Mon 7:03 pm Lacey, WA (Tesla membership): 12.7 kWh at $0.45 = $5.73, 12 min, 70 % to 80 %",
-        "Mon 9:15 pm Tigard, OR - Southwest Pacific Highway (Tesla membership): 43.0 kWh at $0.35 = $15.05, 21 min, 16 % to 49 %",
-        "Arrive Corvallis Mon 10:56 pm",
-        "Mon 10:56 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
-        "Portland Mon 8:52 pm to 9:56 pm, no rush"
+        "Mon 9:14 pm Tigard, OR - Southwest Pacific Highway (Tesla membership): 43.0 kWh at $0.35 = $15.05, 21 min, 16 % to 49 %",
+        "Arrive Corvallis Mon 10:55 pm",
+        "Mon 10:55 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
+        "Portland Mon 8:52 pm to 9:55 pm, no rush"
       ],
       "inbound_usd": 9.96,
       "inbound_notes": [
@@ -568,8 +568,8 @@
       },
       "sleep_stop": false,
       "seattle_arrival": "Thu 9:54 pm",
-      "outbound_hours": 4.93,
-      "inbound_hours": 5.41,
+      "outbound_hours": 4.92,
+      "inbound_hours": 5.4,
       "charge_minutes": 54,
       "stops": [
         {
@@ -578,8 +578,8 @@
           "charger_id": "lacey_target",
           "where": "Lacey, WA (Tesla membership)",
           "arrive": "Mon 7:03 pm",
-          "arrive_h": 19.05,
-          "leave_h": 19.434,
+          "arrive_h": 19.045,
+          "leave_h": 19.429,
           "kwh": 12.7,
           "usd_per_kwh": 0.45,
           "cost_usd": 5.73,
@@ -594,9 +594,9 @@
           "type": "charge",
           "charger_id": "tigard_fred_meyer",
           "where": "Tigard, OR - Southwest Pacific Highway (Tesla membership)",
-          "arrive": "Mon 9:15 pm",
-          "arrive_h": 21.247,
-          "leave_h": 21.765,
+          "arrive": "Mon 9:14 pm",
+          "arrive_h": 21.24,
+          "leave_h": 21.758,
           "kwh": 43.0,
           "usd_per_kwh": 0.35,
           "cost_usd": 15.05,
@@ -611,8 +611,8 @@
           "type": "charge",
           "charger_id": null,
           "where": "Corvallis campground (free top-up to 100 %)",
-          "arrive": "Mon 10:56 pm",
-          "arrive_h": 22.929,
+          "arrive": "Mon 10:55 pm",
+          "arrive_h": 22.922,
           "leave_h": null,
           "kwh": 117.8,
           "usd_per_kwh": 0.0,
@@ -630,7 +630,7 @@
           "where": "Cowlitz Crossing EVCS, Ridgefield (EVCS plan)",
           "arrive": "Thu 6:43 pm",
           "arrive_h": 90.721,
-          "leave_h": 91.251,
+          "leave_h": 91.252,
           "kwh": 33.2,
           "usd_per_kwh": 0.3,
           "cost_usd": 9.96,
@@ -649,24 +649,24 @@
         {
           "leg": "southbound",
           "enter": "Mon 8:52 pm",
-          "exit": "Mon 8:57 pm",
+          "exit": "Mon 8:56 pm",
           "rush_delay_minutes": 0
         },
         {
           "leg": "southbound",
-          "enter": "Mon 8:57 pm",
-          "exit": "Mon 8:59 pm",
+          "enter": "Mon 8:56 pm",
+          "exit": "Mon 8:58 pm",
           "rush_delay_minutes": 0
         },
         {
           "leg": "southbound",
-          "enter": "Mon 8:59 pm",
+          "enter": "Mon 8:58 pm",
           "exit": "Mon 9:14 pm",
           "rush_delay_minutes": 0
         },
         {
           "leg": "southbound",
-          "enter": "Mon 9:46 pm",
+          "enter": "Mon 9:45 pm",
           "exit": "Mon 9:47 pm",
           "rush_delay_minutes": 0
         },
@@ -679,7 +679,7 @@
         {
           "leg": "southbound",
           "enter": "Mon 9:53 pm",
-          "exit": "Mon 9:56 pm",
+          "exit": "Mon 9:55 pm",
           "rush_delay_minutes": 0
         },
         {
@@ -751,8 +751,8 @@
       },
       "sleep_stop": false,
       "seattle_arrival": "Thu 9:51 pm",
-      "outbound_hours": 4.31,
-      "inbound_hours": 5.35,
+      "outbound_hours": 4.3,
+      "inbound_hours": 5.34,
       "charge_minutes": 52,
       "stops": [
         {
@@ -761,8 +761,8 @@
           "charger_id": "vancouver_fred_meyer",
           "where": "Vancouver, WA (Tesla)",
           "arrive": "Mon 9:01 pm",
-          "arrive_h": 21.024,
-          "leave_h": 21.386,
+          "arrive_h": 21.018,
+          "leave_h": 21.381,
           "kwh": 22.7,
           "usd_per_kwh": 0.23,
           "cost_usd": 5.22,
@@ -795,7 +795,7 @@
           "charger_id": "ridgefield_junction",
           "where": "Ridgefield, WA - Junction Park & Ride (Tesla)",
           "arrive": "Thu 6:41 pm",
-          "arrive_h": 90.68,
+          "arrive_h": 90.681,
           "leave_h": 91.148,
           "kwh": 40.0,
           "usd_per_kwh": 0.28,
@@ -827,24 +827,24 @@
         {
           "leg": "southbound",
           "enter": "Mon 9:23 pm",
+          "exit": "Mon 9:38 pm",
+          "rush_delay_minutes": 0
+        },
+        {
+          "leg": "southbound",
+          "enter": "Mon 9:38 pm",
           "exit": "Mon 9:39 pm",
           "rush_delay_minutes": 0
         },
         {
           "leg": "southbound",
           "enter": "Mon 9:39 pm",
-          "exit": "Mon 9:40 pm",
+          "exit": "Mon 9:45 pm",
           "rush_delay_minutes": 0
         },
         {
           "leg": "southbound",
-          "enter": "Mon 9:40 pm",
-          "exit": "Mon 9:46 pm",
-          "rush_delay_minutes": 0
-        },
-        {
-          "leg": "southbound",
-          "enter": "Mon 9:46 pm",
+          "enter": "Mon 9:45 pm",
           "exit": "Mon 9:48 pm",
           "rush_delay_minutes": 0
         },
@@ -917,8 +917,8 @@
       },
       "sleep_stop": false,
       "seattle_arrival": "Thu 9:51 pm",
-      "outbound_hours": 4.31,
-      "inbound_hours": 5.35,
+      "outbound_hours": 4.3,
+      "inbound_hours": 5.34,
       "charge_minutes": 52,
       "stops": [
         {
@@ -927,8 +927,8 @@
           "charger_id": "vancouver_fred_meyer",
           "where": "Vancouver, WA (Tesla)",
           "arrive": "Mon 9:01 pm",
-          "arrive_h": 21.024,
-          "leave_h": 21.386,
+          "arrive_h": 21.018,
+          "leave_h": 21.381,
           "kwh": 22.7,
           "usd_per_kwh": 0.23,
           "cost_usd": 5.22,
@@ -993,24 +993,24 @@
         {
           "leg": "southbound",
           "enter": "Mon 9:23 pm",
+          "exit": "Mon 9:38 pm",
+          "rush_delay_minutes": 0
+        },
+        {
+          "leg": "southbound",
+          "enter": "Mon 9:38 pm",
           "exit": "Mon 9:39 pm",
           "rush_delay_minutes": 0
         },
         {
           "leg": "southbound",
           "enter": "Mon 9:39 pm",
-          "exit": "Mon 9:40 pm",
+          "exit": "Mon 9:45 pm",
           "rush_delay_minutes": 0
         },
         {
           "leg": "southbound",
-          "enter": "Mon 9:40 pm",
-          "exit": "Mon 9:46 pm",
-          "rush_delay_minutes": 0
-        },
-        {
-          "leg": "southbound",
-          "enter": "Mon 9:46 pm",
+          "enter": "Mon 9:45 pm",
           "exit": "Mon 9:48 pm",
           "rush_delay_minutes": 0
         },
@@ -1103,8 +1103,8 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:51 pm",
-          "outbound_hours": 4.31,
-          "inbound_hours": 5.35,
+          "outbound_hours": 4.3,
+          "inbound_hours": 5.34,
           "charge_minutes": 52,
           "stops": [
             {
@@ -1113,8 +1113,8 @@
               "charger_id": "vancouver_fred_meyer",
               "where": "Vancouver, WA (Tesla)",
               "arrive": "Mon 9:01 pm",
-              "arrive_h": 21.024,
-              "leave_h": 21.386,
+              "arrive_h": 21.018,
+              "leave_h": 21.381,
               "kwh": 22.7,
               "usd_per_kwh": 0.23,
               "cost_usd": 5.22,
@@ -1147,7 +1147,7 @@
               "charger_id": "ridgefield_junction",
               "where": "Ridgefield, WA - Junction Park & Ride (Tesla)",
               "arrive": "Thu 6:41 pm",
-              "arrive_h": 90.68,
+              "arrive_h": 90.681,
               "leave_h": 91.148,
               "kwh": 40.0,
               "usd_per_kwh": 0.28,
@@ -1179,24 +1179,24 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:23 pm",
+              "exit": "Mon 9:38 pm",
+              "rush_delay_minutes": 0
+            },
+            {
+              "leg": "southbound",
+              "enter": "Mon 9:38 pm",
               "exit": "Mon 9:39 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
               "enter": "Mon 9:39 pm",
-              "exit": "Mon 9:40 pm",
+              "exit": "Mon 9:45 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:40 pm",
-              "exit": "Mon 9:46 pm",
-              "rush_delay_minutes": 0
-            },
-            {
-              "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
@@ -1309,7 +1309,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 6,
+            "southbound": 7,
             "northbound": 29
           },
           "portland": [
@@ -1396,10 +1396,10 @@
           "outbound_usd": 28.47,
           "outbound_notes": [
             "Mon 7:03 pm Lacey, WA (Tesla, non-member): 12.7 kWh at $0.62 = $7.86, 12 min, 70 % to 80 %",
-            "Mon 9:15 pm Tigard, OR - Southwest Pacific Highway (Tesla, non-member): 43.0 kWh at $0.48 = $20.62, 21 min, 16 % to 49 %",
-            "Arrive Corvallis Mon 10:56 pm",
-            "Mon 10:56 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
-            "Portland Mon 8:52 pm to 9:56 pm, no rush"
+            "Mon 9:14 pm Tigard, OR - Southwest Pacific Highway (Tesla, non-member): 43.0 kWh at $0.48 = $20.62, 21 min, 16 % to 49 %",
+            "Arrive Corvallis Mon 10:55 pm",
+            "Mon 10:55 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
+            "Portland Mon 8:52 pm to 9:55 pm, no rush"
           ],
           "inbound_usd": 12.74,
           "inbound_notes": [
@@ -1420,7 +1420,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:55 pm",
-          "outbound_hours": 4.93,
+          "outbound_hours": 4.92,
           "inbound_hours": 5.42,
           "charge_minutes": 55,
           "stops": [
@@ -1430,8 +1430,8 @@
               "charger_id": "lacey_target",
               "where": "Lacey, WA (Tesla, non-member)",
               "arrive": "Mon 7:03 pm",
-              "arrive_h": 19.05,
-              "leave_h": 19.434,
+              "arrive_h": 19.045,
+              "leave_h": 19.429,
               "kwh": 12.7,
               "usd_per_kwh": 0.617,
               "cost_usd": 7.86,
@@ -1446,9 +1446,9 @@
               "type": "charge",
               "charger_id": "tigard_fred_meyer",
               "where": "Tigard, OR - Southwest Pacific Highway (Tesla, non-member)",
-              "arrive": "Mon 9:15 pm",
-              "arrive_h": 21.247,
-              "leave_h": 21.765,
+              "arrive": "Mon 9:14 pm",
+              "arrive_h": 21.24,
+              "leave_h": 21.758,
               "kwh": 43.0,
               "usd_per_kwh": 0.479,
               "cost_usd": 20.62,
@@ -1463,8 +1463,8 @@
               "type": "charge",
               "charger_id": null,
               "where": "Corvallis campground (free top-up to 100 %)",
-              "arrive": "Mon 10:56 pm",
-              "arrive_h": 22.929,
+              "arrive": "Mon 10:55 pm",
+              "arrive_h": 22.922,
               "leave_h": null,
               "kwh": 117.8,
               "usd_per_kwh": 0.0,
@@ -1481,7 +1481,7 @@
               "charger_id": "ridgefield_junction",
               "where": "Ridgefield, WA - Junction Park & Ride (Tesla, non-member)",
               "arrive": "Thu 6:41 pm",
-              "arrive_h": 90.68,
+              "arrive_h": 90.681,
               "leave_h": 91.225,
               "kwh": 33.2,
               "usd_per_kwh": 0.384,
@@ -1501,24 +1501,24 @@
             {
               "leg": "southbound",
               "enter": "Mon 8:52 pm",
-              "exit": "Mon 8:57 pm",
+              "exit": "Mon 8:56 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:57 pm",
-              "exit": "Mon 8:59 pm",
+              "enter": "Mon 8:56 pm",
+              "exit": "Mon 8:58 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:59 pm",
+              "enter": "Mon 8:58 pm",
               "exit": "Mon 9:14 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:47 pm",
               "rush_delay_minutes": 0
             },
@@ -1531,7 +1531,7 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:53 pm",
-              "exit": "Mon 9:56 pm",
+              "exit": "Mon 9:55 pm",
               "rush_delay_minutes": 0
             },
             {
@@ -1615,8 +1615,8 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:51 pm",
-          "outbound_hours": 4.31,
-          "inbound_hours": 5.35,
+          "outbound_hours": 4.3,
+          "inbound_hours": 5.34,
           "charge_minutes": 52,
           "stops": [
             {
@@ -1625,8 +1625,8 @@
               "charger_id": "vancouver_fred_meyer",
               "where": "Vancouver, WA (Tesla)",
               "arrive": "Mon 9:01 pm",
-              "arrive_h": 21.024,
-              "leave_h": 21.386,
+              "arrive_h": 21.018,
+              "leave_h": 21.381,
               "kwh": 22.7,
               "usd_per_kwh": 0.23,
               "cost_usd": 5.22,
@@ -1659,7 +1659,7 @@
               "charger_id": "ridgefield_junction",
               "where": "Ridgefield, WA - Junction Park & Ride (Tesla)",
               "arrive": "Thu 6:41 pm",
-              "arrive_h": 90.68,
+              "arrive_h": 90.681,
               "leave_h": 91.148,
               "kwh": 40.0,
               "usd_per_kwh": 0.28,
@@ -1691,24 +1691,24 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:23 pm",
+              "exit": "Mon 9:38 pm",
+              "rush_delay_minutes": 0
+            },
+            {
+              "leg": "southbound",
+              "enter": "Mon 9:38 pm",
               "exit": "Mon 9:39 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
               "enter": "Mon 9:39 pm",
-              "exit": "Mon 9:40 pm",
+              "exit": "Mon 9:45 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:40 pm",
-              "exit": "Mon 9:46 pm",
-              "rush_delay_minutes": 0
-            },
-            {
-              "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
@@ -1821,7 +1821,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 6,
+            "southbound": 7,
             "northbound": 29
           },
           "portland": [
@@ -1908,10 +1908,10 @@
           "outbound_usd": 20.78,
           "outbound_notes": [
             "Mon 7:03 pm Lacey, WA (Tesla membership): 12.7 kWh at $0.45 = $5.73, 12 min, 70 % to 80 %",
-            "Mon 9:15 pm Tigard, OR - Southwest Pacific Highway (Tesla membership): 43.0 kWh at $0.35 = $15.05, 21 min, 16 % to 49 %",
-            "Arrive Corvallis Mon 10:56 pm",
-            "Mon 10:56 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
-            "Portland Mon 8:52 pm to 9:56 pm, no rush"
+            "Mon 9:14 pm Tigard, OR - Southwest Pacific Highway (Tesla membership): 43.0 kWh at $0.35 = $15.05, 21 min, 16 % to 49 %",
+            "Arrive Corvallis Mon 10:55 pm",
+            "Mon 10:55 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
+            "Portland Mon 8:52 pm to 9:55 pm, no rush"
           ],
           "inbound_usd": 9.3,
           "inbound_notes": [
@@ -1932,7 +1932,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:55 pm",
-          "outbound_hours": 4.93,
+          "outbound_hours": 4.92,
           "inbound_hours": 5.42,
           "charge_minutes": 55,
           "stops": [
@@ -1942,8 +1942,8 @@
               "charger_id": "lacey_target",
               "where": "Lacey, WA (Tesla membership)",
               "arrive": "Mon 7:03 pm",
-              "arrive_h": 19.05,
-              "leave_h": 19.434,
+              "arrive_h": 19.045,
+              "leave_h": 19.429,
               "kwh": 12.7,
               "usd_per_kwh": 0.45,
               "cost_usd": 5.73,
@@ -1958,9 +1958,9 @@
               "type": "charge",
               "charger_id": "tigard_fred_meyer",
               "where": "Tigard, OR - Southwest Pacific Highway (Tesla membership)",
-              "arrive": "Mon 9:15 pm",
-              "arrive_h": 21.247,
-              "leave_h": 21.765,
+              "arrive": "Mon 9:14 pm",
+              "arrive_h": 21.24,
+              "leave_h": 21.758,
               "kwh": 43.0,
               "usd_per_kwh": 0.35,
               "cost_usd": 15.05,
@@ -1975,8 +1975,8 @@
               "type": "charge",
               "charger_id": null,
               "where": "Corvallis campground (free top-up to 100 %)",
-              "arrive": "Mon 10:56 pm",
-              "arrive_h": 22.929,
+              "arrive": "Mon 10:55 pm",
+              "arrive_h": 22.922,
               "leave_h": null,
               "kwh": 117.8,
               "usd_per_kwh": 0.0,
@@ -1993,7 +1993,7 @@
               "charger_id": "ridgefield_junction",
               "where": "Ridgefield, WA - Junction Park & Ride (Tesla membership)",
               "arrive": "Thu 6:41 pm",
-              "arrive_h": 90.68,
+              "arrive_h": 90.681,
               "leave_h": 91.225,
               "kwh": 33.2,
               "usd_per_kwh": 0.28,
@@ -2013,24 +2013,24 @@
             {
               "leg": "southbound",
               "enter": "Mon 8:52 pm",
-              "exit": "Mon 8:57 pm",
+              "exit": "Mon 8:56 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:57 pm",
-              "exit": "Mon 8:59 pm",
+              "enter": "Mon 8:56 pm",
+              "exit": "Mon 8:58 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:59 pm",
+              "enter": "Mon 8:58 pm",
               "exit": "Mon 9:14 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:47 pm",
               "rush_delay_minutes": 0
             },
@@ -2043,7 +2043,7 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:53 pm",
-              "exit": "Mon 9:56 pm",
+              "exit": "Mon 9:55 pm",
               "rush_delay_minutes": 0
             },
             {
@@ -2127,8 +2127,8 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:51 pm",
-          "outbound_hours": 4.31,
-          "inbound_hours": 5.35,
+          "outbound_hours": 4.3,
+          "inbound_hours": 5.34,
           "charge_minutes": 52,
           "stops": [
             {
@@ -2137,8 +2137,8 @@
               "charger_id": "vancouver_fred_meyer",
               "where": "Vancouver, WA (Tesla)",
               "arrive": "Mon 9:01 pm",
-              "arrive_h": 21.024,
-              "leave_h": 21.386,
+              "arrive_h": 21.018,
+              "leave_h": 21.381,
               "kwh": 22.7,
               "usd_per_kwh": 0.23,
               "cost_usd": 5.22,
@@ -2203,24 +2203,24 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:23 pm",
+              "exit": "Mon 9:38 pm",
+              "rush_delay_minutes": 0
+            },
+            {
+              "leg": "southbound",
+              "enter": "Mon 9:38 pm",
               "exit": "Mon 9:39 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
               "enter": "Mon 9:39 pm",
-              "exit": "Mon 9:40 pm",
+              "exit": "Mon 9:45 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:40 pm",
-              "exit": "Mon 9:46 pm",
-              "rush_delay_minutes": 0
-            },
-            {
-              "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
@@ -2333,7 +2333,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 6,
+            "southbound": 7,
             "northbound": 29
           },
           "portland": [
@@ -2420,10 +2420,10 @@
           "outbound_usd": 28.47,
           "outbound_notes": [
             "Mon 7:03 pm Lacey, WA (Tesla, non-member): 12.7 kWh at $0.62 = $7.86, 12 min, 70 % to 80 %",
-            "Mon 9:15 pm Tigard, OR - Southwest Pacific Highway (Tesla, non-member): 43.0 kWh at $0.48 = $20.62, 21 min, 16 % to 49 %",
-            "Arrive Corvallis Mon 10:56 pm",
-            "Mon 10:56 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
-            "Portland Mon 8:52 pm to 9:56 pm, no rush"
+            "Mon 9:14 pm Tigard, OR - Southwest Pacific Highway (Tesla, non-member): 43.0 kWh at $0.48 = $20.62, 21 min, 16 % to 49 %",
+            "Arrive Corvallis Mon 10:55 pm",
+            "Mon 10:55 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
+            "Portland Mon 8:52 pm to 9:55 pm, no rush"
           ],
           "inbound_usd": 9.96,
           "inbound_notes": [
@@ -2444,8 +2444,8 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
-          "outbound_hours": 4.93,
-          "inbound_hours": 5.41,
+          "outbound_hours": 4.92,
+          "inbound_hours": 5.4,
           "charge_minutes": 54,
           "stops": [
             {
@@ -2454,8 +2454,8 @@
               "charger_id": "lacey_target",
               "where": "Lacey, WA (Tesla, non-member)",
               "arrive": "Mon 7:03 pm",
-              "arrive_h": 19.05,
-              "leave_h": 19.434,
+              "arrive_h": 19.045,
+              "leave_h": 19.429,
               "kwh": 12.7,
               "usd_per_kwh": 0.617,
               "cost_usd": 7.86,
@@ -2470,9 +2470,9 @@
               "type": "charge",
               "charger_id": "tigard_fred_meyer",
               "where": "Tigard, OR - Southwest Pacific Highway (Tesla, non-member)",
-              "arrive": "Mon 9:15 pm",
-              "arrive_h": 21.247,
-              "leave_h": 21.765,
+              "arrive": "Mon 9:14 pm",
+              "arrive_h": 21.24,
+              "leave_h": 21.758,
               "kwh": 43.0,
               "usd_per_kwh": 0.479,
               "cost_usd": 20.62,
@@ -2487,8 +2487,8 @@
               "type": "charge",
               "charger_id": null,
               "where": "Corvallis campground (free top-up to 100 %)",
-              "arrive": "Mon 10:56 pm",
-              "arrive_h": 22.929,
+              "arrive": "Mon 10:55 pm",
+              "arrive_h": 22.922,
               "leave_h": null,
               "kwh": 117.8,
               "usd_per_kwh": 0.0,
@@ -2506,7 +2506,7 @@
               "where": "Cowlitz Crossing EVCS, Ridgefield (EVCS plan)",
               "arrive": "Thu 6:43 pm",
               "arrive_h": 90.721,
-              "leave_h": 91.251,
+              "leave_h": 91.252,
               "kwh": 33.2,
               "usd_per_kwh": 0.3,
               "cost_usd": 9.96,
@@ -2525,24 +2525,24 @@
             {
               "leg": "southbound",
               "enter": "Mon 8:52 pm",
-              "exit": "Mon 8:57 pm",
+              "exit": "Mon 8:56 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:57 pm",
-              "exit": "Mon 8:59 pm",
+              "enter": "Mon 8:56 pm",
+              "exit": "Mon 8:58 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:59 pm",
+              "enter": "Mon 8:58 pm",
               "exit": "Mon 9:14 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:47 pm",
               "rush_delay_minutes": 0
             },
@@ -2555,7 +2555,7 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:53 pm",
-              "exit": "Mon 9:56 pm",
+              "exit": "Mon 9:55 pm",
               "rush_delay_minutes": 0
             },
             {
@@ -2602,7 +2602,7 @@
       "energy_usd": 108.27,
       "fees_usd": 60.0,
       "month_usd": 168.27,
-      "commute_hours_month": 43.3
+      "commute_hours_month": 43.2
     },
     {
       "evcs_plan": true,
@@ -2639,8 +2639,8 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:51 pm",
-          "outbound_hours": 4.31,
-          "inbound_hours": 5.35,
+          "outbound_hours": 4.3,
+          "inbound_hours": 5.34,
           "charge_minutes": 52,
           "stops": [
             {
@@ -2649,8 +2649,8 @@
               "charger_id": "vancouver_fred_meyer",
               "where": "Vancouver, WA (Tesla)",
               "arrive": "Mon 9:01 pm",
-              "arrive_h": 21.024,
-              "leave_h": 21.386,
+              "arrive_h": 21.018,
+              "leave_h": 21.381,
               "kwh": 22.7,
               "usd_per_kwh": 0.23,
               "cost_usd": 5.22,
@@ -2715,24 +2715,24 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:23 pm",
+              "exit": "Mon 9:38 pm",
+              "rush_delay_minutes": 0
+            },
+            {
+              "leg": "southbound",
+              "enter": "Mon 9:38 pm",
               "exit": "Mon 9:39 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
               "enter": "Mon 9:39 pm",
-              "exit": "Mon 9:40 pm",
+              "exit": "Mon 9:45 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:40 pm",
-              "exit": "Mon 9:46 pm",
-              "rush_delay_minutes": 0
-            },
-            {
-              "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
@@ -2845,7 +2845,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 6,
+            "southbound": 7,
             "northbound": 29
           },
           "portland": [
@@ -2932,10 +2932,10 @@
           "outbound_usd": 20.78,
           "outbound_notes": [
             "Mon 7:03 pm Lacey, WA (Tesla membership): 12.7 kWh at $0.45 = $5.73, 12 min, 70 % to 80 %",
-            "Mon 9:15 pm Tigard, OR - Southwest Pacific Highway (Tesla membership): 43.0 kWh at $0.35 = $15.05, 21 min, 16 % to 49 %",
-            "Arrive Corvallis Mon 10:56 pm",
-            "Mon 10:56 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
-            "Portland Mon 8:52 pm to 9:56 pm, no rush"
+            "Mon 9:14 pm Tigard, OR - Southwest Pacific Highway (Tesla membership): 43.0 kWh at $0.35 = $15.05, 21 min, 16 % to 49 %",
+            "Arrive Corvallis Mon 10:55 pm",
+            "Mon 10:55 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
+            "Portland Mon 8:52 pm to 9:55 pm, no rush"
           ],
           "inbound_usd": 9.96,
           "inbound_notes": [
@@ -2956,8 +2956,8 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
-          "outbound_hours": 4.93,
-          "inbound_hours": 5.41,
+          "outbound_hours": 4.92,
+          "inbound_hours": 5.4,
           "charge_minutes": 54,
           "stops": [
             {
@@ -2966,8 +2966,8 @@
               "charger_id": "lacey_target",
               "where": "Lacey, WA (Tesla membership)",
               "arrive": "Mon 7:03 pm",
-              "arrive_h": 19.05,
-              "leave_h": 19.434,
+              "arrive_h": 19.045,
+              "leave_h": 19.429,
               "kwh": 12.7,
               "usd_per_kwh": 0.45,
               "cost_usd": 5.73,
@@ -2982,9 +2982,9 @@
               "type": "charge",
               "charger_id": "tigard_fred_meyer",
               "where": "Tigard, OR - Southwest Pacific Highway (Tesla membership)",
-              "arrive": "Mon 9:15 pm",
-              "arrive_h": 21.247,
-              "leave_h": 21.765,
+              "arrive": "Mon 9:14 pm",
+              "arrive_h": 21.24,
+              "leave_h": 21.758,
               "kwh": 43.0,
               "usd_per_kwh": 0.35,
               "cost_usd": 15.05,
@@ -2999,8 +2999,8 @@
               "type": "charge",
               "charger_id": null,
               "where": "Corvallis campground (free top-up to 100 %)",
-              "arrive": "Mon 10:56 pm",
-              "arrive_h": 22.929,
+              "arrive": "Mon 10:55 pm",
+              "arrive_h": 22.922,
               "leave_h": null,
               "kwh": 117.8,
               "usd_per_kwh": 0.0,
@@ -3018,7 +3018,7 @@
               "where": "Cowlitz Crossing EVCS, Ridgefield (EVCS plan)",
               "arrive": "Thu 6:43 pm",
               "arrive_h": 90.721,
-              "leave_h": 91.251,
+              "leave_h": 91.252,
               "kwh": 33.2,
               "usd_per_kwh": 0.3,
               "cost_usd": 9.96,
@@ -3037,24 +3037,24 @@
             {
               "leg": "southbound",
               "enter": "Mon 8:52 pm",
-              "exit": "Mon 8:57 pm",
+              "exit": "Mon 8:56 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:57 pm",
-              "exit": "Mon 8:59 pm",
+              "enter": "Mon 8:56 pm",
+              "exit": "Mon 8:58 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:59 pm",
+              "enter": "Mon 8:58 pm",
               "exit": "Mon 9:14 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:47 pm",
               "rush_delay_minutes": 0
             },
@@ -3067,7 +3067,7 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:53 pm",
-              "exit": "Mon 9:56 pm",
+              "exit": "Mon 9:55 pm",
               "rush_delay_minutes": 0
             },
             {
@@ -3114,7 +3114,7 @@
       "energy_usd": 100.58,
       "fees_usd": 72.99,
       "month_usd": 173.57,
-      "commute_hours_month": 43.3
+      "commute_hours_month": 43.2
     }
   ],
   "mixed_month_truck_twice": [
@@ -3153,8 +3153,8 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:51 pm",
-          "outbound_hours": 4.31,
-          "inbound_hours": 5.35,
+          "outbound_hours": 4.3,
+          "inbound_hours": 5.34,
           "charge_minutes": 52,
           "stops": [
             {
@@ -3163,8 +3163,8 @@
               "charger_id": "vancouver_fred_meyer",
               "where": "Vancouver, WA (Tesla)",
               "arrive": "Mon 9:01 pm",
-              "arrive_h": 21.024,
-              "leave_h": 21.386,
+              "arrive_h": 21.018,
+              "leave_h": 21.381,
               "kwh": 22.7,
               "usd_per_kwh": 0.23,
               "cost_usd": 5.22,
@@ -3197,7 +3197,7 @@
               "charger_id": "ridgefield_junction",
               "where": "Ridgefield, WA - Junction Park & Ride (Tesla)",
               "arrive": "Thu 6:41 pm",
-              "arrive_h": 90.68,
+              "arrive_h": 90.681,
               "leave_h": 91.148,
               "kwh": 40.0,
               "usd_per_kwh": 0.28,
@@ -3229,24 +3229,24 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:23 pm",
+              "exit": "Mon 9:38 pm",
+              "rush_delay_minutes": 0
+            },
+            {
+              "leg": "southbound",
+              "enter": "Mon 9:38 pm",
               "exit": "Mon 9:39 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
               "enter": "Mon 9:39 pm",
-              "exit": "Mon 9:40 pm",
+              "exit": "Mon 9:45 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:40 pm",
-              "exit": "Mon 9:46 pm",
-              "rush_delay_minutes": 0
-            },
-            {
-              "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
@@ -3359,7 +3359,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 6,
+            "southbound": 7,
             "northbound": 29
           },
           "portland": [
@@ -3446,10 +3446,10 @@
           "outbound_usd": 20.78,
           "outbound_notes": [
             "Mon 7:03 pm Lacey, WA (Tesla membership): 12.7 kWh at $0.45 = $5.73, 12 min, 70 % to 80 %",
-            "Mon 9:15 pm Tigard, OR - Southwest Pacific Highway (Tesla membership): 43.0 kWh at $0.35 = $15.05, 21 min, 16 % to 49 %",
-            "Arrive Corvallis Mon 10:56 pm",
-            "Mon 10:56 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
-            "Portland Mon 8:52 pm to 9:56 pm, no rush"
+            "Mon 9:14 pm Tigard, OR - Southwest Pacific Highway (Tesla membership): 43.0 kWh at $0.35 = $15.05, 21 min, 16 % to 49 %",
+            "Arrive Corvallis Mon 10:55 pm",
+            "Mon 10:55 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
+            "Portland Mon 8:52 pm to 9:55 pm, no rush"
           ],
           "inbound_usd": 9.3,
           "inbound_notes": [
@@ -3470,7 +3470,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:55 pm",
-          "outbound_hours": 4.93,
+          "outbound_hours": 4.92,
           "inbound_hours": 5.42,
           "charge_minutes": 55,
           "stops": [
@@ -3480,8 +3480,8 @@
               "charger_id": "lacey_target",
               "where": "Lacey, WA (Tesla membership)",
               "arrive": "Mon 7:03 pm",
-              "arrive_h": 19.05,
-              "leave_h": 19.434,
+              "arrive_h": 19.045,
+              "leave_h": 19.429,
               "kwh": 12.7,
               "usd_per_kwh": 0.45,
               "cost_usd": 5.73,
@@ -3496,9 +3496,9 @@
               "type": "charge",
               "charger_id": "tigard_fred_meyer",
               "where": "Tigard, OR - Southwest Pacific Highway (Tesla membership)",
-              "arrive": "Mon 9:15 pm",
-              "arrive_h": 21.247,
-              "leave_h": 21.765,
+              "arrive": "Mon 9:14 pm",
+              "arrive_h": 21.24,
+              "leave_h": 21.758,
               "kwh": 43.0,
               "usd_per_kwh": 0.35,
               "cost_usd": 15.05,
@@ -3513,8 +3513,8 @@
               "type": "charge",
               "charger_id": null,
               "where": "Corvallis campground (free top-up to 100 %)",
-              "arrive": "Mon 10:56 pm",
-              "arrive_h": 22.929,
+              "arrive": "Mon 10:55 pm",
+              "arrive_h": 22.922,
               "leave_h": null,
               "kwh": 117.8,
               "usd_per_kwh": 0.0,
@@ -3531,7 +3531,7 @@
               "charger_id": "ridgefield_junction",
               "where": "Ridgefield, WA - Junction Park & Ride (Tesla membership)",
               "arrive": "Thu 6:41 pm",
-              "arrive_h": 90.68,
+              "arrive_h": 90.681,
               "leave_h": 91.225,
               "kwh": 33.2,
               "usd_per_kwh": 0.28,
@@ -3551,24 +3551,24 @@
             {
               "leg": "southbound",
               "enter": "Mon 8:52 pm",
-              "exit": "Mon 8:57 pm",
+              "exit": "Mon 8:56 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:57 pm",
-              "exit": "Mon 8:59 pm",
+              "enter": "Mon 8:56 pm",
+              "exit": "Mon 8:58 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:59 pm",
+              "enter": "Mon 8:58 pm",
               "exit": "Mon 9:14 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:47 pm",
               "rush_delay_minutes": 0
             },
@@ -3581,7 +3581,7 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:53 pm",
-              "exit": "Mon 9:56 pm",
+              "exit": "Mon 9:55 pm",
               "rush_delay_minutes": 0
             },
             {
@@ -3665,8 +3665,8 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:51 pm",
-          "outbound_hours": 4.31,
-          "inbound_hours": 5.35,
+          "outbound_hours": 4.3,
+          "inbound_hours": 5.34,
           "charge_minutes": 52,
           "stops": [
             {
@@ -3675,8 +3675,8 @@
               "charger_id": "vancouver_fred_meyer",
               "where": "Vancouver, WA (Tesla)",
               "arrive": "Mon 9:01 pm",
-              "arrive_h": 21.024,
-              "leave_h": 21.386,
+              "arrive_h": 21.018,
+              "leave_h": 21.381,
               "kwh": 22.7,
               "usd_per_kwh": 0.23,
               "cost_usd": 5.22,
@@ -3709,7 +3709,7 @@
               "charger_id": "ridgefield_junction",
               "where": "Ridgefield, WA - Junction Park & Ride (Tesla)",
               "arrive": "Thu 6:41 pm",
-              "arrive_h": 90.68,
+              "arrive_h": 90.681,
               "leave_h": 91.148,
               "kwh": 40.0,
               "usd_per_kwh": 0.28,
@@ -3741,24 +3741,24 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:23 pm",
+              "exit": "Mon 9:38 pm",
+              "rush_delay_minutes": 0
+            },
+            {
+              "leg": "southbound",
+              "enter": "Mon 9:38 pm",
               "exit": "Mon 9:39 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
               "enter": "Mon 9:39 pm",
-              "exit": "Mon 9:40 pm",
+              "exit": "Mon 9:45 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:40 pm",
-              "exit": "Mon 9:46 pm",
-              "rush_delay_minutes": 0
-            },
-            {
-              "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
@@ -3871,7 +3871,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 6,
+            "southbound": 7,
             "northbound": 29
           },
           "portland": [
@@ -3958,10 +3958,10 @@
           "outbound_usd": 28.47,
           "outbound_notes": [
             "Mon 7:03 pm Lacey, WA (Tesla, non-member): 12.7 kWh at $0.62 = $7.86, 12 min, 70 % to 80 %",
-            "Mon 9:15 pm Tigard, OR - Southwest Pacific Highway (Tesla, non-member): 43.0 kWh at $0.48 = $20.62, 21 min, 16 % to 49 %",
-            "Arrive Corvallis Mon 10:56 pm",
-            "Mon 10:56 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
-            "Portland Mon 8:52 pm to 9:56 pm, no rush"
+            "Mon 9:14 pm Tigard, OR - Southwest Pacific Highway (Tesla, non-member): 43.0 kWh at $0.48 = $20.62, 21 min, 16 % to 49 %",
+            "Arrive Corvallis Mon 10:55 pm",
+            "Mon 10:55 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
+            "Portland Mon 8:52 pm to 9:55 pm, no rush"
           ],
           "inbound_usd": 12.74,
           "inbound_notes": [
@@ -3982,7 +3982,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:55 pm",
-          "outbound_hours": 4.93,
+          "outbound_hours": 4.92,
           "inbound_hours": 5.42,
           "charge_minutes": 55,
           "stops": [
@@ -3992,8 +3992,8 @@
               "charger_id": "lacey_target",
               "where": "Lacey, WA (Tesla, non-member)",
               "arrive": "Mon 7:03 pm",
-              "arrive_h": 19.05,
-              "leave_h": 19.434,
+              "arrive_h": 19.045,
+              "leave_h": 19.429,
               "kwh": 12.7,
               "usd_per_kwh": 0.617,
               "cost_usd": 7.86,
@@ -4008,9 +4008,9 @@
               "type": "charge",
               "charger_id": "tigard_fred_meyer",
               "where": "Tigard, OR - Southwest Pacific Highway (Tesla, non-member)",
-              "arrive": "Mon 9:15 pm",
-              "arrive_h": 21.247,
-              "leave_h": 21.765,
+              "arrive": "Mon 9:14 pm",
+              "arrive_h": 21.24,
+              "leave_h": 21.758,
               "kwh": 43.0,
               "usd_per_kwh": 0.479,
               "cost_usd": 20.62,
@@ -4025,8 +4025,8 @@
               "type": "charge",
               "charger_id": null,
               "where": "Corvallis campground (free top-up to 100 %)",
-              "arrive": "Mon 10:56 pm",
-              "arrive_h": 22.929,
+              "arrive": "Mon 10:55 pm",
+              "arrive_h": 22.922,
               "leave_h": null,
               "kwh": 117.8,
               "usd_per_kwh": 0.0,
@@ -4043,7 +4043,7 @@
               "charger_id": "ridgefield_junction",
               "where": "Ridgefield, WA - Junction Park & Ride (Tesla, non-member)",
               "arrive": "Thu 6:41 pm",
-              "arrive_h": 90.68,
+              "arrive_h": 90.681,
               "leave_h": 91.225,
               "kwh": 33.2,
               "usd_per_kwh": 0.384,
@@ -4063,24 +4063,24 @@
             {
               "leg": "southbound",
               "enter": "Mon 8:52 pm",
-              "exit": "Mon 8:57 pm",
+              "exit": "Mon 8:56 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:57 pm",
-              "exit": "Mon 8:59 pm",
+              "enter": "Mon 8:56 pm",
+              "exit": "Mon 8:58 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:59 pm",
+              "enter": "Mon 8:58 pm",
               "exit": "Mon 9:14 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:47 pm",
               "rush_delay_minutes": 0
             },
@@ -4093,7 +4093,7 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:53 pm",
-              "exit": "Mon 9:56 pm",
+              "exit": "Mon 9:55 pm",
               "rush_delay_minutes": 0
             },
             {
@@ -4177,8 +4177,8 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:51 pm",
-          "outbound_hours": 4.31,
-          "inbound_hours": 5.35,
+          "outbound_hours": 4.3,
+          "inbound_hours": 5.34,
           "charge_minutes": 52,
           "stops": [
             {
@@ -4187,8 +4187,8 @@
               "charger_id": "vancouver_fred_meyer",
               "where": "Vancouver, WA (Tesla)",
               "arrive": "Mon 9:01 pm",
-              "arrive_h": 21.024,
-              "leave_h": 21.386,
+              "arrive_h": 21.018,
+              "leave_h": 21.381,
               "kwh": 22.7,
               "usd_per_kwh": 0.23,
               "cost_usd": 5.22,
@@ -4253,24 +4253,24 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:23 pm",
+              "exit": "Mon 9:38 pm",
+              "rush_delay_minutes": 0
+            },
+            {
+              "leg": "southbound",
+              "enter": "Mon 9:38 pm",
               "exit": "Mon 9:39 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
               "enter": "Mon 9:39 pm",
-              "exit": "Mon 9:40 pm",
+              "exit": "Mon 9:45 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:40 pm",
-              "exit": "Mon 9:46 pm",
-              "rush_delay_minutes": 0
-            },
-            {
-              "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
@@ -4383,7 +4383,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 6,
+            "southbound": 7,
             "northbound": 29
           },
           "portland": [
@@ -4470,10 +4470,10 @@
           "outbound_usd": 20.78,
           "outbound_notes": [
             "Mon 7:03 pm Lacey, WA (Tesla membership): 12.7 kWh at $0.45 = $5.73, 12 min, 70 % to 80 %",
-            "Mon 9:15 pm Tigard, OR - Southwest Pacific Highway (Tesla membership): 43.0 kWh at $0.35 = $15.05, 21 min, 16 % to 49 %",
-            "Arrive Corvallis Mon 10:56 pm",
-            "Mon 10:56 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
-            "Portland Mon 8:52 pm to 9:56 pm, no rush"
+            "Mon 9:14 pm Tigard, OR - Southwest Pacific Highway (Tesla membership): 43.0 kWh at $0.35 = $15.05, 21 min, 16 % to 49 %",
+            "Arrive Corvallis Mon 10:55 pm",
+            "Mon 10:55 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
+            "Portland Mon 8:52 pm to 9:55 pm, no rush"
           ],
           "inbound_usd": 9.96,
           "inbound_notes": [
@@ -4494,8 +4494,8 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
-          "outbound_hours": 4.93,
-          "inbound_hours": 5.41,
+          "outbound_hours": 4.92,
+          "inbound_hours": 5.4,
           "charge_minutes": 54,
           "stops": [
             {
@@ -4504,8 +4504,8 @@
               "charger_id": "lacey_target",
               "where": "Lacey, WA (Tesla membership)",
               "arrive": "Mon 7:03 pm",
-              "arrive_h": 19.05,
-              "leave_h": 19.434,
+              "arrive_h": 19.045,
+              "leave_h": 19.429,
               "kwh": 12.7,
               "usd_per_kwh": 0.45,
               "cost_usd": 5.73,
@@ -4520,9 +4520,9 @@
               "type": "charge",
               "charger_id": "tigard_fred_meyer",
               "where": "Tigard, OR - Southwest Pacific Highway (Tesla membership)",
-              "arrive": "Mon 9:15 pm",
-              "arrive_h": 21.247,
-              "leave_h": 21.765,
+              "arrive": "Mon 9:14 pm",
+              "arrive_h": 21.24,
+              "leave_h": 21.758,
               "kwh": 43.0,
               "usd_per_kwh": 0.35,
               "cost_usd": 15.05,
@@ -4537,8 +4537,8 @@
               "type": "charge",
               "charger_id": null,
               "where": "Corvallis campground (free top-up to 100 %)",
-              "arrive": "Mon 10:56 pm",
-              "arrive_h": 22.929,
+              "arrive": "Mon 10:55 pm",
+              "arrive_h": 22.922,
               "leave_h": null,
               "kwh": 117.8,
               "usd_per_kwh": 0.0,
@@ -4556,7 +4556,7 @@
               "where": "Cowlitz Crossing EVCS, Ridgefield (EVCS plan)",
               "arrive": "Thu 6:43 pm",
               "arrive_h": 90.721,
-              "leave_h": 91.251,
+              "leave_h": 91.252,
               "kwh": 33.2,
               "usd_per_kwh": 0.3,
               "cost_usd": 9.96,
@@ -4575,24 +4575,24 @@
             {
               "leg": "southbound",
               "enter": "Mon 8:52 pm",
-              "exit": "Mon 8:57 pm",
+              "exit": "Mon 8:56 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:57 pm",
-              "exit": "Mon 8:59 pm",
+              "enter": "Mon 8:56 pm",
+              "exit": "Mon 8:58 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:59 pm",
+              "enter": "Mon 8:58 pm",
               "exit": "Mon 9:14 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:47 pm",
               "rush_delay_minutes": 0
             },
@@ -4605,7 +4605,7 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:53 pm",
-              "exit": "Mon 9:56 pm",
+              "exit": "Mon 9:55 pm",
               "rush_delay_minutes": 0
             },
             {
@@ -4652,7 +4652,7 @@
       "energy_usd": 94.14,
       "fees_usd": 72.99,
       "month_usd": 167.13,
-      "commute_hours_month": 44.0
+      "commute_hours_month": 43.9
     },
     {
       "evcs_plan": true,
@@ -4689,8 +4689,8 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:51 pm",
-          "outbound_hours": 4.31,
-          "inbound_hours": 5.35,
+          "outbound_hours": 4.3,
+          "inbound_hours": 5.34,
           "charge_minutes": 52,
           "stops": [
             {
@@ -4699,8 +4699,8 @@
               "charger_id": "vancouver_fred_meyer",
               "where": "Vancouver, WA (Tesla)",
               "arrive": "Mon 9:01 pm",
-              "arrive_h": 21.024,
-              "leave_h": 21.386,
+              "arrive_h": 21.018,
+              "leave_h": 21.381,
               "kwh": 22.7,
               "usd_per_kwh": 0.23,
               "cost_usd": 5.22,
@@ -4765,24 +4765,24 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:23 pm",
+              "exit": "Mon 9:38 pm",
+              "rush_delay_minutes": 0
+            },
+            {
+              "leg": "southbound",
+              "enter": "Mon 9:38 pm",
               "exit": "Mon 9:39 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
               "enter": "Mon 9:39 pm",
-              "exit": "Mon 9:40 pm",
+              "exit": "Mon 9:45 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:40 pm",
-              "exit": "Mon 9:46 pm",
-              "rush_delay_minutes": 0
-            },
-            {
-              "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
@@ -4895,7 +4895,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 6,
+            "southbound": 7,
             "northbound": 29
           },
           "portland": [
@@ -4982,10 +4982,10 @@
           "outbound_usd": 28.47,
           "outbound_notes": [
             "Mon 7:03 pm Lacey, WA (Tesla, non-member): 12.7 kWh at $0.62 = $7.86, 12 min, 70 % to 80 %",
-            "Mon 9:15 pm Tigard, OR - Southwest Pacific Highway (Tesla, non-member): 43.0 kWh at $0.48 = $20.62, 21 min, 16 % to 49 %",
-            "Arrive Corvallis Mon 10:56 pm",
-            "Mon 10:56 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
-            "Portland Mon 8:52 pm to 9:56 pm, no rush"
+            "Mon 9:14 pm Tigard, OR - Southwest Pacific Highway (Tesla, non-member): 43.0 kWh at $0.48 = $20.62, 21 min, 16 % to 49 %",
+            "Arrive Corvallis Mon 10:55 pm",
+            "Mon 10:55 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
+            "Portland Mon 8:52 pm to 9:55 pm, no rush"
           ],
           "inbound_usd": 9.96,
           "inbound_notes": [
@@ -5006,8 +5006,8 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
-          "outbound_hours": 4.93,
-          "inbound_hours": 5.41,
+          "outbound_hours": 4.92,
+          "inbound_hours": 5.4,
           "charge_minutes": 54,
           "stops": [
             {
@@ -5016,8 +5016,8 @@
               "charger_id": "lacey_target",
               "where": "Lacey, WA (Tesla, non-member)",
               "arrive": "Mon 7:03 pm",
-              "arrive_h": 19.05,
-              "leave_h": 19.434,
+              "arrive_h": 19.045,
+              "leave_h": 19.429,
               "kwh": 12.7,
               "usd_per_kwh": 0.617,
               "cost_usd": 7.86,
@@ -5032,9 +5032,9 @@
               "type": "charge",
               "charger_id": "tigard_fred_meyer",
               "where": "Tigard, OR - Southwest Pacific Highway (Tesla, non-member)",
-              "arrive": "Mon 9:15 pm",
-              "arrive_h": 21.247,
-              "leave_h": 21.765,
+              "arrive": "Mon 9:14 pm",
+              "arrive_h": 21.24,
+              "leave_h": 21.758,
               "kwh": 43.0,
               "usd_per_kwh": 0.479,
               "cost_usd": 20.62,
@@ -5049,8 +5049,8 @@
               "type": "charge",
               "charger_id": null,
               "where": "Corvallis campground (free top-up to 100 %)",
-              "arrive": "Mon 10:56 pm",
-              "arrive_h": 22.929,
+              "arrive": "Mon 10:55 pm",
+              "arrive_h": 22.922,
               "leave_h": null,
               "kwh": 117.8,
               "usd_per_kwh": 0.0,
@@ -5068,7 +5068,7 @@
               "where": "Cowlitz Crossing EVCS, Ridgefield (EVCS plan)",
               "arrive": "Thu 6:43 pm",
               "arrive_h": 90.721,
-              "leave_h": 91.251,
+              "leave_h": 91.252,
               "kwh": 33.2,
               "usd_per_kwh": 0.3,
               "cost_usd": 9.96,
@@ -5087,24 +5087,24 @@
             {
               "leg": "southbound",
               "enter": "Mon 8:52 pm",
-              "exit": "Mon 8:57 pm",
+              "exit": "Mon 8:56 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:57 pm",
-              "exit": "Mon 8:59 pm",
+              "enter": "Mon 8:56 pm",
+              "exit": "Mon 8:58 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:59 pm",
+              "enter": "Mon 8:58 pm",
               "exit": "Mon 9:14 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:47 pm",
               "rush_delay_minutes": 0
             },
@@ -5117,7 +5117,7 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:53 pm",
-              "exit": "Mon 9:56 pm",
+              "exit": "Mon 9:55 pm",
               "rush_delay_minutes": 0
             },
             {
@@ -5164,7 +5164,7 @@
       "energy_usd": 109.52,
       "fees_usd": 60.0,
       "month_usd": 169.52,
-      "commute_hours_month": 44.0
+      "commute_hours_month": 43.9
     }
   ],
   "mixed_month_lake_oswego_125kw": [
@@ -5203,7 +5203,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:49 pm",
-          "outbound_hours": 4.31,
+          "outbound_hours": 4.3,
           "inbound_hours": 5.32,
           "charge_minutes": 56,
           "stops": [
@@ -5213,8 +5213,8 @@
               "charger_id": "vancouver_fred_meyer",
               "where": "Vancouver, WA (Tesla)",
               "arrive": "Mon 9:01 pm",
-              "arrive_h": 21.024,
-              "leave_h": 21.386,
+              "arrive_h": 21.018,
+              "leave_h": 21.381,
               "kwh": 22.7,
               "usd_per_kwh": 0.23,
               "cost_usd": 5.22,
@@ -5279,24 +5279,24 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:23 pm",
+              "exit": "Mon 9:38 pm",
+              "rush_delay_minutes": 0
+            },
+            {
+              "leg": "southbound",
+              "enter": "Mon 9:38 pm",
               "exit": "Mon 9:39 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
               "enter": "Mon 9:39 pm",
-              "exit": "Mon 9:40 pm",
+              "exit": "Mon 9:45 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:40 pm",
-              "exit": "Mon 9:46 pm",
-              "rush_delay_minutes": 0
-            },
-            {
-              "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
@@ -5397,7 +5397,7 @@
               "where": "ChargePoint, Lake Oswego (AAA, 6 Centerpointe Dr)",
               "arrive": "Thu 5:55 pm",
               "arrive_h": 89.917,
-              "leave_h": 90.315,
+              "leave_h": 90.316,
               "kwh": 17.5,
               "usd_per_kwh": 0.25,
               "cost_usd": 4.36,
@@ -5409,7 +5409,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 6,
+            "southbound": 7,
             "northbound": 25
           },
           "portland": [
@@ -5496,7 +5496,7 @@
           "outbound_usd": 18.53,
           "outbound_notes": [
             "Mon 7:03 pm Lacey, WA (Tesla, non-member): 12.7 kWh at $0.62 = $7.86, 12 min, 70 % to 80 %",
-            "Mon 9:16 pm ChargePoint, Lake Oswego (AAA, 6 Centerpointe Dr): 42.7 kWh at $0.25 = $10.68, 21 min, 15 % to 48 %",
+            "Mon 9:15 pm ChargePoint, Lake Oswego (AAA, 6 Centerpointe Dr): 42.7 kWh at $0.25 = $10.68, 21 min, 15 % to 48 %",
             "Arrive Corvallis Mon 10:55 pm",
             "Mon 10:55 pm Corvallis campground (free top-up to 100 %): 117.9 kWh free",
             "Portland Mon 8:52 pm to 9:55 pm, no rush"
@@ -5520,7 +5520,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:55 pm",
-          "outbound_hours": 4.92,
+          "outbound_hours": 4.91,
           "inbound_hours": 5.42,
           "charge_minutes": 55,
           "stops": [
@@ -5530,8 +5530,8 @@
               "charger_id": "lacey_target",
               "where": "Lacey, WA (Tesla, non-member)",
               "arrive": "Mon 7:03 pm",
-              "arrive_h": 19.05,
-              "leave_h": 19.434,
+              "arrive_h": 19.045,
+              "leave_h": 19.429,
               "kwh": 12.7,
               "usd_per_kwh": 0.617,
               "cost_usd": 7.86,
@@ -5546,9 +5546,9 @@
               "type": "charge",
               "charger_id": "lake_oswego_chargepoint",
               "where": "ChargePoint, Lake Oswego (AAA, 6 Centerpointe Dr)",
-              "arrive": "Mon 9:16 pm",
-              "arrive_h": 21.263,
-              "leave_h": 21.776,
+              "arrive": "Mon 9:15 pm",
+              "arrive_h": 21.256,
+              "leave_h": 21.769,
               "kwh": 42.7,
               "usd_per_kwh": 0.25,
               "cost_usd": 10.68,
@@ -5564,7 +5564,7 @@
               "charger_id": null,
               "where": "Corvallis campground (free top-up to 100 %)",
               "arrive": "Mon 10:55 pm",
-              "arrive_h": 22.92,
+              "arrive_h": 22.913,
               "leave_h": null,
               "kwh": 117.9,
               "usd_per_kwh": 0.0,
@@ -5581,7 +5581,7 @@
               "charger_id": "ridgefield_junction",
               "where": "Ridgefield, WA - Junction Park & Ride (Tesla, non-member)",
               "arrive": "Thu 6:41 pm",
-              "arrive_h": 90.68,
+              "arrive_h": 90.681,
               "leave_h": 91.225,
               "kwh": 33.2,
               "usd_per_kwh": 0.384,
@@ -5601,36 +5601,36 @@
             {
               "leg": "southbound",
               "enter": "Mon 8:52 pm",
-              "exit": "Mon 8:57 pm",
+              "exit": "Mon 8:56 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:57 pm",
-              "exit": "Mon 8:59 pm",
+              "enter": "Mon 8:56 pm",
+              "exit": "Mon 8:58 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:59 pm",
+              "enter": "Mon 8:58 pm",
               "exit": "Mon 9:14 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
               "enter": "Mon 9:14 pm",
-              "exit": "Mon 9:16 pm",
+              "exit": "Mon 9:15 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:47 pm",
-              "exit": "Mon 9:53 pm",
+              "enter": "Mon 9:46 pm",
+              "exit": "Mon 9:52 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:53 pm",
+              "enter": "Mon 9:52 pm",
               "exit": "Mon 9:55 pm",
               "rush_delay_minutes": 0
             },
@@ -5715,7 +5715,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:49 pm",
-          "outbound_hours": 4.31,
+          "outbound_hours": 4.3,
           "inbound_hours": 5.32,
           "charge_minutes": 56,
           "stops": [
@@ -5725,8 +5725,8 @@
               "charger_id": "vancouver_fred_meyer",
               "where": "Vancouver, WA (Tesla)",
               "arrive": "Mon 9:01 pm",
-              "arrive_h": 21.024,
-              "leave_h": 21.386,
+              "arrive_h": 21.018,
+              "leave_h": 21.381,
               "kwh": 22.7,
               "usd_per_kwh": 0.23,
               "cost_usd": 5.22,
@@ -5791,24 +5791,24 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:23 pm",
+              "exit": "Mon 9:38 pm",
+              "rush_delay_minutes": 0
+            },
+            {
+              "leg": "southbound",
+              "enter": "Mon 9:38 pm",
               "exit": "Mon 9:39 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
               "enter": "Mon 9:39 pm",
-              "exit": "Mon 9:40 pm",
+              "exit": "Mon 9:45 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:40 pm",
-              "exit": "Mon 9:46 pm",
-              "rush_delay_minutes": 0
-            },
-            {
-              "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
@@ -5909,7 +5909,7 @@
               "where": "ChargePoint, Lake Oswego (AAA, 6 Centerpointe Dr)",
               "arrive": "Thu 5:55 pm",
               "arrive_h": 89.917,
-              "leave_h": 90.315,
+              "leave_h": 90.316,
               "kwh": 17.5,
               "usd_per_kwh": 0.25,
               "cost_usd": 4.36,
@@ -5921,7 +5921,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 6,
+            "southbound": 7,
             "northbound": 25
           },
           "portland": [
@@ -6008,7 +6008,7 @@
           "outbound_usd": 16.41,
           "outbound_notes": [
             "Mon 7:03 pm Lacey, WA (Tesla membership): 12.7 kWh at $0.45 = $5.73, 12 min, 70 % to 80 %",
-            "Mon 9:16 pm ChargePoint, Lake Oswego (AAA, 6 Centerpointe Dr): 42.7 kWh at $0.25 = $10.68, 21 min, 15 % to 48 %",
+            "Mon 9:15 pm ChargePoint, Lake Oswego (AAA, 6 Centerpointe Dr): 42.7 kWh at $0.25 = $10.68, 21 min, 15 % to 48 %",
             "Arrive Corvallis Mon 10:55 pm",
             "Mon 10:55 pm Corvallis campground (free top-up to 100 %): 117.9 kWh free",
             "Portland Mon 8:52 pm to 9:55 pm, no rush"
@@ -6032,7 +6032,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:55 pm",
-          "outbound_hours": 4.92,
+          "outbound_hours": 4.91,
           "inbound_hours": 5.42,
           "charge_minutes": 55,
           "stops": [
@@ -6042,8 +6042,8 @@
               "charger_id": "lacey_target",
               "where": "Lacey, WA (Tesla membership)",
               "arrive": "Mon 7:03 pm",
-              "arrive_h": 19.05,
-              "leave_h": 19.434,
+              "arrive_h": 19.045,
+              "leave_h": 19.429,
               "kwh": 12.7,
               "usd_per_kwh": 0.45,
               "cost_usd": 5.73,
@@ -6058,9 +6058,9 @@
               "type": "charge",
               "charger_id": "lake_oswego_chargepoint",
               "where": "ChargePoint, Lake Oswego (AAA, 6 Centerpointe Dr)",
-              "arrive": "Mon 9:16 pm",
-              "arrive_h": 21.263,
-              "leave_h": 21.776,
+              "arrive": "Mon 9:15 pm",
+              "arrive_h": 21.256,
+              "leave_h": 21.769,
               "kwh": 42.7,
               "usd_per_kwh": 0.25,
               "cost_usd": 10.68,
@@ -6076,7 +6076,7 @@
               "charger_id": null,
               "where": "Corvallis campground (free top-up to 100 %)",
               "arrive": "Mon 10:55 pm",
-              "arrive_h": 22.92,
+              "arrive_h": 22.913,
               "leave_h": null,
               "kwh": 117.9,
               "usd_per_kwh": 0.0,
@@ -6093,7 +6093,7 @@
               "charger_id": "ridgefield_junction",
               "where": "Ridgefield, WA - Junction Park & Ride (Tesla membership)",
               "arrive": "Thu 6:41 pm",
-              "arrive_h": 90.68,
+              "arrive_h": 90.681,
               "leave_h": 91.225,
               "kwh": 33.2,
               "usd_per_kwh": 0.28,
@@ -6113,36 +6113,36 @@
             {
               "leg": "southbound",
               "enter": "Mon 8:52 pm",
-              "exit": "Mon 8:57 pm",
+              "exit": "Mon 8:56 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:57 pm",
-              "exit": "Mon 8:59 pm",
+              "enter": "Mon 8:56 pm",
+              "exit": "Mon 8:58 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:59 pm",
+              "enter": "Mon 8:58 pm",
               "exit": "Mon 9:14 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
               "enter": "Mon 9:14 pm",
-              "exit": "Mon 9:16 pm",
+              "exit": "Mon 9:15 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:47 pm",
-              "exit": "Mon 9:53 pm",
+              "enter": "Mon 9:46 pm",
+              "exit": "Mon 9:52 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:53 pm",
+              "enter": "Mon 9:52 pm",
               "exit": "Mon 9:55 pm",
               "rush_delay_minutes": 0
             },
@@ -6227,8 +6227,8 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:51 pm",
-          "outbound_hours": 4.31,
-          "inbound_hours": 5.35,
+          "outbound_hours": 4.3,
+          "inbound_hours": 5.34,
           "charge_minutes": 52,
           "stops": [
             {
@@ -6237,8 +6237,8 @@
               "charger_id": "vancouver_fred_meyer",
               "where": "Vancouver, WA (Tesla)",
               "arrive": "Mon 9:01 pm",
-              "arrive_h": 21.024,
-              "leave_h": 21.386,
+              "arrive_h": 21.018,
+              "leave_h": 21.381,
               "kwh": 22.7,
               "usd_per_kwh": 0.23,
               "cost_usd": 5.22,
@@ -6303,24 +6303,24 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:23 pm",
+              "exit": "Mon 9:38 pm",
+              "rush_delay_minutes": 0
+            },
+            {
+              "leg": "southbound",
+              "enter": "Mon 9:38 pm",
               "exit": "Mon 9:39 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
               "enter": "Mon 9:39 pm",
-              "exit": "Mon 9:40 pm",
+              "exit": "Mon 9:45 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:40 pm",
-              "exit": "Mon 9:46 pm",
-              "rush_delay_minutes": 0
-            },
-            {
-              "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
@@ -6433,7 +6433,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 6,
+            "southbound": 7,
             "northbound": 29
           },
           "portland": [
@@ -6520,7 +6520,7 @@
           "outbound_usd": 18.53,
           "outbound_notes": [
             "Mon 7:03 pm Lacey, WA (Tesla, non-member): 12.7 kWh at $0.62 = $7.86, 12 min, 70 % to 80 %",
-            "Mon 9:16 pm ChargePoint, Lake Oswego (AAA, 6 Centerpointe Dr): 42.7 kWh at $0.25 = $10.68, 21 min, 15 % to 48 %",
+            "Mon 9:15 pm ChargePoint, Lake Oswego (AAA, 6 Centerpointe Dr): 42.7 kWh at $0.25 = $10.68, 21 min, 15 % to 48 %",
             "Arrive Corvallis Mon 10:55 pm",
             "Mon 10:55 pm Corvallis campground (free top-up to 100 %): 117.9 kWh free",
             "Portland Mon 8:52 pm to 9:55 pm, no rush"
@@ -6544,8 +6544,8 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
-          "outbound_hours": 4.92,
-          "inbound_hours": 5.41,
+          "outbound_hours": 4.91,
+          "inbound_hours": 5.4,
           "charge_minutes": 54,
           "stops": [
             {
@@ -6554,8 +6554,8 @@
               "charger_id": "lacey_target",
               "where": "Lacey, WA (Tesla, non-member)",
               "arrive": "Mon 7:03 pm",
-              "arrive_h": 19.05,
-              "leave_h": 19.434,
+              "arrive_h": 19.045,
+              "leave_h": 19.429,
               "kwh": 12.7,
               "usd_per_kwh": 0.617,
               "cost_usd": 7.86,
@@ -6570,9 +6570,9 @@
               "type": "charge",
               "charger_id": "lake_oswego_chargepoint",
               "where": "ChargePoint, Lake Oswego (AAA, 6 Centerpointe Dr)",
-              "arrive": "Mon 9:16 pm",
-              "arrive_h": 21.263,
-              "leave_h": 21.776,
+              "arrive": "Mon 9:15 pm",
+              "arrive_h": 21.256,
+              "leave_h": 21.769,
               "kwh": 42.7,
               "usd_per_kwh": 0.25,
               "cost_usd": 10.68,
@@ -6588,7 +6588,7 @@
               "charger_id": null,
               "where": "Corvallis campground (free top-up to 100 %)",
               "arrive": "Mon 10:55 pm",
-              "arrive_h": 22.92,
+              "arrive_h": 22.913,
               "leave_h": null,
               "kwh": 117.9,
               "usd_per_kwh": 0.0,
@@ -6606,7 +6606,7 @@
               "where": "Cowlitz Crossing EVCS, Ridgefield (EVCS plan)",
               "arrive": "Thu 6:43 pm",
               "arrive_h": 90.721,
-              "leave_h": 91.251,
+              "leave_h": 91.252,
               "kwh": 33.2,
               "usd_per_kwh": 0.3,
               "cost_usd": 9.96,
@@ -6625,36 +6625,36 @@
             {
               "leg": "southbound",
               "enter": "Mon 8:52 pm",
-              "exit": "Mon 8:57 pm",
+              "exit": "Mon 8:56 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:57 pm",
-              "exit": "Mon 8:59 pm",
+              "enter": "Mon 8:56 pm",
+              "exit": "Mon 8:58 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:59 pm",
+              "enter": "Mon 8:58 pm",
               "exit": "Mon 9:14 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
               "enter": "Mon 9:14 pm",
-              "exit": "Mon 9:16 pm",
+              "exit": "Mon 9:15 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:47 pm",
-              "exit": "Mon 9:53 pm",
+              "enter": "Mon 9:46 pm",
+              "exit": "Mon 9:52 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:53 pm",
+              "enter": "Mon 9:52 pm",
               "exit": "Mon 9:55 pm",
               "rush_delay_minutes": 0
             },
@@ -6702,7 +6702,7 @@
       "energy_usd": 98.33,
       "fees_usd": 60.0,
       "month_usd": 158.33,
-      "commute_hours_month": 43.3
+      "commute_hours_month": 43.2
     },
     {
       "evcs_plan": true,
@@ -6739,8 +6739,8 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:51 pm",
-          "outbound_hours": 4.31,
-          "inbound_hours": 5.35,
+          "outbound_hours": 4.3,
+          "inbound_hours": 5.34,
           "charge_minutes": 52,
           "stops": [
             {
@@ -6749,8 +6749,8 @@
               "charger_id": "vancouver_fred_meyer",
               "where": "Vancouver, WA (Tesla)",
               "arrive": "Mon 9:01 pm",
-              "arrive_h": 21.024,
-              "leave_h": 21.386,
+              "arrive_h": 21.018,
+              "leave_h": 21.381,
               "kwh": 22.7,
               "usd_per_kwh": 0.23,
               "cost_usd": 5.22,
@@ -6815,24 +6815,24 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:23 pm",
+              "exit": "Mon 9:38 pm",
+              "rush_delay_minutes": 0
+            },
+            {
+              "leg": "southbound",
+              "enter": "Mon 9:38 pm",
               "exit": "Mon 9:39 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
               "enter": "Mon 9:39 pm",
-              "exit": "Mon 9:40 pm",
+              "exit": "Mon 9:45 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:40 pm",
-              "exit": "Mon 9:46 pm",
-              "rush_delay_minutes": 0
-            },
-            {
-              "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
@@ -6945,7 +6945,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 6,
+            "southbound": 7,
             "northbound": 29
           },
           "portland": [
@@ -7032,7 +7032,7 @@
           "outbound_usd": 16.41,
           "outbound_notes": [
             "Mon 7:03 pm Lacey, WA (Tesla membership): 12.7 kWh at $0.45 = $5.73, 12 min, 70 % to 80 %",
-            "Mon 9:16 pm ChargePoint, Lake Oswego (AAA, 6 Centerpointe Dr): 42.7 kWh at $0.25 = $10.68, 21 min, 15 % to 48 %",
+            "Mon 9:15 pm ChargePoint, Lake Oswego (AAA, 6 Centerpointe Dr): 42.7 kWh at $0.25 = $10.68, 21 min, 15 % to 48 %",
             "Arrive Corvallis Mon 10:55 pm",
             "Mon 10:55 pm Corvallis campground (free top-up to 100 %): 117.9 kWh free",
             "Portland Mon 8:52 pm to 9:55 pm, no rush"
@@ -7056,8 +7056,8 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
-          "outbound_hours": 4.92,
-          "inbound_hours": 5.41,
+          "outbound_hours": 4.91,
+          "inbound_hours": 5.4,
           "charge_minutes": 54,
           "stops": [
             {
@@ -7066,8 +7066,8 @@
               "charger_id": "lacey_target",
               "where": "Lacey, WA (Tesla membership)",
               "arrive": "Mon 7:03 pm",
-              "arrive_h": 19.05,
-              "leave_h": 19.434,
+              "arrive_h": 19.045,
+              "leave_h": 19.429,
               "kwh": 12.7,
               "usd_per_kwh": 0.45,
               "cost_usd": 5.73,
@@ -7082,9 +7082,9 @@
               "type": "charge",
               "charger_id": "lake_oswego_chargepoint",
               "where": "ChargePoint, Lake Oswego (AAA, 6 Centerpointe Dr)",
-              "arrive": "Mon 9:16 pm",
-              "arrive_h": 21.263,
-              "leave_h": 21.776,
+              "arrive": "Mon 9:15 pm",
+              "arrive_h": 21.256,
+              "leave_h": 21.769,
               "kwh": 42.7,
               "usd_per_kwh": 0.25,
               "cost_usd": 10.68,
@@ -7100,7 +7100,7 @@
               "charger_id": null,
               "where": "Corvallis campground (free top-up to 100 %)",
               "arrive": "Mon 10:55 pm",
-              "arrive_h": 22.92,
+              "arrive_h": 22.913,
               "leave_h": null,
               "kwh": 117.9,
               "usd_per_kwh": 0.0,
@@ -7118,7 +7118,7 @@
               "where": "Cowlitz Crossing EVCS, Ridgefield (EVCS plan)",
               "arrive": "Thu 6:43 pm",
               "arrive_h": 90.721,
-              "leave_h": 91.251,
+              "leave_h": 91.252,
               "kwh": 33.2,
               "usd_per_kwh": 0.3,
               "cost_usd": 9.96,
@@ -7137,36 +7137,36 @@
             {
               "leg": "southbound",
               "enter": "Mon 8:52 pm",
-              "exit": "Mon 8:57 pm",
+              "exit": "Mon 8:56 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:57 pm",
-              "exit": "Mon 8:59 pm",
+              "enter": "Mon 8:56 pm",
+              "exit": "Mon 8:58 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 8:59 pm",
+              "enter": "Mon 8:58 pm",
               "exit": "Mon 9:14 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
               "enter": "Mon 9:14 pm",
-              "exit": "Mon 9:16 pm",
+              "exit": "Mon 9:15 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:47 pm",
-              "exit": "Mon 9:53 pm",
+              "enter": "Mon 9:46 pm",
+              "exit": "Mon 9:52 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:53 pm",
+              "enter": "Mon 9:52 pm",
               "exit": "Mon 9:55 pm",
               "rush_delay_minutes": 0
             },
@@ -7214,7 +7214,7 @@
       "energy_usd": 96.21,
       "fees_usd": 72.99,
       "month_usd": 169.2,
-      "commute_hours_month": 43.3
+      "commute_hours_month": 43.2
     }
   ],
   "mixed_month_tesla_evcs_only": [
@@ -7253,7 +7253,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:51 pm",
-          "outbound_hours": 4.31,
+          "outbound_hours": 4.3,
           "inbound_hours": 5.35,
           "charge_minutes": 52,
           "stops": [
@@ -7263,8 +7263,8 @@
               "charger_id": "vancouver_fred_meyer",
               "where": "Vancouver, WA (Tesla)",
               "arrive": "Mon 9:01 pm",
-              "arrive_h": 21.024,
-              "leave_h": 21.386,
+              "arrive_h": 21.018,
+              "leave_h": 21.381,
               "kwh": 22.7,
               "usd_per_kwh": 0.23,
               "cost_usd": 5.22,
@@ -7329,18 +7329,18 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:23 pm",
-              "exit": "Mon 9:39 pm",
+              "exit": "Mon 9:38 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:39 pm",
-              "exit": "Mon 9:46 pm",
+              "enter": "Mon 9:38 pm",
+              "exit": "Mon 9:45 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
@@ -7408,7 +7408,7 @@
           "sleep_stop": true,
           "seattle_arrival": "Thu 9:39 pm",
           "outbound_hours": 5.31,
-          "inbound_hours": 5.15,
+          "inbound_hours": 5.14,
           "charge_minutes": 75,
           "stops": [
             {
@@ -7447,7 +7447,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 6,
+            "southbound": 7,
             "northbound": 29
           },
           "portland": [
@@ -7523,9 +7523,9 @@
           "outbound_notes": [
             "Mon 7:24 pm Centralia, WA (Tesla, non-member): 16.0 kWh at $0.58 = $9.21, 10 min, 58 % to 70 %",
             "Mon 9:17 pm Wilsonville, OR - Argyle Square (Tesla, non-member): 37.6 kWh at $0.52 = $19.57, 18 min, 16 % to 45 %",
-            "Arrive Corvallis Mon 10:49 pm",
-            "Mon 10:49 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
-            "Portland Mon 8:47 pm to 9:49 pm, no rush"
+            "Arrive Corvallis Mon 10:48 pm",
+            "Mon 10:48 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
+            "Portland Mon 8:47 pm to 9:48 pm, no rush"
           ],
           "inbound_usd": 12.74,
           "inbound_notes": [
@@ -7546,7 +7546,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:55 pm",
-          "outbound_hours": 4.81,
+          "outbound_hours": 4.8,
           "inbound_hours": 5.42,
           "charge_minutes": 50,
           "stops": [
@@ -7556,8 +7556,8 @@
               "charger_id": "centralia_outlets",
               "where": "Centralia, WA (Tesla, non-member)",
               "arrive": "Mon 7:24 pm",
-              "arrive_h": 19.399,
-              "leave_h": 19.731,
+              "arrive_h": 19.393,
+              "leave_h": 19.725,
               "kwh": 16.0,
               "usd_per_kwh": 0.575,
               "cost_usd": 9.21,
@@ -7573,8 +7573,8 @@
               "charger_id": "wilsonville_argyle",
               "where": "Wilsonville, OR - Argyle Square (Tesla, non-member)",
               "arrive": "Mon 9:17 pm",
-              "arrive_h": 21.292,
-              "leave_h": 21.764,
+              "arrive_h": 21.284,
+              "leave_h": 21.757,
               "kwh": 37.6,
               "usd_per_kwh": 0.521,
               "cost_usd": 19.57,
@@ -7589,8 +7589,8 @@
               "type": "charge",
               "charger_id": null,
               "where": "Corvallis campground (free top-up to 100 %)",
-              "arrive": "Mon 10:49 pm",
-              "arrive_h": 22.81,
+              "arrive": "Mon 10:48 pm",
+              "arrive_h": 22.803,
               "leave_h": null,
               "kwh": 117.8,
               "usd_per_kwh": 0.0,
@@ -7608,7 +7608,7 @@
               "where": "Ridgefield, WA - Junction Park & Ride (Tesla, non-member)",
               "arrive": "Thu 6:41 pm",
               "arrive_h": 90.682,
-              "leave_h": 91.226,
+              "leave_h": 91.227,
               "kwh": 33.2,
               "usd_per_kwh": 0.384,
               "cost_usd": 12.74,
@@ -7620,7 +7620,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 11,
+            "southbound": 10,
             "northbound": 28
           },
           "portland": [
@@ -7650,8 +7650,8 @@
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
-              "exit": "Mon 9:49 pm",
+              "enter": "Mon 9:45 pm",
+              "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
             {
@@ -7729,7 +7729,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:51 pm",
-          "outbound_hours": 4.31,
+          "outbound_hours": 4.3,
           "inbound_hours": 5.35,
           "charge_minutes": 52,
           "stops": [
@@ -7739,8 +7739,8 @@
               "charger_id": "vancouver_fred_meyer",
               "where": "Vancouver, WA (Tesla)",
               "arrive": "Mon 9:01 pm",
-              "arrive_h": 21.024,
-              "leave_h": 21.386,
+              "arrive_h": 21.018,
+              "leave_h": 21.381,
               "kwh": 22.7,
               "usd_per_kwh": 0.23,
               "cost_usd": 5.22,
@@ -7805,18 +7805,18 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:23 pm",
-              "exit": "Mon 9:39 pm",
+              "exit": "Mon 9:38 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:39 pm",
-              "exit": "Mon 9:46 pm",
+              "enter": "Mon 9:38 pm",
+              "exit": "Mon 9:45 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
@@ -7884,7 +7884,7 @@
           "sleep_stop": true,
           "seattle_arrival": "Thu 9:39 pm",
           "outbound_hours": 5.31,
-          "inbound_hours": 5.15,
+          "inbound_hours": 5.14,
           "charge_minutes": 75,
           "stops": [
             {
@@ -7923,7 +7923,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 6,
+            "southbound": 7,
             "northbound": 29
           },
           "portland": [
@@ -7999,9 +7999,9 @@
           "outbound_notes": [
             "Mon 7:24 pm Centralia, WA (Tesla membership): 16.0 kWh at $0.42 = $6.72, 10 min, 58 % to 70 %",
             "Mon 9:17 pm Wilsonville, OR - Argyle Square (Tesla membership): 37.6 kWh at $0.38 = $14.29, 18 min, 16 % to 45 %",
-            "Arrive Corvallis Mon 10:49 pm",
-            "Mon 10:49 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
-            "Portland Mon 8:47 pm to 9:49 pm, no rush"
+            "Arrive Corvallis Mon 10:48 pm",
+            "Mon 10:48 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
+            "Portland Mon 8:47 pm to 9:48 pm, no rush"
           ],
           "inbound_usd": 9.3,
           "inbound_notes": [
@@ -8022,7 +8022,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:55 pm",
-          "outbound_hours": 4.81,
+          "outbound_hours": 4.8,
           "inbound_hours": 5.42,
           "charge_minutes": 50,
           "stops": [
@@ -8032,8 +8032,8 @@
               "charger_id": "centralia_outlets",
               "where": "Centralia, WA (Tesla membership)",
               "arrive": "Mon 7:24 pm",
-              "arrive_h": 19.399,
-              "leave_h": 19.731,
+              "arrive_h": 19.393,
+              "leave_h": 19.725,
               "kwh": 16.0,
               "usd_per_kwh": 0.42,
               "cost_usd": 6.72,
@@ -8049,8 +8049,8 @@
               "charger_id": "wilsonville_argyle",
               "where": "Wilsonville, OR - Argyle Square (Tesla membership)",
               "arrive": "Mon 9:17 pm",
-              "arrive_h": 21.292,
-              "leave_h": 21.764,
+              "arrive_h": 21.284,
+              "leave_h": 21.757,
               "kwh": 37.6,
               "usd_per_kwh": 0.38,
               "cost_usd": 14.29,
@@ -8065,8 +8065,8 @@
               "type": "charge",
               "charger_id": null,
               "where": "Corvallis campground (free top-up to 100 %)",
-              "arrive": "Mon 10:49 pm",
-              "arrive_h": 22.81,
+              "arrive": "Mon 10:48 pm",
+              "arrive_h": 22.803,
               "leave_h": null,
               "kwh": 117.8,
               "usd_per_kwh": 0.0,
@@ -8084,7 +8084,7 @@
               "where": "Ridgefield, WA - Junction Park & Ride (Tesla membership)",
               "arrive": "Thu 6:41 pm",
               "arrive_h": 90.682,
-              "leave_h": 91.226,
+              "leave_h": 91.227,
               "kwh": 33.2,
               "usd_per_kwh": 0.28,
               "cost_usd": 9.3,
@@ -8096,7 +8096,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 11,
+            "southbound": 10,
             "northbound": 28
           },
           "portland": [
@@ -8126,8 +8126,8 @@
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
-              "exit": "Mon 9:49 pm",
+              "enter": "Mon 9:45 pm",
+              "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
             {
@@ -8205,7 +8205,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:51 pm",
-          "outbound_hours": 4.31,
+          "outbound_hours": 4.3,
           "inbound_hours": 5.35,
           "charge_minutes": 52,
           "stops": [
@@ -8215,8 +8215,8 @@
               "charger_id": "vancouver_fred_meyer",
               "where": "Vancouver, WA (Tesla)",
               "arrive": "Mon 9:01 pm",
-              "arrive_h": 21.024,
-              "leave_h": 21.386,
+              "arrive_h": 21.018,
+              "leave_h": 21.381,
               "kwh": 22.7,
               "usd_per_kwh": 0.23,
               "cost_usd": 5.22,
@@ -8250,7 +8250,7 @@
               "where": "Cowlitz Crossing EVCS, Ridgefield (EVCS plan)",
               "arrive": "Thu 6:43 pm",
               "arrive_h": 90.723,
-              "leave_h": 91.19,
+              "leave_h": 91.191,
               "kwh": 40.0,
               "usd_per_kwh": 0.3,
               "cost_usd": 12.0,
@@ -8281,18 +8281,18 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:23 pm",
-              "exit": "Mon 9:39 pm",
+              "exit": "Mon 9:38 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:39 pm",
-              "exit": "Mon 9:46 pm",
+              "enter": "Mon 9:38 pm",
+              "exit": "Mon 9:45 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
@@ -8360,7 +8360,7 @@
           "sleep_stop": true,
           "seattle_arrival": "Thu 9:39 pm",
           "outbound_hours": 5.31,
-          "inbound_hours": 5.15,
+          "inbound_hours": 5.14,
           "charge_minutes": 75,
           "stops": [
             {
@@ -8399,7 +8399,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 6,
+            "southbound": 7,
             "northbound": 29
           },
           "portland": [
@@ -8475,9 +8475,9 @@
           "outbound_notes": [
             "Mon 7:24 pm Centralia, WA (Tesla, non-member): 16.0 kWh at $0.58 = $9.21, 10 min, 58 % to 70 %",
             "Mon 9:17 pm Wilsonville, OR - Argyle Square (Tesla, non-member): 37.6 kWh at $0.52 = $19.57, 18 min, 16 % to 45 %",
-            "Arrive Corvallis Mon 10:49 pm",
-            "Mon 10:49 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
-            "Portland Mon 8:47 pm to 9:49 pm, no rush"
+            "Arrive Corvallis Mon 10:48 pm",
+            "Mon 10:48 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
+            "Portland Mon 8:47 pm to 9:48 pm, no rush"
           ],
           "inbound_usd": 9.96,
           "inbound_notes": [
@@ -8498,7 +8498,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
-          "outbound_hours": 4.81,
+          "outbound_hours": 4.8,
           "inbound_hours": 5.41,
           "charge_minutes": 49,
           "stops": [
@@ -8508,8 +8508,8 @@
               "charger_id": "centralia_outlets",
               "where": "Centralia, WA (Tesla, non-member)",
               "arrive": "Mon 7:24 pm",
-              "arrive_h": 19.399,
-              "leave_h": 19.731,
+              "arrive_h": 19.393,
+              "leave_h": 19.725,
               "kwh": 16.0,
               "usd_per_kwh": 0.575,
               "cost_usd": 9.21,
@@ -8525,8 +8525,8 @@
               "charger_id": "wilsonville_argyle",
               "where": "Wilsonville, OR - Argyle Square (Tesla, non-member)",
               "arrive": "Mon 9:17 pm",
-              "arrive_h": 21.292,
-              "leave_h": 21.764,
+              "arrive_h": 21.284,
+              "leave_h": 21.757,
               "kwh": 37.6,
               "usd_per_kwh": 0.521,
               "cost_usd": 19.57,
@@ -8541,8 +8541,8 @@
               "type": "charge",
               "charger_id": null,
               "where": "Corvallis campground (free top-up to 100 %)",
-              "arrive": "Mon 10:49 pm",
-              "arrive_h": 22.81,
+              "arrive": "Mon 10:48 pm",
+              "arrive_h": 22.803,
               "leave_h": null,
               "kwh": 117.8,
               "usd_per_kwh": 0.0,
@@ -8572,7 +8572,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 11,
+            "southbound": 10,
             "northbound": 28
           },
           "portland": [
@@ -8602,8 +8602,8 @@
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
-              "exit": "Mon 9:49 pm",
+              "enter": "Mon 9:45 pm",
+              "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
             {
@@ -8644,7 +8644,7 @@
       "energy_usd": 108.58,
       "fees_usd": 60.0,
       "month_usd": 168.58,
-      "commute_hours_month": 43.2
+      "commute_hours_month": 43.1
     },
     {
       "evcs_plan": true,
@@ -8681,7 +8681,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:51 pm",
-          "outbound_hours": 4.31,
+          "outbound_hours": 4.3,
           "inbound_hours": 5.35,
           "charge_minutes": 52,
           "stops": [
@@ -8691,8 +8691,8 @@
               "charger_id": "vancouver_fred_meyer",
               "where": "Vancouver, WA (Tesla)",
               "arrive": "Mon 9:01 pm",
-              "arrive_h": 21.024,
-              "leave_h": 21.386,
+              "arrive_h": 21.018,
+              "leave_h": 21.381,
               "kwh": 22.7,
               "usd_per_kwh": 0.23,
               "cost_usd": 5.22,
@@ -8726,7 +8726,7 @@
               "where": "Cowlitz Crossing EVCS, Ridgefield (EVCS plan)",
               "arrive": "Thu 6:43 pm",
               "arrive_h": 90.723,
-              "leave_h": 91.19,
+              "leave_h": 91.191,
               "kwh": 40.0,
               "usd_per_kwh": 0.3,
               "cost_usd": 12.0,
@@ -8757,18 +8757,18 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:23 pm",
-              "exit": "Mon 9:39 pm",
+              "exit": "Mon 9:38 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:39 pm",
-              "exit": "Mon 9:46 pm",
+              "enter": "Mon 9:38 pm",
+              "exit": "Mon 9:45 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
@@ -8836,7 +8836,7 @@
           "sleep_stop": true,
           "seattle_arrival": "Thu 9:39 pm",
           "outbound_hours": 5.31,
-          "inbound_hours": 5.15,
+          "inbound_hours": 5.14,
           "charge_minutes": 75,
           "stops": [
             {
@@ -8875,7 +8875,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 6,
+            "southbound": 7,
             "northbound": 29
           },
           "portland": [
@@ -8951,9 +8951,9 @@
           "outbound_notes": [
             "Mon 7:24 pm Centralia, WA (Tesla membership): 16.0 kWh at $0.42 = $6.72, 10 min, 58 % to 70 %",
             "Mon 9:17 pm Wilsonville, OR - Argyle Square (Tesla membership): 37.6 kWh at $0.38 = $14.29, 18 min, 16 % to 45 %",
-            "Arrive Corvallis Mon 10:49 pm",
-            "Mon 10:49 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
-            "Portland Mon 8:47 pm to 9:49 pm, no rush"
+            "Arrive Corvallis Mon 10:48 pm",
+            "Mon 10:48 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
+            "Portland Mon 8:47 pm to 9:48 pm, no rush"
           ],
           "inbound_usd": 9.96,
           "inbound_notes": [
@@ -8974,7 +8974,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
-          "outbound_hours": 4.81,
+          "outbound_hours": 4.8,
           "inbound_hours": 5.41,
           "charge_minutes": 49,
           "stops": [
@@ -8984,8 +8984,8 @@
               "charger_id": "centralia_outlets",
               "where": "Centralia, WA (Tesla membership)",
               "arrive": "Mon 7:24 pm",
-              "arrive_h": 19.399,
-              "leave_h": 19.731,
+              "arrive_h": 19.393,
+              "leave_h": 19.725,
               "kwh": 16.0,
               "usd_per_kwh": 0.42,
               "cost_usd": 6.72,
@@ -9001,8 +9001,8 @@
               "charger_id": "wilsonville_argyle",
               "where": "Wilsonville, OR - Argyle Square (Tesla membership)",
               "arrive": "Mon 9:17 pm",
-              "arrive_h": 21.292,
-              "leave_h": 21.764,
+              "arrive_h": 21.284,
+              "leave_h": 21.757,
               "kwh": 37.6,
               "usd_per_kwh": 0.38,
               "cost_usd": 14.29,
@@ -9017,8 +9017,8 @@
               "type": "charge",
               "charger_id": null,
               "where": "Corvallis campground (free top-up to 100 %)",
-              "arrive": "Mon 10:49 pm",
-              "arrive_h": 22.81,
+              "arrive": "Mon 10:48 pm",
+              "arrive_h": 22.803,
               "leave_h": null,
               "kwh": 117.8,
               "usd_per_kwh": 0.0,
@@ -9048,7 +9048,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 11,
+            "southbound": 10,
             "northbound": 28
           },
           "portland": [
@@ -9078,8 +9078,8 @@
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
-              "exit": "Mon 9:49 pm",
+              "enter": "Mon 9:45 pm",
+              "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
             {
@@ -9120,7 +9120,7 @@
       "energy_usd": 100.81,
       "fees_usd": 72.99,
       "month_usd": 173.8,
-      "commute_hours_month": 43.2
+      "commute_hours_month": 43.1
     }
   ],
   "mixed_month_truck_twice_tesla_evcs_only": [
@@ -9159,7 +9159,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:51 pm",
-          "outbound_hours": 4.31,
+          "outbound_hours": 4.3,
           "inbound_hours": 5.35,
           "charge_minutes": 52,
           "stops": [
@@ -9169,8 +9169,8 @@
               "charger_id": "vancouver_fred_meyer",
               "where": "Vancouver, WA (Tesla)",
               "arrive": "Mon 9:01 pm",
-              "arrive_h": 21.024,
-              "leave_h": 21.386,
+              "arrive_h": 21.018,
+              "leave_h": 21.381,
               "kwh": 22.7,
               "usd_per_kwh": 0.23,
               "cost_usd": 5.22,
@@ -9235,18 +9235,18 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:23 pm",
-              "exit": "Mon 9:39 pm",
+              "exit": "Mon 9:38 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:39 pm",
-              "exit": "Mon 9:46 pm",
+              "enter": "Mon 9:38 pm",
+              "exit": "Mon 9:45 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
@@ -9314,7 +9314,7 @@
           "sleep_stop": true,
           "seattle_arrival": "Thu 9:39 pm",
           "outbound_hours": 5.31,
-          "inbound_hours": 5.15,
+          "inbound_hours": 5.14,
           "charge_minutes": 75,
           "stops": [
             {
@@ -9353,7 +9353,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 6,
+            "southbound": 7,
             "northbound": 29
           },
           "portland": [
@@ -9429,9 +9429,9 @@
           "outbound_notes": [
             "Mon 7:24 pm Centralia, WA (Tesla membership): 16.0 kWh at $0.42 = $6.72, 10 min, 58 % to 70 %",
             "Mon 9:17 pm Wilsonville, OR - Argyle Square (Tesla membership): 37.6 kWh at $0.38 = $14.29, 18 min, 16 % to 45 %",
-            "Arrive Corvallis Mon 10:49 pm",
-            "Mon 10:49 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
-            "Portland Mon 8:47 pm to 9:49 pm, no rush"
+            "Arrive Corvallis Mon 10:48 pm",
+            "Mon 10:48 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
+            "Portland Mon 8:47 pm to 9:48 pm, no rush"
           ],
           "inbound_usd": 9.3,
           "inbound_notes": [
@@ -9452,7 +9452,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:55 pm",
-          "outbound_hours": 4.81,
+          "outbound_hours": 4.8,
           "inbound_hours": 5.42,
           "charge_minutes": 50,
           "stops": [
@@ -9462,8 +9462,8 @@
               "charger_id": "centralia_outlets",
               "where": "Centralia, WA (Tesla membership)",
               "arrive": "Mon 7:24 pm",
-              "arrive_h": 19.399,
-              "leave_h": 19.731,
+              "arrive_h": 19.393,
+              "leave_h": 19.725,
               "kwh": 16.0,
               "usd_per_kwh": 0.42,
               "cost_usd": 6.72,
@@ -9479,8 +9479,8 @@
               "charger_id": "wilsonville_argyle",
               "where": "Wilsonville, OR - Argyle Square (Tesla membership)",
               "arrive": "Mon 9:17 pm",
-              "arrive_h": 21.292,
-              "leave_h": 21.764,
+              "arrive_h": 21.284,
+              "leave_h": 21.757,
               "kwh": 37.6,
               "usd_per_kwh": 0.38,
               "cost_usd": 14.29,
@@ -9495,8 +9495,8 @@
               "type": "charge",
               "charger_id": null,
               "where": "Corvallis campground (free top-up to 100 %)",
-              "arrive": "Mon 10:49 pm",
-              "arrive_h": 22.81,
+              "arrive": "Mon 10:48 pm",
+              "arrive_h": 22.803,
               "leave_h": null,
               "kwh": 117.8,
               "usd_per_kwh": 0.0,
@@ -9514,7 +9514,7 @@
               "where": "Ridgefield, WA - Junction Park & Ride (Tesla membership)",
               "arrive": "Thu 6:41 pm",
               "arrive_h": 90.682,
-              "leave_h": 91.226,
+              "leave_h": 91.227,
               "kwh": 33.2,
               "usd_per_kwh": 0.28,
               "cost_usd": 9.3,
@@ -9526,7 +9526,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 11,
+            "southbound": 10,
             "northbound": 28
           },
           "portland": [
@@ -9556,8 +9556,8 @@
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
-              "exit": "Mon 9:49 pm",
+              "enter": "Mon 9:45 pm",
+              "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
             {
@@ -9598,7 +9598,7 @@
       "energy_usd": 133.98,
       "fees_usd": 12.99,
       "month_usd": 146.97,
-      "commute_hours_month": 43.8
+      "commute_hours_month": 43.7
     },
     {
       "evcs_plan": false,
@@ -9635,7 +9635,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:51 pm",
-          "outbound_hours": 4.31,
+          "outbound_hours": 4.3,
           "inbound_hours": 5.35,
           "charge_minutes": 52,
           "stops": [
@@ -9645,8 +9645,8 @@
               "charger_id": "vancouver_fred_meyer",
               "where": "Vancouver, WA (Tesla)",
               "arrive": "Mon 9:01 pm",
-              "arrive_h": 21.024,
-              "leave_h": 21.386,
+              "arrive_h": 21.018,
+              "leave_h": 21.381,
               "kwh": 22.7,
               "usd_per_kwh": 0.23,
               "cost_usd": 5.22,
@@ -9711,18 +9711,18 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:23 pm",
-              "exit": "Mon 9:39 pm",
+              "exit": "Mon 9:38 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:39 pm",
-              "exit": "Mon 9:46 pm",
+              "enter": "Mon 9:38 pm",
+              "exit": "Mon 9:45 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
@@ -9790,7 +9790,7 @@
           "sleep_stop": true,
           "seattle_arrival": "Thu 9:39 pm",
           "outbound_hours": 5.31,
-          "inbound_hours": 5.15,
+          "inbound_hours": 5.14,
           "charge_minutes": 75,
           "stops": [
             {
@@ -9829,7 +9829,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 6,
+            "southbound": 7,
             "northbound": 29
           },
           "portland": [
@@ -9905,9 +9905,9 @@
           "outbound_notes": [
             "Mon 7:24 pm Centralia, WA (Tesla, non-member): 16.0 kWh at $0.58 = $9.21, 10 min, 58 % to 70 %",
             "Mon 9:17 pm Wilsonville, OR - Argyle Square (Tesla, non-member): 37.6 kWh at $0.52 = $19.57, 18 min, 16 % to 45 %",
-            "Arrive Corvallis Mon 10:49 pm",
-            "Mon 10:49 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
-            "Portland Mon 8:47 pm to 9:49 pm, no rush"
+            "Arrive Corvallis Mon 10:48 pm",
+            "Mon 10:48 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
+            "Portland Mon 8:47 pm to 9:48 pm, no rush"
           ],
           "inbound_usd": 12.74,
           "inbound_notes": [
@@ -9928,7 +9928,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:55 pm",
-          "outbound_hours": 4.81,
+          "outbound_hours": 4.8,
           "inbound_hours": 5.42,
           "charge_minutes": 50,
           "stops": [
@@ -9938,8 +9938,8 @@
               "charger_id": "centralia_outlets",
               "where": "Centralia, WA (Tesla, non-member)",
               "arrive": "Mon 7:24 pm",
-              "arrive_h": 19.399,
-              "leave_h": 19.731,
+              "arrive_h": 19.393,
+              "leave_h": 19.725,
               "kwh": 16.0,
               "usd_per_kwh": 0.575,
               "cost_usd": 9.21,
@@ -9955,8 +9955,8 @@
               "charger_id": "wilsonville_argyle",
               "where": "Wilsonville, OR - Argyle Square (Tesla, non-member)",
               "arrive": "Mon 9:17 pm",
-              "arrive_h": 21.292,
-              "leave_h": 21.764,
+              "arrive_h": 21.284,
+              "leave_h": 21.757,
               "kwh": 37.6,
               "usd_per_kwh": 0.521,
               "cost_usd": 19.57,
@@ -9971,8 +9971,8 @@
               "type": "charge",
               "charger_id": null,
               "where": "Corvallis campground (free top-up to 100 %)",
-              "arrive": "Mon 10:49 pm",
-              "arrive_h": 22.81,
+              "arrive": "Mon 10:48 pm",
+              "arrive_h": 22.803,
               "leave_h": null,
               "kwh": 117.8,
               "usd_per_kwh": 0.0,
@@ -9990,7 +9990,7 @@
               "where": "Ridgefield, WA - Junction Park & Ride (Tesla, non-member)",
               "arrive": "Thu 6:41 pm",
               "arrive_h": 90.682,
-              "leave_h": 91.226,
+              "leave_h": 91.227,
               "kwh": 33.2,
               "usd_per_kwh": 0.384,
               "cost_usd": 12.74,
@@ -10002,7 +10002,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 11,
+            "southbound": 10,
             "northbound": 28
           },
           "portland": [
@@ -10032,8 +10032,8 @@
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
-              "exit": "Mon 9:49 pm",
+              "enter": "Mon 9:45 pm",
+              "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
             {
@@ -10074,7 +10074,7 @@
       "energy_usd": 156.42,
       "fees_usd": 0.0,
       "month_usd": 156.42,
-      "commute_hours_month": 43.8
+      "commute_hours_month": 43.7
     },
     {
       "evcs_plan": true,
@@ -10111,7 +10111,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:51 pm",
-          "outbound_hours": 4.31,
+          "outbound_hours": 4.3,
           "inbound_hours": 5.35,
           "charge_minutes": 52,
           "stops": [
@@ -10121,8 +10121,8 @@
               "charger_id": "vancouver_fred_meyer",
               "where": "Vancouver, WA (Tesla)",
               "arrive": "Mon 9:01 pm",
-              "arrive_h": 21.024,
-              "leave_h": 21.386,
+              "arrive_h": 21.018,
+              "leave_h": 21.381,
               "kwh": 22.7,
               "usd_per_kwh": 0.23,
               "cost_usd": 5.22,
@@ -10156,7 +10156,7 @@
               "where": "Cowlitz Crossing EVCS, Ridgefield (EVCS plan)",
               "arrive": "Thu 6:43 pm",
               "arrive_h": 90.723,
-              "leave_h": 91.19,
+              "leave_h": 91.191,
               "kwh": 40.0,
               "usd_per_kwh": 0.3,
               "cost_usd": 12.0,
@@ -10187,18 +10187,18 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:23 pm",
-              "exit": "Mon 9:39 pm",
+              "exit": "Mon 9:38 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:39 pm",
-              "exit": "Mon 9:46 pm",
+              "enter": "Mon 9:38 pm",
+              "exit": "Mon 9:45 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
@@ -10266,7 +10266,7 @@
           "sleep_stop": true,
           "seattle_arrival": "Thu 9:39 pm",
           "outbound_hours": 5.31,
-          "inbound_hours": 5.15,
+          "inbound_hours": 5.14,
           "charge_minutes": 75,
           "stops": [
             {
@@ -10305,7 +10305,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 6,
+            "southbound": 7,
             "northbound": 29
           },
           "portland": [
@@ -10381,9 +10381,9 @@
           "outbound_notes": [
             "Mon 7:24 pm Centralia, WA (Tesla membership): 16.0 kWh at $0.42 = $6.72, 10 min, 58 % to 70 %",
             "Mon 9:17 pm Wilsonville, OR - Argyle Square (Tesla membership): 37.6 kWh at $0.38 = $14.29, 18 min, 16 % to 45 %",
-            "Arrive Corvallis Mon 10:49 pm",
-            "Mon 10:49 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
-            "Portland Mon 8:47 pm to 9:49 pm, no rush"
+            "Arrive Corvallis Mon 10:48 pm",
+            "Mon 10:48 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
+            "Portland Mon 8:47 pm to 9:48 pm, no rush"
           ],
           "inbound_usd": 9.96,
           "inbound_notes": [
@@ -10404,7 +10404,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
-          "outbound_hours": 4.81,
+          "outbound_hours": 4.8,
           "inbound_hours": 5.41,
           "charge_minutes": 49,
           "stops": [
@@ -10414,8 +10414,8 @@
               "charger_id": "centralia_outlets",
               "where": "Centralia, WA (Tesla membership)",
               "arrive": "Mon 7:24 pm",
-              "arrive_h": 19.399,
-              "leave_h": 19.731,
+              "arrive_h": 19.393,
+              "leave_h": 19.725,
               "kwh": 16.0,
               "usd_per_kwh": 0.42,
               "cost_usd": 6.72,
@@ -10431,8 +10431,8 @@
               "charger_id": "wilsonville_argyle",
               "where": "Wilsonville, OR - Argyle Square (Tesla membership)",
               "arrive": "Mon 9:17 pm",
-              "arrive_h": 21.292,
-              "leave_h": 21.764,
+              "arrive_h": 21.284,
+              "leave_h": 21.757,
               "kwh": 37.6,
               "usd_per_kwh": 0.38,
               "cost_usd": 14.29,
@@ -10447,8 +10447,8 @@
               "type": "charge",
               "charger_id": null,
               "where": "Corvallis campground (free top-up to 100 %)",
-              "arrive": "Mon 10:49 pm",
-              "arrive_h": 22.81,
+              "arrive": "Mon 10:48 pm",
+              "arrive_h": 22.803,
               "leave_h": null,
               "kwh": 117.8,
               "usd_per_kwh": 0.0,
@@ -10478,7 +10478,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 11,
+            "southbound": 10,
             "northbound": 28
           },
           "portland": [
@@ -10508,8 +10508,8 @@
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
-              "exit": "Mon 9:49 pm",
+              "enter": "Mon 9:45 pm",
+              "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
             {
@@ -10587,7 +10587,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:51 pm",
-          "outbound_hours": 4.31,
+          "outbound_hours": 4.3,
           "inbound_hours": 5.35,
           "charge_minutes": 52,
           "stops": [
@@ -10597,8 +10597,8 @@
               "charger_id": "vancouver_fred_meyer",
               "where": "Vancouver, WA (Tesla)",
               "arrive": "Mon 9:01 pm",
-              "arrive_h": 21.024,
-              "leave_h": 21.386,
+              "arrive_h": 21.018,
+              "leave_h": 21.381,
               "kwh": 22.7,
               "usd_per_kwh": 0.23,
               "cost_usd": 5.22,
@@ -10632,7 +10632,7 @@
               "where": "Cowlitz Crossing EVCS, Ridgefield (EVCS plan)",
               "arrive": "Thu 6:43 pm",
               "arrive_h": 90.723,
-              "leave_h": 91.19,
+              "leave_h": 91.191,
               "kwh": 40.0,
               "usd_per_kwh": 0.3,
               "cost_usd": 12.0,
@@ -10663,18 +10663,18 @@
             {
               "leg": "southbound",
               "enter": "Mon 9:23 pm",
-              "exit": "Mon 9:39 pm",
+              "exit": "Mon 9:38 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:39 pm",
-              "exit": "Mon 9:46 pm",
+              "enter": "Mon 9:38 pm",
+              "exit": "Mon 9:45 pm",
               "rush_delay_minutes": 0
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
+              "enter": "Mon 9:45 pm",
               "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
@@ -10742,7 +10742,7 @@
           "sleep_stop": true,
           "seattle_arrival": "Thu 9:39 pm",
           "outbound_hours": 5.31,
-          "inbound_hours": 5.15,
+          "inbound_hours": 5.14,
           "charge_minutes": 75,
           "stops": [
             {
@@ -10781,7 +10781,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 6,
+            "southbound": 7,
             "northbound": 29
           },
           "portland": [
@@ -10857,9 +10857,9 @@
           "outbound_notes": [
             "Mon 7:24 pm Centralia, WA (Tesla, non-member): 16.0 kWh at $0.58 = $9.21, 10 min, 58 % to 70 %",
             "Mon 9:17 pm Wilsonville, OR - Argyle Square (Tesla, non-member): 37.6 kWh at $0.52 = $19.57, 18 min, 16 % to 45 %",
-            "Arrive Corvallis Mon 10:49 pm",
-            "Mon 10:49 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
-            "Portland Mon 8:47 pm to 9:49 pm, no rush"
+            "Arrive Corvallis Mon 10:48 pm",
+            "Mon 10:48 pm Corvallis campground (free top-up to 100 %): 117.8 kWh free",
+            "Portland Mon 8:47 pm to 9:48 pm, no rush"
           ],
           "inbound_usd": 9.96,
           "inbound_notes": [
@@ -10880,7 +10880,7 @@
           },
           "sleep_stop": false,
           "seattle_arrival": "Thu 9:54 pm",
-          "outbound_hours": 4.81,
+          "outbound_hours": 4.8,
           "inbound_hours": 5.41,
           "charge_minutes": 49,
           "stops": [
@@ -10890,8 +10890,8 @@
               "charger_id": "centralia_outlets",
               "where": "Centralia, WA (Tesla, non-member)",
               "arrive": "Mon 7:24 pm",
-              "arrive_h": 19.399,
-              "leave_h": 19.731,
+              "arrive_h": 19.393,
+              "leave_h": 19.725,
               "kwh": 16.0,
               "usd_per_kwh": 0.575,
               "cost_usd": 9.21,
@@ -10907,8 +10907,8 @@
               "charger_id": "wilsonville_argyle",
               "where": "Wilsonville, OR - Argyle Square (Tesla, non-member)",
               "arrive": "Mon 9:17 pm",
-              "arrive_h": 21.292,
-              "leave_h": 21.764,
+              "arrive_h": 21.284,
+              "leave_h": 21.757,
               "kwh": 37.6,
               "usd_per_kwh": 0.521,
               "cost_usd": 19.57,
@@ -10923,8 +10923,8 @@
               "type": "charge",
               "charger_id": null,
               "where": "Corvallis campground (free top-up to 100 %)",
-              "arrive": "Mon 10:49 pm",
-              "arrive_h": 22.81,
+              "arrive": "Mon 10:48 pm",
+              "arrive_h": 22.803,
               "leave_h": null,
               "kwh": 117.8,
               "usd_per_kwh": 0.0,
@@ -10954,7 +10954,7 @@
             }
           ],
           "traffic_delay_minutes": {
-            "southbound": 11,
+            "southbound": 10,
             "northbound": 28
           },
           "portland": [
@@ -10984,8 +10984,8 @@
             },
             {
               "leg": "southbound",
-              "enter": "Mon 9:46 pm",
-              "exit": "Mon 9:49 pm",
+              "enter": "Mon 9:45 pm",
+              "exit": "Mon 9:48 pm",
               "rush_delay_minutes": 0
             },
             {
