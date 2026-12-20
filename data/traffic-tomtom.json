@@ -1,7 +1,7 @@
 {
  "source": "TomTom Routing API, historic traffic (departAt a week or more ahead)",
- "fetched": "2026-12-13T06:34-08:00",
- "monday": "2026-12-21",
+ "fetched": "2026-12-20T06:35-08:00",
+ "monday": "2026-12-28",
  "step_h": 0.5,
  "legs": {
   "southbound": {

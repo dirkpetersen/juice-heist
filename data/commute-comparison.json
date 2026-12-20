@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13",
+  "generated": "2026-12-20",
   "how_to_read": "Each scenario is one month: Tesla Monday trips (Tue and Wed in Corvallis, 20 extra miles a day plus the drive to Albany and back), one Tesla Tuesday early trip, and 0, 1 or 2 Lightning trips, each at its best departure times (departure_times). dimensions: road_chargers, truck_trips_per_month, weekday_charging (the one 30 min Tesla fast charge in Corvallis, or none), stops_per_leg (exactly 1 or 2 road charging stops each way; the Tesla Tuesday trip always stops once going south, after Portland, to 100 %; stops_allowed in each trip shows where 1 stop was not possible), season (winter: more energy per mile and slower charging, see assumptions; departure times come from summer). Options are ranked by month_usd. EVCS plan kWh show at $0.30 per kWh per stop, but month_usd counts the $60 fee once. Home charging is free (solar); each trip starts at 100 %. Road stops: at most 80 % and 50 kWh.",
   "dimensions": {
     "road_chargers": {
